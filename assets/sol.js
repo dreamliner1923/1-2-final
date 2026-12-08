@@ -1,0 +1,211 @@
+/* 문제-해설 화면 동작. 데이터는 EM.sections / EM.problems (engmath/data/problems.js) */
+(function () {
+  "use strict";
+  var KEY = "em-final:sol:";
+  function load(k, d) { try { var v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) { /* 사생활 보호 모드 등 */ } }
+
+  var S = {
+    ver: load("ver", "brief"),
+    hide: load("hide", false),
+    bm: load("bm", {}),
+    done: load("done", {}),
+    filter: "all"
+  };
+  if (S.ver !== "brief" && S.ver !== "detail") S.ver = "brief";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var body = document.body;
+  var qPane = $("qPane"), sPane = $("sPane"), sBody = $("sBody"), cover = $("cover");
+  var mqWide = window.matchMedia("(min-width: 760px)");
+  var mqDock = window.matchMedia("(min-width: 1200px)");
+
+  var secOf = {};
+  var order = [];
+  EM.sections.forEach(function (s) {
+    s.nums.forEach(function (n) {
+      var id = s.id + "-" + n;
+      secOf[id] = s;
+      if (EM.problems[id]) order.push(id);
+    });
+  });
+
+  var cur = null, revealed = false;
+
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  /* ---------- 문제 ---------- */
+  function renderQ() {
+    var p = EM.problems[cur], s = secOf[cur];
+    var cap = p.figCaption ? esc(p.figCaption).replace(/^(FIGURE [\d.]+)/, "<b>$1</b>") : "";
+    qPane.innerHTML =
+      '<div class="qhead"><span class="secno">' + s.id + '</span><span class="sectitle">' + esc(s.title) + '</span>' +
+      '<span class="pnum">Problem ' + p.num + '</span></div>' +
+      p.q +
+      (p.fig ? '<figure class="fig-wrap">' + p.fig() + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>' : '') +
+      '<div class="qmeta"><span class="src">' + s.hw + '</span><span class="src">교재 p.' + s.page + '</span>' +
+      (p.notes || []).map(function (n) { return '<span class="ref">노트 ' + esc(n) + '</span>'; }).join("") + '</div>';
+    window.typeset(qPane);
+    qPane.scrollTop = 0;
+  }
+
+  /* ---------- 해설 ---------- */
+  function covered() { return mqWide.matches && S.hide && !revealed; }
+  function renderS() {
+    var p = EM.problems[cur];
+    sBody.innerHTML = p[S.ver]() +
+      '<div class="answer"><span class="k">답</span><span>$' + p.answer + '$</span></div>';
+    window.typeset(sBody);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ver]"), function (b) {
+      b.setAttribute("aria-selected", String(b.getAttribute("data-ver") === S.ver));
+    });
+    syncReveal();
+  }
+  function syncReveal() {
+    var c = covered();
+    cover.hidden = !c; sBody.hidden = c;
+    body.classList.toggle("reveal", revealed);
+    $("revealBtn").textContent = revealed ? "해설 접기" : "해설 보기";
+    $("hideBtn").setAttribute("aria-pressed", String(S.hide));
+  }
+  function toggleReveal() {
+    revealed = !revealed;
+    syncReveal();
+    if (revealed && !mqWide.matches) {
+      sPane.scrollIntoView({ block: "start" });
+    } else if (!revealed && !mqWide.matches) {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  /* ---------- 머리줄 ---------- */
+  function renderTop() {
+    var s = secOf[cur], p = EM.problems[cur];
+    $("crumb").textContent = s.id + "  #" + p.num;
+    $("bmBtn").setAttribute("aria-pressed", String(!!S.bm[cur]));
+    $("bmBtn").classList.toggle("on", !!S.bm[cur]);
+    $("doneBtn").setAttribute("aria-pressed", String(!!S.done[cur]));
+    var i = order.indexOf(cur);
+    $("prevBtn").disabled = i <= 0;
+    $("nextBtn").disabled = i >= order.length - 1;
+    document.title = "공업수학 " + s.id + " #" + p.num;
+  }
+
+  /* ---------- 목록 ---------- */
+  function renderList() {
+    var html = "", any = false;
+    EM.sections.forEach(function (s) {
+      var items = s.nums.filter(function (n) {
+        var id = s.id + "-" + n, has = !!EM.problems[id];
+        if (S.filter === "bm") return has && S.bm[id];
+        if (S.filter === "todo") return has && !S.done[id];
+        return true;
+      });
+      if (!items.length) return;
+      any = true;
+      html += '<div class="sec"><h3><span class="no">' + s.id + '</span>' + esc(s.title) + '<span class="hw">' + s.hw + '</span></h3><div class="nums">';
+      items.forEach(function (n) {
+        var id = s.id + "-" + n, has = !!EM.problems[id];
+        var cls = [has ? "" : "na", id === cur ? "cur" : "", S.done[id] ? "done" : "", S.bm[id] ? "bm" : ""].join(" ").trim();
+        html += '<button data-go="' + id + '" class="' + cls + '"' + (has ? '' : ' disabled title="아직 준비 중"') +
+          (id === cur ? ' aria-current="true"' : '') + ' aria-label="' + s.id + ' ' + n + '번' + (S.bm[id] ? ', 북마크' : '') + (S.done[id] ? ', 풀었음' : '') + '">' + n + '</button>';
+      });
+      html += '</div></div>';
+    });
+    if (!any) html = '<p class="empty">' + (S.filter === "bm" ? "북마크한 문제가 없습니다. 문제 화면 위쪽 별을 누르면 여기에 모입니다." : "남은 문제가 없습니다.") + '</p>';
+    $("list").innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === S.filter));
+    });
+  }
+
+  function openDrawer(open) {
+    if (mqDock.matches) return;
+    body.classList.toggle("drawer-open", open);
+    $("scrim").hidden = !open;
+    $("menuBtn").setAttribute("aria-expanded", String(open));
+    if (open) { var c = document.querySelector("#list .cur"); if (c) c.focus({ preventScroll: false }); }
+  }
+
+  /* ---------- 이동 ---------- */
+  function go(id) {
+    if (!EM.problems[id]) return;
+    cur = id; revealed = false;
+    save("cur", id);
+    try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; }
+    renderQ(); renderS(); renderTop(); renderList();
+    if (!mqWide.matches) window.scrollTo(0, 0); else sPane.scrollTop = 0;
+  }
+  function step(d) {
+    var i = order.indexOf(cur) + d;
+    if (i >= 0 && i < order.length) go(order[i]);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $("menuBtn").addEventListener("click", function () { openDrawer(!body.classList.contains("drawer-open")); });
+  $("scrim").addEventListener("click", function () { openDrawer(false); });
+  $("list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]");
+    if (!b || b.disabled) return;
+    go(b.getAttribute("data-go"));
+    openDrawer(false);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function (b) {
+    b.addEventListener("click", function () { S.filter = b.getAttribute("data-filter"); renderList(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ver]"), function (b) {
+    b.addEventListener("click", function () { setVer(b.getAttribute("data-ver")); });
+  });
+  function setVer(v) { if (v === S.ver) return; S.ver = v; save("ver", v); var y = sPane.scrollTop; renderS(); sPane.scrollTop = y; }
+  function toggleBm() { if (S.bm[cur]) delete S.bm[cur]; else S.bm[cur] = 1; save("bm", S.bm); renderTop(); renderList(); }
+  function toggleDone() { if (S.done[cur]) delete S.done[cur]; else S.done[cur] = 1; save("done", S.done); renderTop(); renderList(); }
+  function toggleHide() { S.hide = !S.hide; save("hide", S.hide); revealed = false; syncReveal(); }
+  $("bmBtn").addEventListener("click", toggleBm);
+  $("doneBtn").addEventListener("click", toggleDone);
+  $("hideBtn").addEventListener("click", toggleHide);
+  $("prevBtn").addEventListener("click", function () { step(-1); });
+  $("nextBtn").addEventListener("click", function () { step(1); });
+  $("revealBtn").addEventListener("click", toggleReveal);
+  $("coverBtn").addEventListener("click", function () { revealed = true; syncReveal(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+    var k = e.key;
+    if (k === "Escape") { openDrawer(false); return; }
+    if (k === "ArrowLeft") { step(-1); e.preventDefault(); }
+    else if (k === "ArrowRight") { step(1); e.preventDefault(); }
+    else if (k === " ") {
+      if (t && t.tagName === "BUTTON") return;   /* 키보드로 고른 버튼은 Space로 누르게 둔다 */
+      e.preventDefault(); if (covered()) { revealed = true; syncReveal(); } else toggleReveal();
+    }
+    else if (k === "1") setVer("brief");
+    else if (k === "2") setVer("detail");
+    else if (k === "b" || k === "B") toggleBm();
+    else if (k === "d" || k === "D") toggleDone();
+    else if (k === "h" || k === "H") { if (mqWide.matches) toggleHide(); }
+    else if (k === "l" || k === "L") openDrawer(!body.classList.contains("drawer-open"));
+  });
+
+  function onMq() { if (mqDock.matches) { body.classList.remove("drawer-open"); $("scrim").hidden = true; } syncReveal(); }
+  if (mqWide.addEventListener) { mqWide.addEventListener("change", onMq); mqDock.addEventListener("change", onMq); }
+  else { mqWide.addListener(onMq); mqDock.addListener(onMq); }   /* 예전 Safari */
+  window.addEventListener("hashchange", function () {
+    var id = hashId();
+    if (id !== cur && EM.problems[id]) go(id);
+  });
+
+  function hashId() { var h = location.hash.slice(1); try { return decodeURIComponent(h); } catch (e) { return h; } }
+  /* 마우스·터치로 누른 버튼은 포커스를 풀어 둔다 → 그 뒤 Space가 단축키로 동작 */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button");
+    if (b && e.detail > 0) b.blur();
+  });
+
+  /* ---------- 시작 ---------- */
+  var start = hashId();
+  if (!EM.problems[start]) start = load("cur", null);
+  if (!EM.problems[start]) start = order[0];
+  go(start);
+})();
