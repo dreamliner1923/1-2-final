@@ -43,7 +43,9 @@
       '<span class="pnum">Problem ' + p.num + '</span></div>' +
       p.q +
       (p.fig ? '<figure class="fig-wrap">' + p.fig() + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>' : '') +
-      '<div class="qmeta"><span class="src">' + s.hw + '</span><span class="src">교재 p.' + s.page + '</span>' +
+      '<div class="qmeta"><a class="xlink" href="CLAUDE_final-prereq.html#' + fid(s.id) + '">선수개념 ' + s.id + '</a>' +
+      '<a class="xlink" href="tf.html#sec=' + s.id + '">T/F ' + s.id + '</a>' +
+      '<span class="src">' + s.hw + '</span><span class="src">교재 p.' + s.page + '</span>' +
       (p.notes || []).map(function (n) { return '<span class="ref">노트 ' + esc(n) + '</span>'; }).join("") + '</div>';
     window.typeset(qPane);
     qPane.scrollTop = 0;
@@ -103,7 +105,7 @@
       });
       if (!items.length) return;
       any = true;
-      html += '<div class="sec"><h3><span class="no">' + s.id + '</span>' + esc(s.title) + '<span class="hw">' + s.hw + '</span></h3><div class="nums">';
+      html += '<div class="sec" data-sec="' + s.id + '"><h3><span class="no">' + s.id + '</span>' + esc(s.title) + '<span class="hw">' + s.hw + '</span></h3><div class="nums">';
       items.forEach(function (n) {
         var id = s.id + "-" + n, has = !!EM.problems[id];
         var cls = [has ? "" : "na", id === cur ? "cur" : "", S.done[id] ? "done" : "", S.bm[id] ? "bm" : ""].join(" ").trim();
@@ -193,8 +195,22 @@
   else { mqWide.addListener(onMq); mqDock.addListener(onMq); }   /* 예전 Safari */
   window.addEventListener("hashchange", function () {
     var id = hashId();
-    if (id !== cur && EM.problems[id]) go(id);
+    if (/^sec=/.test(id)) { goSec(id.slice(4)); return; }
+    if (EM.problems[id]) { if (id !== cur) go(id); openDrawer(false); }
   });
+  function fid(sec) { return "f" + String(sec).replace(".", ""); }   /* 18.4 -> f184 (선수개념 탭 id) */
+  /* #sec=19.5: 그 절의 첫 문제로. 아직 문제가 없으면 목록을 열어 그 절을 보여 준다 */
+  function goSec(sec) {
+    var first = null;
+    for (var i = 0; i < order.length; i++) if (secOf[order[i]].id === sec) { first = order[i]; break; }
+    if (first) { go(first); return; }
+    if (!cur) go(load("cur", null) && EM.problems[load("cur", null)] ? load("cur", null) : order[0]);
+    S.filter = "all"; renderList();
+    try { history.replaceState(null, "", "#sec=" + sec); } catch (e) { }   /* 주소는 고른 절 그대로 */
+    openDrawer(true);
+    var el = document.querySelector('#list [data-sec="' + sec + '"]');
+    if (el) el.scrollIntoView({ block: "start" });
+  }
 
   function hashId() { var h = location.hash.slice(1); try { return decodeURIComponent(h); } catch (e) { return h; } }
   /* 마우스·터치로 누른 버튼은 포커스를 풀어 둔다 → 그 뒤 Space가 단축키로 동작 */
@@ -205,6 +221,7 @@
 
   /* ---------- 시작 ---------- */
   var start = hashId();
+  if (/^sec=/.test(start)) { goSec(start.slice(4)); return; }
   if (!EM.problems[start]) start = load("cur", null);
   if (!EM.problems[start]) start = order[0];
   go(start);

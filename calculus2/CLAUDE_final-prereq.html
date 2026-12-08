@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAUDE_미적분2 기말 선수개념</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: 시험 전에 펼쳐 보는 공식 카드 — 차분하고 정확하게
+   IDEA: 색인 카드 상자 — 기말 단원에서 거꾸로 찾아가는 색인 + 중단원 카드
+   PICTURE: 카드마다 직접 그린 도식(극좌표, 외적, 이차곡면, 공간곡선, 기울기)
+   COLOUR and TYPE: 흰 종이·먹색·코발트 하나, 형광 노랑은 '기말 연결'에만 / Noto Sans KR + KaTeX
+   LAYOUT: 고정 검색바 → 색인 → 장별 카드 1열, 식 정리는 카드 맨 아래 */
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f4,#101216);--card:light-dark(#fff,#171a20);--ink:light-dark(#15171b,#e6e8ed);--mute:light-dark(#5c6370,#9aa1ad);--line:light-dark(#e1e2de,#2a2f38);--ac:light-dark(#2346c8,#90a8ff);--acs:light-dark(#e9eeff,#1d2640);--hl:light-dark(#fff0a0,#3a3314);--red:light-dark(#cf3f25,#ff8a72);--fx:light-dark(#f4f6fb,#1c2029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,-apple-system,sans-serif;overflow-x:clip}
+html{scroll-padding-top:120px}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,14px)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.35em 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--ac)"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--red)"/></marker>
+<marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--mute)"/></marker>
+</defs></svg>
+
+<style>
+.top{padding:28px 0 8px}
+.top h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0 0 8px;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+.top p{margin:0;color:var(--mute);max-width:62ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#q{flex:1 1 260px;font:inherit;font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+#q:focus,#fin:focus,.chip:focus-visible,.mb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#fin{font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px;flex:1 1 180px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.chip{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;min-height:36px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+#cnt{font-size:13px;color:var(--mute);margin-left:auto}
+</style>
+<header class="wrap top">
+<a href="../index.html" style="display:inline-flex;align-items:center;min-height:44px;margin:0 0 2px;color:var(--ac);font-size:14px;font-weight:700;text-decoration:none">1-2 기말 홈</a>
+<h1>중간 범위 중 기말에 필요한 것만</h1>
+<p>ch14 다중적분·ch15 벡터미적분을 이해하는 데 실제로 쓰이는 중간 개념만 중단원별로 모았습니다. 각 카드는 개념 → 그림 → <b>식 정리</b>(아래) 순서입니다. 번호는 강의자료(한국어판 9판) 기준.</p>
+</header>
+<div class="bar"><div class="wrap">
+<div class="row">
+<input id="q" type="search" placeholder="검색: 외적, 법선, 14.3, 극좌표, ds …" autocomplete="off" aria-label="개념 검색">
+<select id="fin" aria-label="기말 단원으로 거르기"><option value="">기말 단원으로 거르기 (전체)</option></select>
+</div>
+<div class="chips" role="group" aria-label="중요도">
+<button class="chip" data-lv="" aria-pressed="true">전체</button>
+<button class="chip" data-lv="필수" aria-pressed="false">필수</button>
+<button class="chip" data-lv="중요" aria-pressed="false">중요</button>
+<button class="chip" data-lv="참고" aria-pressed="false">참고</button>
+<span id="cnt"></span>
+</div>
+</div></div>
+
+<style>
+.map{margin:18px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px 12px}
+.map summary{font-weight:700;cursor:pointer;padding:10px 0;min-height:44px;display:flex;align-items:center}
+.mr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 12px;padding:8px 0;border-top:1px solid var(--line);align-items:start}
+.mb{font:inherit;font-size:14px;font-weight:700;text-align:left;background:none;border:0;color:var(--ac);padding:4px 0;cursor:pointer;min-height:32px}
+.mr .ls{display:flex;flex-wrap:wrap;gap:6px}
+.mr a{font-size:13px;text-decoration:none;color:var(--ink);background:var(--acs);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+@media(max-width:600px){.mr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+<details class="map" open>
+<summary>색인: 기말 단원 → 필요한 중간 개념</summary>
+<div id="map"></div>
+<p class="note">단원 이름을 누르면 그 단원에 필요한 카드만 남습니다. 연결 관계는 기말 강의자료 목차와 교재 공식을 대조해 Claude가 고른 것입니다(공식 출처 아님).</p>
+</details>
+
+<style>
+.ch{font-size:22px;margin:34px 0 10px;font-weight:800;line-height:1.2}
+.ch small{font-size:13px;font-weight:500;color:var(--mute);margin-left:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;margin:12px 0}
+.card>header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h3{margin:0;font-size:19px;line-height:1.3}
+.no{font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
+.lv{margin-left:auto;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;border:1.5px solid var(--ac);color:var(--ac);white-space:nowrap}
+.lv.must{background:var(--ac);color:#fff}
+.lv.ref{border-color:var(--line);color:var(--mute)}
+.use{background:var(--hl);border-radius:8px;padding:6px 10px;font-size:14px;margin:10px 0 6px}
+.use b{margin-right:4px}
+.card ul{margin:8px 0;padding-left:1.15em}
+.card li{margin:4px 0}
+.figs{display:grid;gap:10px;margin:12px 0}
+figure{margin:0;text-align:center}
+figure svg{width:100%;max-width:400px;height:auto;display:block;margin:0 auto}
+figcaption{font-size:13px;color:var(--mute);margin-top:2px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gal svg{max-width:220px}
+.fx{background:var(--fx);border-radius:10px;padding:10px 14px;margin-top:12px}
+.fx h4{margin:2px 0 4px;font-size:14px;color:var(--mute);font-weight:700}
+.f{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:8px;align-items:center;border-top:1px dashed var(--line);padding:4px 0}
+.f:first-of-type{border-top:0}
+.f>.lb{font-size:13px;color:var(--mute);font-weight:500}
+.pre{margin-top:10px;border:1.5px dashed var(--ac);border-radius:10px;padding:8px 12px}
+.pre>b{font-size:12px;color:var(--ac)}
+@media(max-width:600px){.f{grid-template-columns:minmax(0,1fr);gap:0}.card{padding:14px 12px 16px}.fx{padding:8px 10px}.katex-display>.katex{font-size:.98em}}
+.ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+.c1{stroke:var(--ac);stroke-width:2.2;fill:none}
+.c2{stroke:var(--red);stroke-width:2.4;fill:none}
+.mesh{stroke:var(--ac);stroke-width:.8;fill:none;opacity:.6}
+.faint{stroke:var(--mute);stroke-width:.7;fill:none;opacity:.45}
+.fill{fill:var(--ac);fill-opacity:.13;stroke:var(--ac);stroke-width:1.6}
+.dash{stroke:var(--mute);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+svg text{font:13px "Noto Sans KR",sans-serif;fill:var(--ink)}
+svg text.m{fill:var(--mute);font-size:12px}
+svg text.r{fill:var(--red);font-weight:700}
+svg text.b{fill:var(--ac);font-weight:700}
+.empty{display:none;text-align:center;color:var(--mute);padding:30px 0}
+</style>
+
+<!-- ================= ch9 ================= -->
+<h2 class="ch" data-ch="9">ch9 매개방정식과 극좌표 <small>원서 ch10</small></h2>
+
+<article class="card" id="s9-1" data-ch="9" data-lv="필수" data-k="매개곡선 매개방정식 매개화 parametric 방향 orientation 선분 원 타원 경로">
+<header><span class="no">9.1</span><h3>매개방정식으로 정의된 곡선</h3><span class="lv must">필수</span></header>
+<p class="use"><b>기말 연결</b>15.2 선적분 · 15.4 그린 정리(경계 매개화) · 15.8 스토크스(경계곡선)</p>
+<ul>
+<li>곡선을 $x=f(t),\ y=g(t)$로 쓰는 것. 선적분은 <b>곡선을 먼저 매개화</b>해야 시작할 수 있다.</li>
+<li>$t$가 커지는 쪽이 곡선의 <b>방향</b>. 기말에서 벡터장 선적분은 방향을 뒤집으면 부호가 바뀐다.</li>
+<li>같은 곡선도 매개화는 여러 개. 매개변수를 소거할 때는 $x,y$의 범위를 확인.</li>
+</ul>
+<figure><svg viewBox="0 0 300 185" role="img" aria-label="매개곡선과 접선벡터">
+<path class="c1" d="M30,140 C90,20 170,170 270,50"/>
+<circle cx="30" cy="140" r="4" style="fill:var(--ac)"/><circle cx="270" cy="50" r="4" style="fill:var(--ac)"/>
+<text x="14" y="164" class="m">시작 t=α</text><text x="212" y="38" class="m">끝 t=β</text>
+<circle cx="135" cy="95" r="3.5" style="fill:var(--red)"/>
+<line class="c2" x1="135" y1="95" x2="194" y2="106" marker-end="url(#ahr)"/>
+<text x="150" y="84" class="r">r′(t)</text><text x="112" y="122" class="m">점 r(t)</text>
+</svg><figcaption>$t$가 증가하는 방향으로 진행, $\mathbf r'(t)$는 접선 방향</figcaption></figure>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">원 (반시계 1바퀴)</span>$$x=a\cos t,\quad y=a\sin t,\quad 0\le t\le 2\pi$$</div>
+<div class="f"><span class="lb">타원</span>$$x=a\cos t,\quad y=b\sin t$$</div>
+<div class="f"><span class="lb">그래프 $y=f(x)$</span>$$x=t,\quad y=f(t)$$</div>
+<div class="f"><span class="lb">선분 $P_0\to P_1$</span>$$\mathbf r(t)=(1-t)\mathbf r_0+t\,\mathbf r_1,\quad 0\le t\le1$$</div>
+<div class="f"><span class="lb">방향 뒤집기</span>$$-C:\ \mathbf r(a+b-t),\quad a\le t\le b$$</div>
+</div>
+</article>
+
+<article class="card" id="s9-2" data-ch="9" data-lv="중요" data-k="매개곡선 미적분 호의 길이 ds 넓이 그린 넓이 공식 arc length">
+<header><span class="no">9.2</span><h3>매개곡선의 미적분 — 호의 길이·넓이만</h3><span class="lv">중요</span></header>
+<p class="use"><b>기말 연결</b>15.2 선적분 $\int_C f\,ds$ · 15.4 그린 정리로 넓이 구하기</p>
+<ul>
+<li>작은 호의 길이 $ds$ = 속력 × $dt$. 선적분 $\int_C f\,ds$의 $ds$가 바로 이것.</li>
+<li>매개곡선 아래 넓이 $\int y\,dx$는 그린 정리 넓이 공식 $A=-\oint_C y\,dx$로 이어진다(닫힌 곡선, 반시계).</li>
+<li>접선 기울기·오목성은 기말에서 거의 안 씀(아래 '생략 가능' 참고).</li>
+</ul>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">호의 길이 요소</span>$$\begin{gathered}ds=\sqrt{\Big(\frac{dx}{dt}\Big)^2+\Big(\frac{dy}{dt}\Big)^2}\,dt\\ L=\int_\alpha^\beta ds\end{gathered}$$</div>
+<div class="f"><span class="lb">넓이 ($t:\alpha\to\beta$일 때 $x:a\to b$)</span>$$A=\int_a^b y\,dx=\int_\alpha^\beta g(t)\,f'(t)\,dt$$</div>
+<div class="f"><span class="lb">기울기(참고)</span>$$\frac{dy}{dx}=\frac{dy/dt}{dx/dt}$$</div>
+<div class="pre"><b>기말 미리보기 · 그린 정리 넓이 ($C$ 반시계)</b>$$\begin{gathered}A=\oint_C x\,dy=-\oint_C y\,dx\\=\frac12\oint_C (x\,dy-y\,dx)\end{gathered}$$</div>
+</div>
+</article>
+
+<article class="card" id="s9-3" data-ch="9" data-lv="필수" data-k="극좌표 polar 좌표변환 rcos rsin 원 심장형 cardioid 장미 rose 대칭 원기둥좌표 구면좌표">
+<header><span class="no">9.3</span><h3>극좌표</h3><span class="lv must">필수</span></header>
+<p class="use"><b>기말 연결</b>14.3 극좌표 이중적분 · 14.4 응용 · 14.7 원기둥좌표(= 극좌표 + $z$) · 14.8 구면좌표</p>
+<ul>
+<li>점을 (원점까지 거리 $r$, 극축에서 잰 각 $\theta$)로 표시. 강의자료 14.3도 '극좌표 복습'으로 시작한다.</li>
+<li>원점 중심 원판·고리·부채꼴은 극좌표로 쓰면 $r,\theta$ 범위가 모두 상수가 된다 → 적분이 쉬워짐.</li>
+<li><b>곡선 그래프를 알아야 $\theta$ 범위를 정할 수 있다.</b> 특히 $r=2a\cos\theta$, $r=2a\sin\theta$는 원점을 지나는 원.</li>
+<li>대칭을 쓰면 적분 구간을 반으로 줄일 수 있다.</li>
+</ul>
+<div class="figs">
+<figure><svg viewBox="0 0 260 200" role="img" aria-label="극좌표 점">
+<line class="ax" x1="40" y1="170" x2="248" y2="170" marker-end="url(#ahm)"/>
+<line class="c1" x1="40" y1="170" x2="162.9" y2="84"/>
+<line class="dash" x1="162.9" y1="84" x2="162.9" y2="170"/>
+<path class="ax" d="M75,170 A35,35 0 0 0 68.7,149.9"/>
+<circle cx="162.9" cy="84" r="4.5" style="fill:var(--red)"/>
+<text x="168" y="78" class="r">P(r, θ)</text>
+<text x="88" y="118" class="b">r</text>
+<text x="80" y="162">θ</text>
+<text x="68" y="190" class="m">x = r cos θ</text>
+<text x="168" y="134" class="m">y = r sin θ</text>
+<text x="28" y="186" class="m">O</text>
+<text x="214" y="162" class="m">극축</text>
+</svg><figcaption>극좌표 $(r,\theta)$ ↔ 직교좌표 $(x,y)$</figcaption></figure>
+<div class="gal">
+<figure><svg id="pg1" viewBox="0 0 200 200"></svg><figcaption>$r=a$ : 원</figcaption></figure>
+<figure><svg id="pg2" viewBox="0 0 200 200"></svg><figcaption>$r=2a\cos\theta$ ($a\gt0$, $-\frac{\pi}{2}\le\theta\le\frac{\pi}{2}$)</figcaption></figure>
+<figure><svg id="pg3" viewBox="0 0 200 200"></svg><figcaption>$r=2a\sin\theta$ ($a\gt0$, $0\le\theta\le\pi$)</figcaption></figure>
+<figure><svg id="pg4" viewBox="0 0 200 200"></svg><figcaption>$r=1+\sin\theta$ : 심장형</figcaption></figure>
+<figure><svg id="pg5" viewBox="0 0 200 200"></svg><figcaption>$r=\cos2\theta$ : 4엽 장미</figcaption></figure>
+</div>
+</div>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">변환</span>$$\begin{gathered}x=r\cos\theta,\quad y=r\sin\theta\\ r^2=x^2+y^2,\quad \tan\theta=\frac{y}{x}\end{gathered}$$</div>
+<div class="f"><span class="lb">원 (중심 원점)</span>$$x^2+y^2=a^2\iff r=a$$</div>
+<div class="f"><span class="lb">원 (원점 지남)</span>$$\begin{gathered}x^2+y^2=2ax\iff r=2a\cos\theta\\ x^2+y^2=2ay\iff r=2a\sin\theta\end{gathered}$$</div>
+<div class="f"><span class="lb">직선</span>$$\begin{gathered}y=x\ (x\ge0)\iff\theta=\tfrac{\pi}{4}\ \ (r\ge0)\\ x=a\iff r=a\sec\theta\\ y=a\iff r=a\csc\theta\end{gathered}$$</div>
+<div class="f"><span class="lb">한 점의 여러 표현</span>$$(r,\theta)=(r,\theta+2n\pi)=(-r,\theta+(2n+1)\pi)$$</div>
+<div class="f"><span class="lb">대칭 (식이 안 바뀌면)</span>$$\begin{gathered}\theta\to-\theta:\ x\text{축}\\ \theta\to\pi-\theta:\ y\text{축}\\ r\to-r\ \text{또는}\ \theta\to\theta+\pi:\ \text{원점}\end{gathered}$$</div>
+<div class="pre"><b>기말 미리보기 · 14.3 / 14.7 / 14.8</b>
+$$\begin{aligned}\iint_R f\,dA&=\int_\alpha^\beta\!\int_a^b f(r\cos\theta,r\sin\theta)\\&\qquad\cdot\, r\,dr\,d\theta\end{aligned}$$
+$$\begin{gathered}R:\ 0\le a\le r\le b,\ \ \alpha\le\theta\le\beta\\ (0\le\beta-\alpha\le2\pi)\end{gathered}$$
+$$\begin{gathered}\text{원기둥좌표}\\ x=r\cos\theta,\ y=r\sin\theta,\ z=z\\ dV=r\,dz\,dr\,d\theta\end{gathered}$$
+$$\begin{gathered}\text{구면좌표}\\ x=\rho\sin\phi\cos\theta\\ y=\rho\sin\phi\sin\theta,\ z=\rho\cos\phi\\ dV=\rho^2\sin\phi\,d\rho\,d\theta\,d\phi\end{gathered}$$</div>
+</div>
+</article>
+
+<article class="card" id="s9-4" data-ch="9" data-lv="필수" data-k="극좌표 넓이 부채꼴 교점 polar area rdrdθ dA 극사각형">
+<header><span class="no">9.4</span><h3>극좌표에서의 넓이</h3><span class="lv must">필수</span></header>
+<p class="use"><b>기말 연결</b>14.3 극좌표 이중적분 ($dA=r\,dr\,d\theta$의 근거) · 14.4</p>
+<ul>
+<li>넓이 공식 $\int\frac12 r^2\,d\theta$는 부채꼴 넓이 $\frac12 r^2\theta$를 쌓은 것.</li>
+<li>극좌표 작은 조각(극사각형)은 거의 직사각형: 가로 $\Delta r$ × 세로 $r\Delta\theta$ → <b>넓이 $\approx r\,\Delta r\,\Delta\theta$</b>. 그래서 $dA=r\,dr\,d\theta$ (뒤의 $r$ 빠뜨리면 틀림).</li>
+<li>두 곡선 사이: 교점은 $f(\theta)=g(\theta)$로 구하되, <b>원점에서의 교점은 식으로 안 나올 수 있어 그래프로 확인</b>.</li>
+</ul>
+<figure><svg viewBox="0 0 260 215" role="img" aria-label="극사각형">
+<line class="ax" x1="40" y1="200" x2="250" y2="200" marker-end="url(#ahm)"/>
+<line class="dash" x1="40" y1="200" x2="203.1" y2="123.9"/>
+<line class="dash" x1="40" y1="200" x2="167.3" y2="72.7"/>
+<path class="fill" d="M148.8,149.3 L185,132.4 A160,160 0 0 0 153.1,86.9 L124.9,115.1 A120,120 0 0 1 148.8,149.3 Z"/>
+<path class="ax" d="M67.2,187.3 A30,30 0 0 0 61.2,178.8"/>
+<text x="74" y="180">Δθ</text>
+<text x="176" y="156" class="b">Δr</text>
+<text x="80" y="128" class="b">rΔθ</text>
+<text x="16" y="24" class="r">ΔA ≈ r Δr Δθ</text>
+<text x="30" y="214" class="m">O</text>
+</svg><figcaption>극사각형: $r$이 클수록 같은 $\Delta\theta$라도 조각이 커진다</figcaption></figure>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">부채꼴</span>$$A=\tfrac12 r^2\theta$$</div>
+<div class="f"><span class="lb">극곡선 넓이</span>$$\begin{gathered}A=\int_a^b\tfrac12\,[f(\theta)]^2\,d\theta\\(f\ge0,\ 0\lt b-a\le2\pi)\end{gathered}$$</div>
+<div class="f"><span class="lb">두 곡선 사이</span>$$\begin{gathered}A=\int_a^b\tfrac12\Big([f(\theta)]^2-[g(\theta)]^2\Big)d\theta\\(f\ge g\ge0)\end{gathered}$$</div>
+<div class="f"><span class="lb">이중적분과 연결</span>$$\begin{gathered}\int_a^b\!\int_0^{f(\theta)} r\,dr\,d\theta\\=\int_a^b\tfrac12[f(\theta)]^2\,d\theta\end{gathered}$$</div>
+</div>
+</article>
+
+<!-- ================= ch11 ================= -->
+<h2 class="ch" data-ch="11">ch11 벡터와 공간기하학 <small>원서 ch12</small></h2>
+
+<article class="card" id="s11-1" data-ch="11" data-lv="필수" data-k="삼차원 좌표 공간 구 구면 방정식 완전제곱 팔분공간 거리 부등식 입체 영역 3D">
+<header><span class="no">11.1</span><h3>삼차원 좌표계</h3><span class="lv must">필수</span></header>
+<p class="use"><b>기말 연결</b>14.6 삼중적분(영역 $E$ 기술) · 14.8 구면좌표 · 15.9 발산정리(닫힌 곡면 안 입체)</p>
+<ul>
+<li>공간에서 방정식 하나 = <b>곡면</b>, 부등식 = <b>입체 영역</b>. 삼중적분의 $E$는 부등식으로 주어진다.</li>
+<li>$x^2+y^2=1$은 공간에서 원이 아니라 <b>원기둥</b>.</li>
+<li>구 방정식이 일반형이면 완전제곱으로 중심·반지름 확인. 원점을 지나는 구 $x^2+y^2+z^2=2z$는 구면좌표로 바꾸면 $\rho=2\cos\phi$로 간단해진다.</li>
+</ul>
+<figure><svg id="f-sph" viewBox="0 0 260 230" role="img" aria-label="원점을 지나는 구"></svg><figcaption>$x^2+y^2+(z-1)^2=1$ : 중심 $(0,0,1)$, 반지름 1, 원점에서 $xy$평면에 접함</figcaption></figure>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">거리</span>$$\begin{gathered}|P_1P_2|\\=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}\end{gathered}$$</div>
+<div class="f"><span class="lb">구</span>$$(x-h)^2+(y-k)^2+(z-l)^2=r^2$$</div>
+<div class="f"><span class="lb">완전제곱 예</span>$$\begin{gathered}x^2+y^2+z^2=2z\\ \iff x^2+y^2+(z-1)^2=1\end{gathered}$$</div>
+<div class="f"><span class="lb">영역 예</span>$$\begin{gathered}1\le x^2+y^2+z^2\le4,\ z\le0\\ \text{: 아래쪽 반구 껍질}\end{gathered}$$</div>
+<div class="pre"><b>기말 미리보기 · 14.8 구면좌표로 쓰면</b>$$\begin{gathered}x^2+y^2+z^2=a^2\iff\rho=a\\ x^2+y^2+z^2=2z\iff\rho=2\cos\phi\end{gathered}$$</div>
+</div>
+</article>
+
+<article class="card" id="s11-2" data-ch="11" data-lv="중요" data-k="벡터 성분 크기 길이 단위벡터 ijk 기저 vector 벡터장">
+<header><span class="no">11.2</span><h3>벡터</h3><span class="lv">중요</span></header>
+<p class="use"><b>기말 연결</b>15.1 벡터장 (점마다 벡터 하나씩 붙인 것)</p>
+<ul>
+<li>벡터 = 크기 + 방향. 성분 $\langle a_1,a_2,a_3\rangle = a_1\mathbf i+a_2\mathbf j+a_3\mathbf k$.</li>
+<li>같은 방향 단위벡터는 자기 길이로 나누기 → 법선벡터 $\mathbf n$, 접선벡터 $\mathbf T$ 만들 때 계속 씀.</li>
+<li>평행 ⇔ 한쪽이 다른 쪽의 스칼라배.</li>
+</ul>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">$A(x_1,y_1,z_1)\to B(x_2,y_2,z_2)$</span>$$\overrightarrow{AB}=\langle x_2-x_1,\ y_2-y_1,\ z_2-z_1\rangle$$</div>
+<div class="f"><span class="lb">길이</span>$$|\mathbf a|=\sqrt{a_1^2+a_2^2+a_3^2}$$</div>
+<div class="f"><span class="lb">단위벡터</span>$$\mathbf u=\frac{\mathbf a}{|\mathbf a|}$$</div>
+<div class="pre"><b>기말 미리보기 · 15.1 벡터장</b>$$\begin{gathered}\mathbf F(x,y,z)=P\,\mathbf i+Q\,\mathbf j+R\,\mathbf k\\ (P,Q,R\text{는 }x,y,z\text{의 함수})\end{gathered}$$</div>
+</div>
+</article>
+
+<article class="card" id="s11-3" data-ch="11" data-lv="필수" data-k="내적 dot product 직교 사영 projection 일 work 유량 flux 수직">
+<header><span class="no">11.3</span><h3>내적</h3><span class="lv must">필수</span></header>
+<p class="use"><b>기말 연결</b>15.2 벡터장의 선적분(일) · 15.7 면적분(유량 $\mathbf F\cdot\mathbf n$)</p>
+<ul>
+<li>결과는 <b>스칼라</b>. 내적 = 0 ⇔ 직교.</li>
+<li>$\mathbf a\cdot\mathbf u$ ($\mathbf u$ 단위벡터)는 $\mathbf a$의 $\mathbf u$ 방향 성분. 유량 $\mathbf F\cdot\mathbf n$은 "곡면을 수직으로 뚫고 지나는 성분".</li>
+<li>일 $W=\mathbf F\cdot\mathbf D$ → 곡선을 잘게 잘라 $\mathbf F\cdot\Delta\mathbf r$을 더한 것이 선적분 $\int_C\mathbf F\cdot d\mathbf r$.</li>
+</ul>
+<figure><svg viewBox="0 0 280 170" role="img" aria-label="벡터 사영">
+<line class="c1" x1="30" y1="140" x2="262" y2="140" marker-end="url(#ah)"/>
+<line class="c1" x1="30" y1="140" x2="170" y2="40" marker-end="url(#ah)"/>
+<line class="dash" x1="170" y1="40" x2="170" y2="140"/>
+<path class="ax" d="M160,140 L160,130 L170,130"/>
+<line class="c2" x1="30" y1="140" x2="170" y2="140" marker-end="url(#ahr)"/>
+<path class="ax" d="M60,140 A30,30 0 0 0 54.4,122.6"/>
+<text x="64" y="128">θ</text>
+<text x="250" y="132" class="b">a</text>
+<text x="96" y="78" class="b">b</text>
+<text x="70" y="160" class="r">proj_a b</text>
+</svg><figcaption>$\mathbf b$를 $\mathbf a$ 위로 내린 그림자 = 사영</figcaption></figure>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">정의</span>$$\mathbf a\cdot\mathbf b=a_1b_1+a_2b_2+a_3b_3=|\mathbf a||\mathbf b|\cos\theta$$</div>
+<div class="f"><span class="lb">직교</span>$$\mathbf a\perp\mathbf b\iff\mathbf a\cdot\mathbf b=0$$</div>
+<div class="f"><span class="lb">사영</span>$$\begin{gathered}\operatorname{comp}_{\mathbf a}\mathbf b=\frac{\mathbf a\cdot\mathbf b}{|\mathbf a|}\\ \operatorname{proj}_{\mathbf a}\mathbf b=\frac{\mathbf a\cdot\mathbf b}{|\mathbf a|^2}\,\mathbf a\end{gathered}$$</div>
+<div class="f"><span class="lb">일</span>$$W=\mathbf F\cdot\mathbf D=|\mathbf F||\mathbf D|\cos\theta$$</div>
+<div class="pre"><b>기말 미리보기 · 15.2 / 15.7</b>$$\begin{gathered}\int_C\mathbf F\cdot d\mathbf r=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt\\ \iint_S\mathbf F\cdot d\mathbf S=\iint_S\mathbf F\cdot\mathbf n\,dS\end{gathered}$$</div>
+</div>
+</article>
+
+<article class="card" id="s11-4" data-ch="11" data-lv="필수" data-k="외적 벡터곱 cross product 행렬식 determinant 평행사변형 넓이 오른손 법칙 법선 스칼라 삼중곱 부피 야코비안 jacobian 회전 curl 곡면적">
+<header><span class="no">11.4</span><h3>벡터곱(외적)</h3><span class="lv must">필수</span></header>
+<p class="use"><b>기말 연결</b>14.5·15.6 곡면적 $|\mathbf r_u\times\mathbf r_v|$ · 14.9 야코비안(행렬식) · 15.5 회전 $\nabla\times\mathbf F$ · 15.7 법선 · 15.8 오른손 방향</p>
+<ul>
+<li>$\mathbf a\times\mathbf b$는 <b>벡터</b>이고 $\mathbf a,\mathbf b$ 둘 다에 수직, 방향은 오른손 법칙.</li>
+<li>크기 $|\mathbf a\times\mathbf b|$ = 두 벡터가 만드는 <b>평행사변형 넓이</b> → 곡면 조각 넓이 $dS=|\mathbf r_u\times\mathbf r_v|\,du\,dv$의 근거.</li>
+<li>순서 바꾸면 부호 반대 → 법선 방향(위/아래, 바깥/안쪽)이 뒤집힌다.</li>
+<li>스칼라 삼중곱 = 3×3 행렬식, 그 <b>절댓값</b> = 평행육면체 부피 → 변수변환에서 야코비안의 <b>절댓값</b>이 넓이·부피 확대율인 이유.</li>
+</ul>
+<figure><svg id="f-cross" viewBox="0 0 300 230" role="img" aria-label="외적과 평행사변형"></svg><figcaption>$\mathbf a\times\mathbf b$ ⟂ 평행사변형, 길이 = 그 넓이</figcaption></figure>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">정의</span>$$\begin{gathered}\mathbf a\times\mathbf b=\begin{vmatrix}\mathbf i & \mathbf j & \mathbf k\\ a_1 & a_2 & a_3\\ b_1 & b_2 & b_3\end{vmatrix}\\=\langle a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1\rangle\end{gathered}$$</div>
+<div class="f"><span class="lb">크기</span>$$|\mathbf a\times\mathbf b|=|\mathbf a||\mathbf b|\sin\theta=\text{평행사변형 넓이}$$</div>
+<div class="f"><span class="lb">기저</span>$$\begin{gathered}\mathbf i\times\mathbf j=\mathbf k,\quad \mathbf j\times\mathbf k=\mathbf i,\quad \mathbf k\times\mathbf i=\mathbf j\\ \mathbf b\times\mathbf a=-\,\mathbf a\times\mathbf b\end{gathered}$$</div>
+<div class="f"><span class="lb">평행</span>$$\mathbf a\parallel\mathbf b\iff\mathbf a\times\mathbf b=\mathbf 0$$</div>
+<div class="f"><span class="lb">삼중곱·부피</span>$$\begin{gathered}\mathbf a\cdot(\mathbf b\times\mathbf c)=\begin{vmatrix}a_1 & a_2 & a_3\\ b_1 & b_2 & b_3\\ c_1 & c_2 & c_3\end{vmatrix}\\ V=|\mathbf a\cdot(\mathbf b\times\mathbf c)|\end{gathered}$$</div>
+<div class="pre"><b>기말 미리보기 · 15.6 / 15.5 / 14.9</b>
+$$\begin{gathered}A(S)=\iint_D|\mathbf r_u\times\mathbf r_v|\,dA\\ \mathbf n=\frac{\mathbf r_u\times\mathbf r_v}{|\mathbf r_u\times\mathbf r_v|}\end{gathered}$$
+$$\operatorname{curl}\mathbf F=\nabla\times\mathbf F=\begin{vmatrix}\mathbf i & \mathbf j & \mathbf k\\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z}\\ P & Q & R\end{vmatrix}$$
+$$\begin{gathered}\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}x_u & x_v\\ y_u & y_v\end{vmatrix}\\ dA=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv\end{gathered}$$</div>
+</div>
+</article>
+
+<article class="card" id="s11-5" data-ch="11" data-lv="중요" data-k="직선 평면 방정식 법선벡터 매개방정식 선분 절편 사면체 line plane">
+<header><span class="no">11.5</span><h3>직선과 평면의 방정식</h3><span class="lv">중요</span></header>
+<p class="use"><b>기말 연결</b>14.6 삼중적분(평면으로 잘린 입체) · 15.2 선분 경로 매개화</p>
+<ul>
+<li>평면 $ax+by+cz+d=0$의 계수 $\langle a,b,c\rangle$가 <b>법선벡터</b>.</li>
+<li>교재 예제·연습문제에 자주 나오는 꼴: 좌표평면과 평면 $\frac xa+\frac yb+\frac zc=1$로 둘러싸인 사면체 → $z$에 대해 풀어 위 경계로 사용.</li>
+<li>선적분 경로가 꺾인 선이면 선분마다 매개화해서 더한다.</li>
+</ul>
+<figure><svg id="f-plane" viewBox="0 0 280 230" role="img" aria-label="절편 평면과 사면체"></svg><figcaption>제1팔분공간의 사면체: 아래 $z=0$, 위 평면, 사영 $D$ = $xy$평면 삼각형</figcaption></figure>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">직선</span>$$\begin{gathered}\mathbf r=\mathbf r_0+t\mathbf v,\quad \mathbf v=\langle a,b,c\rangle\\ \iff x=x_0+at\\ y=y_0+bt,\ z=z_0+ct\end{gathered}$$</div>
+<div class="f"><span class="lb">선분</span>$$\mathbf r(t)=(1-t)\mathbf r_0+t\,\mathbf r_1,\quad 0\le t\le1$$</div>
+<div class="f"><span class="lb">평면</span>$$\begin{gathered}a(x-x_0)+b(y-y_0)+c(z-z_0)=0\\ \mathbf n=\langle a,b,c\rangle\end{gathered}$$</div>
+<div class="f"><span class="lb">절편형</span>$$\frac xa+\frac yb+\frac zc=1\ \Rightarrow\ z=c\Big(1-\frac xa-\frac yb\Big)$$</div>
+<div class="f"><span class="lb">두 평면 교선 방향</span>$$\mathbf v=\mathbf n_1\times\mathbf n_2$$</div>
+</div>
+</article>
+
+<article class="card" id="s11-6" data-ch="11" data-lv="필수" data-k="주면 기둥면 원기둥 이차곡면 포물면 원뿔 쌍곡면 타원면 구 말안장 자취 trace cylinder quadric 교선 사영">
+<header><span class="no">11.6</span><h3>주면(기둥면)과 이차곡면</h3><span class="lv must">필수</span></header>
+<p class="use"><b>기말 연결</b>14.6–14.8 삼중적분 영역 그리기 · 15.6 매개곡면 · 15.7 면적분 · 15.9 발산정리</p>
+<ul>
+<li>방정식에서 <b>변수 하나가 빠지면</b> 그 축 방향으로 쭉 뻗은 기둥면 ($x^2+y^2=1$: 원기둥, $z=x^2$: 포물기둥).</li>
+<li>개형은 <b>자취</b>(좌표평면·수평면과의 단면)로 파악.</li>
+<li>기말 교재 예제에 반복해서 나오는 곡면: 구, 원기둥, 포물면 $z=x^2+y^2$, 원뿔 $z=\sqrt{x^2+y^2}$, 평면.</li>
+<li>두 곡면의 경계는 <b>연립해서 교선</b>을 구하고, 그 교선을 $xy$평면에 내린 것이 사영 영역 $D$ (예: $z=x^2+y^2$와 $z=4$ → 교선 $x^2+y^2=4,\ z=4$ → $D:\ x^2+y^2\le4$).</li>
+</ul>
+<div class="gal">
+<figure><svg id="q1" viewBox="0 0 200 175"></svg><figcaption>구 $x^2+y^2+z^2=1$</figcaption></figure>
+<figure><svg id="q2" viewBox="0 0 200 175"></svg><figcaption>원기둥 $x^2+y^2=1$</figcaption></figure>
+<figure><svg id="q3" viewBox="0 0 200 175"></svg><figcaption>포물면 $z=x^2+y^2$</figcaption></figure>
+<figure><svg id="q4" viewBox="0 0 200 175"></svg><figcaption>원뿔 $z^2=x^2+y^2$</figcaption></figure>
+<figure><svg id="q5" viewBox="0 0 200 175"></svg><figcaption>말안장 $z=y^2-x^2$</figcaption></figure>
+<figure><svg id="q6" viewBox="0 0 200 175"></svg><figcaption>일엽쌍곡면 $x^2+y^2-z^2=1$</figcaption></figure>
+</div>
+<div class="fx"><h4>식 정리 (축이 $z$축인 꼴)</h4>
+<div class="f"><span class="lb">타원면</span>$$\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\quad(a=b=c\text{면 구})$$</div>
+<div class="f"><span class="lb">타원포물면</span>$$\frac zc=\frac{x^2}{a^2}+\frac{y^2}{b^2}\quad(\text{1차인 변수가 축})$$</div>
+<div class="f"><span class="lb">쌍곡포물면</span>$$\frac zc=\frac{x^2}{a^2}-\frac{y^2}{b^2}$$</div>
+<div class="f"><span class="lb">원뿔면</span>$$\frac{z^2}{c^2}=\frac{x^2}{a^2}+\frac{y^2}{b^2}$$</div>
+<div class="f"><span class="lb">일엽쌍곡면</span>$$\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\quad(\text{음수항 변수가 축})$$</div>
+<div class="f"><span class="lb">이엽쌍곡면</span>$$-\frac{x^2}{a^2}-\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\quad(\text{두 조각})$$</div>
+<div class="pre"><b>기말 미리보기 · 원기둥($r$)·구면($\rho,\phi$)좌표로 쓰면</b>
+$$\begin{gathered}x^2+y^2=a^2\iff r=a\\ z=x^2+y^2\iff z=r^2\end{gathered}$$
+$$\begin{gathered}z=\sqrt{x^2+y^2}\\ \iff z=r\iff\phi=\tfrac{\pi}{4}\end{gathered}$$</div>
+</div>
+</article>
+
+<!-- ================= ch12 ================= -->
+<h2 class="ch" data-ch="12">ch12 벡터함수 <small>원서 ch13</small></h2>
+
+<article class="card" id="s12-1" data-ch="12" data-lv="필수" data-k="벡터함수 공간곡선 나선 helix 교선 매개화 원기둥 평면 space curve 스토크스 경계">
+<header><span class="no">12.1</span><h3>벡터함수와 공간곡선</h3><span class="lv must">필수</span></header>
+<p class="use"><b>기말 연결</b>15.2 공간의 선적분 · 15.6 매개곡면(같은 발상을 두 변수로) · 15.8 스토크스(경계곡선 매개화)</p>
+<ul>
+<li>$\mathbf r(t)=\langle f(t),g(t),h(t)\rangle$의 끝점이 그리는 곡선 = 공간곡선.</li>
+<li><b>두 곡면의 교선 매개화</b>: 원기둥 $x^2+y^2=a^2$이 끼어 있으면 $x=a\cos t,\ y=a\sin t$로 놓고 다른 식에서 $z$를 구한다.</li>
+<li>요약본의 예 '원기둥 $x^2+y^2=1$ ∩ 평면 $y+z=2$'는 원서 §16.8(한국어판 15.8) 스토크스 정리 예제 1의 곡선 $C$와 같다.</li>
+</ul>
+<figure><svg id="f-curve" viewBox="0 0 300 260" role="img" aria-label="원기둥과 평면의 교선"></svg><figcaption>$x=\cos t,\ y=\sin t,\ z=2-\sin t$ : 원기둥 위의 기울어진 타원</figcaption></figure>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">벡터함수</span>$$\mathbf r(t)=\langle f(t),g(t),h(t)\rangle=f\,\mathbf i+g\,\mathbf j+h\,\mathbf k$$</div>
+<div class="f"><span class="lb">원형나선</span>$$\mathbf r(t)=\langle\cos t,\ \sin t,\ t\rangle$$</div>
+<div class="f"><span class="lb">교선 예</span>$$\begin{gathered}x^2+y^2=1,\ y+z=2\\ \Rightarrow\ \mathbf r(t)=\langle\cos t,\ \sin t,\ 2-\sin t\rangle\\ 0\le t\le2\pi\end{gathered}$$</div>
+<div class="pre"><b>기말 미리보기 · 15.6 매개곡면 (변수 2개)</b>$$\mathbf r(u,v)=\langle x(u,v),\ y(u,v),\ z(u,v)\rangle$$</div>
+</div>
+</article>
+
+<article class="card" id="s12-2" data-ch="12" data-lv="필수" data-k="벡터함수 도함수 미분 접선벡터 단위접선벡터 T r'(t) 적분 dr">
+<header><span class="no">12.2</span><h3>벡터함수의 도함수와 적분</h3><span class="lv must">필수</span></header>
+<p class="use"><b>기말 연결</b>15.2 선적분 ($d\mathbf r=\mathbf r'(t)\,dt$) · 15.3 · 15.8</p>
+<ul>
+<li>미분·적분 모두 <b>성분별</b>로.</li>
+<li>$\mathbf r'(t)$ = 접선벡터(진행 방향). 선적분의 $d\mathbf r$은 $\mathbf r'(t)\,dt$로 바꿔 계산.</li>
+<li>단위접선벡터 $\mathbf T$는 $\int_C\mathbf F\cdot\mathbf T\,ds$ 꼴에서 등장.</li>
+</ul>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">도함수</span>$$\mathbf r'(t)=\langle f'(t),\ g'(t),\ h'(t)\rangle$$</div>
+<div class="f"><span class="lb">단위접선</span>$$\mathbf T(t)=\frac{\mathbf r'(t)}{|\mathbf r'(t)|}$$</div>
+<div class="f"><span class="lb">적분</span>$$\int_a^b\mathbf r(t)\,dt=\Big\langle\int_a^b f,\ \int_a^b g,\ \int_a^b h\Big\rangle$$</div>
+<div class="f"><span class="lb">내적 미분</span>$$(\mathbf u\cdot\mathbf v)'=\mathbf u'\cdot\mathbf v+\mathbf u\cdot\mathbf v'$$</div>
+<div class="pre"><b>기말 미리보기 · 15.2</b>$$\begin{aligned}\int_C\mathbf F\cdot d\mathbf r&=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt\\&=\int_C\mathbf F\cdot\mathbf T\,ds\end{aligned}$$</div>
+</div>
+</article>
+
+<article class="card" id="s12-3" data-ch="12" data-lv="중요" data-k="호의 길이 arc length ds 매끄러운 smooth 속력 선적분">
+<header><span class="no">12.3</span><h3>호의 길이 (곡률은 생략)</h3><span class="lv">중요</span></header>
+<p class="use"><b>기말 연결</b>15.2 스칼라함수의 선적분 $\int_C f\,ds$ · 정리들의 가정 "구분적으로 매끄러운 곡선"</p>
+<ul>
+<li>$ds=|\mathbf r'(t)|\,dt$. 평면이면 9.2의 식과 같다.</li>
+<li><b>매끄러움</b>: $\mathbf r'$ 연속이고 $\mathbf r'(t)\ne\mathbf 0$. 선적분 기본정리·그린·스토크스 정리의 가정에 나온다.</li>
+<li>곡률 $\kappa$, $\mathbf N$, $\mathbf B$는 기말에서 쓰지 않음.</li>
+</ul>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">호의 길이</span>$$\begin{gathered}L=\int_a^b|\mathbf r'(t)|\,dt\\=\int_a^b\sqrt{f'^2+g'^2+h'^2}\,dt\end{gathered}$$</div>
+<div class="f"><span class="lb">호의 길이 함수</span>$$\begin{gathered}s(t)=\int_a^t|\mathbf r'(u)|\,du\\ \frac{ds}{dt}=|\mathbf r'(t)|\end{gathered}$$</div>
+<div class="pre"><b>기말 미리보기 · 15.2</b>$$\int_C f(x,y,z)\,ds=\int_a^b f(\mathbf r(t))\,|\mathbf r'(t)|\,dt$$</div>
+</div>
+</article>
+
+<!-- ================= ch13 ================= -->
+<h2 class="ch" data-ch="13">ch13 편도함수 <small>원서 ch14</small></h2>
+
+<article class="card" id="s13-1" data-ch="13" data-lv="참고" data-k="다변수함수 이변수 정의역 그래프 등위곡선 등고선 등위곡면 level curve 부피">
+<header><span class="no">13.1</span><h3>다변수함수</h3><span class="lv ref">참고</span></header>
+<p class="use"><b>기말 연결</b>14.1 이중적분 = 그래프 아래 부피 · 15.1 기울기장과 등위곡선</p>
+<ul>
+<li>$z=f(x,y)$의 그래프는 곡면. $f\ge0$이면 $\iint_R f\,dA$ = 그 곡면 아래 부피.</li>
+<li>등위곡선 $f(x,y)=k$ (등고선), 3변수는 등위곡면 $f(x,y,z)=k$.</li>
+</ul>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">등위곡선/곡면</span>$$\begin{gathered}f(x,y)=k\\ f(x,y,z)=k\end{gathered}$$</div>
+<div class="f"><span class="lb">정의역 제한</span>$$\text{분모}\ne0,\quad\sqrt{\ \cdot\ }\text{ 안}\ge0,\quad\ln\text{ 진수}\gt0$$</div>
+</div>
+</article>
+
+<article class="card" id="s13-3" data-ch="13" data-lv="필수" data-k="편도함수 편미분 partial 클레로 clairaut 2계 혼합 보존장 판정 잠재함수 potential 편적분 발산 div 그린">
+<header><span class="no">13.3</span><h3>편도함수</h3><span class="lv must">필수</span></header>
+<p class="use"><b>기말 연결</b>15.3 보존장 판정·잠재함수 · 15.4 그린 · 15.5 회전·발산 · 15.9 · 14.9 야코비안</p>
+<ul>
+<li>$f_x$: 나머지 변수를 상수로 보고 $x$로 미분.</li>
+<li><b>클레로 정리</b> $f_{xy}=f_{yx}$ → $\mathbf F=\nabla f$이면 $P_y=Q_x$ (보존장 판정의 근거), $\operatorname{curl}(\nabla f)=\mathbf 0$.</li>
+<li>거꾸로 <b>편적분</b>: $f_x=P$를 $x$로 적분하면 상수 대신 <b>$y$의 함수 $g(y)$</b>(3변수면 $g(y,z)$)가 붙는다 → 잠재함수 구할 때 필수.</li>
+<li>표기: $f_{xy}$는 $x$ 먼저, 그다음 $y$.</li>
+</ul>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">정의</span>$$f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h}$$</div>
+<div class="f"><span class="lb">클레로</span>$$f_{xy},f_{yx}\text{ 연속}\ \Rightarrow\ f_{xy}(a,b)=f_{yx}(a,b)$$</div>
+<div class="f"><span class="lb">편적분</span>$$f_x=P(x,y)\ \Rightarrow\ f=\int P\,dx+g(y)$$</div>
+<div class="pre"><b>기말 미리보기 · 15.3 / 15.4 / 15.5</b>
+$$\begin{gathered}\mathbf F=\langle P,Q\rangle=\nabla f\\ \Rightarrow\ \frac{\partial P}{\partial y}=f_{xy}=f_{yx}=\frac{\partial Q}{\partial x}\end{gathered}$$
+$$\begin{gathered}\oint_C P\,dx+Q\,dy\\=\iint_D\Big(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Big)dA\end{gathered}$$
+$$\operatorname{div}\mathbf F=\nabla\cdot\mathbf F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}$$</div>
+<p class="note">역방향(“$P_y=Q_x$이면 보존장”)은 $P,Q$의 1계 편도함수가 연속이고 영역이 열린 단순연결이면 보장된다 — 15.3에서 다룸.</p>
+</div>
+</article>
+
+<article class="card" id="s13-4" data-ch="13" data-lv="중요" data-k="접평면 선형근사 법선벡터 그래프 곡면적 전미분 tangent plane 위 방향 normal">
+<header><span class="no">13.4</span><h3>접평면과 선형근사</h3><span class="lv">중요</span></header>
+<p class="use"><b>기말 연결</b>14.5·15.6 그래프 곡면의 넓이 · 15.7 그래프 곡면의 유량(위 방향 법선)</p>
+<ul>
+<li>$z=f(x,y)$의 접평면에서 법선벡터 $\langle -f_x,-f_y,1\rangle$을 읽을 수 있다 ($z$성분 양수 = <b>위 방향</b>).</li>
+<li>그 길이 $\sqrt{1+f_x^2+f_y^2}$가 그래프 곡면적 공식의 근호.</li>
+<li>선형근사 아이디어(작은 범위에선 평면처럼)가 곡면적·변수변환 유도의 바탕.</li>
+</ul>
+<figure><svg id="f-tp" viewBox="0 0 300 240" role="img" aria-label="접평면과 법선"></svg><figcaption>곡면 위 한 점의 접평면(빨강)과 법선 $\langle -f_x,-f_y,1\rangle$</figcaption></figure>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">접평면</span>$$\begin{gathered}z-z_0=f_x(x_0,y_0)(x-x_0)\\+f_y(x_0,y_0)(y-y_0)\end{gathered}$$</div>
+<div class="f"><span class="lb">법선 (위 방향)</span>$$\mathbf n=\langle -f_x,\ -f_y,\ 1\rangle$$</div>
+<div class="f"><span class="lb">선형근사</span>$$\begin{gathered}f(x,y)\approx f(a,b)\\+f_x(a,b)(x-a)+f_y(a,b)(y-b)\end{gathered}$$</div>
+<div class="f"><span class="lb">전미분</span>$$dz=f_x\,dx+f_y\,dy$$</div>
+<div class="pre"><b>기말 미리보기 · 14.5 / 15.7 ($z=g(x,y)$, 위 방향)</b>
+$$\begin{gathered}A(S)\\=\iint_D\sqrt{1+\Big(\frac{\partial z}{\partial x}\Big)^2+\Big(\frac{\partial z}{\partial y}\Big)^2}\,dA\end{gathered}$$
+$$\begin{gathered}\iint_S\mathbf F\cdot d\mathbf S\\=\iint_D\Big(-P\frac{\partial g}{\partial x}-Q\frac{\partial g}{\partial y}+R\Big)dA\end{gathered}$$</div>
+</div>
+</article>
+
+<article class="card" id="s13-5" data-ch="13" data-lv="중요" data-k="연쇄법칙 chain rule 수형도 선적분 기본정리 변수변환">
+<header><span class="no">13.5</span><h3>연쇄법칙</h3><span class="lv">중요</span></header>
+<p class="use"><b>기말 연결</b>15.3 선적분의 기본정리(증명의 핵심) · 14.9 변수변환</p>
+<ul>
+<li>경로마다 곱해서 더하기(수형도).</li>
+<li>벡터로 쓰면 $\frac{d}{dt}f(\mathbf r(t))=\nabla f\cdot\mathbf r'(t)$ → 이것을 적분한 것이 선적분의 기본정리.</li>
+</ul>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">경우 1</span>$$\frac{dz}{dt}=\frac{\partial z}{\partial x}\frac{dx}{dt}+\frac{\partial z}{\partial y}\frac{dy}{dt}$$</div>
+<div class="f"><span class="lb">경우 2</span>$$\frac{\partial z}{\partial s}=\frac{\partial z}{\partial x}\frac{\partial x}{\partial s}+\frac{\partial z}{\partial y}\frac{\partial y}{\partial s}$$</div>
+<div class="f"><span class="lb">벡터형</span>$$\frac{d}{dt}f(\mathbf r(t))=\nabla f(\mathbf r(t))\cdot\mathbf r'(t)$$</div>
+<div class="pre"><b>기말 미리보기 · 15.3 선적분의 기본정리</b>$$\int_C\nabla f\cdot d\mathbf r=f(\mathbf r(b))-f(\mathbf r(a))$$</div>
+</div>
+</article>
+
+<article class="card" id="s13-6" data-ch="13" data-lv="필수" data-k="기울기 벡터 gradient 그래디언트 nabla 델 방향도함수 등위곡선 수직 등위곡면 법선 접평면 보존장 기울기장 잠재함수 회전 발산">
+<header><span class="no">13.6</span><h3>방향도함수와 기울기 벡터</h3><span class="lv must">필수</span></header>
+<p class="use"><b>기말 연결</b>15.1 기울기장 · 15.3 보존장 $\mathbf F=\nabla f$ · 15.5 $\nabla\times$, $\nabla\cdot$ · 15.7 곡면의 법선</p>
+<ul>
+<li>$\nabla f=\langle f_x,f_y,f_z\rangle$: ($\nabla f\ne\mathbf 0$일 때) $f$가 가장 빨리 커지는 방향, 크기 = 그 최대 증가율.</li>
+<li>$\nabla f$는 <b>등위곡선(곡면)에 수직</b> → 곡면 $F(x,y,z)=k$의 법선은 $\nabla F$ (단 $\nabla F\ne\mathbf 0$).</li>
+<li>기호 $\nabla$를 연산자로 쓰면: $\nabla f$(기울기), $\nabla\cdot\mathbf F$(발산), $\nabla\times\mathbf F$(회전).</li>
+<li>방향도함수는 $\mathbf u$를 반드시 단위벡터로.</li>
+</ul>
+<figure><svg id="f-grad" viewBox="0 0 300 220" role="img" aria-label="등위곡선과 기울기 벡터"></svg><figcaption>$f=x^2+2y^2$의 등위곡선과 $\nabla f$ — 항상 수직, 바깥(증가) 방향</figcaption></figure>
+<div class="fx"><h4>식 정리</h4>
+<div class="f"><span class="lb">기울기</span>$$\nabla f=\Big\langle\frac{\partial f}{\partial x},\ \frac{\partial f}{\partial y},\ \frac{\partial f}{\partial z}\Big\rangle$$</div>
+<div class="f"><span class="lb">방향도함수</span>$$D_{\mathbf u}f=\nabla f\cdot\mathbf u=|\nabla f|\cos\theta\quad(|\mathbf u|=1)$$</div>
+<div class="f"><span class="lb">등위곡면 접평면</span>$$\begin{gathered}F_x(x-x_0)+F_y(y-y_0)+F_z(z-z_0)=0\\ (F_x,F_y,F_z\text{는 점 }P\text{에서의 값})\end{gathered}$$</div>
+<div class="f"><span class="lb">구의 바깥 법선</span>$$\begin{gathered}\nabla(x^2+y^2+z^2)=2\langle x,y,z\rangle\\ \Rightarrow\ \mathbf n=\frac{\langle x,y,z\rangle}{a}\end{gathered}$$</div>
+<div class="pre"><b>기말 미리보기 · 15.1 / 15.3</b>$$\begin{gathered}\mathbf F\text{ 가 보존장}\iff\mathbf F=\nabla f\\ (f:\text{ 잠재함수})\end{gathered}$$</div>
+</div>
+</article>
+
+<style>
+.skip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:30px 0 10px}
+.skip h2{font-size:18px;margin:0 0 6px}
+.skip li{margin:3px 0;font-size:15px}
+.src{font-size:13px;color:var(--mute);margin:26px 0 50px;border-top:1px solid var(--line);padding-top:14px}
+.src a{color:var(--ac)}
+</style>
+<p class="empty" id="empty">결과 없음 — 다른 키워드(예: 외적, 법선, 14.3, ds)로 찾아보세요.</p>
+
+<section class="skip" id="skip">
+<h2>기말 이해에는 거의 안 쓰이는 것 (생략 가능)</h2>
+<ul>
+<li>9.1 사이클로이드의 성질(최단강하·등시곡선) · 9.2 수평/수직 접선, 2계도함수·오목성 · 9.3 극곡선의 접선 · 9.4 극곡선의 길이</li>
+<li>11.3 방향각·방향코사인 · 11.5 점–평면 거리, 꼬인 위치의 두 직선 거리 · 11.4 토크</li>
+<li>12.2 외적 미분법칙 등 세부 법칙 · 12.3 곡률 $\kappa$, $\mathbf N$, $\mathbf B$, 호의 길이 재매개화</li>
+<li>13.2 극한·연속($\varepsilon$–$\delta$, 경로 판정) · 13.4 미분가능성 이론 · 13.5 음함수 미분 · 13.6 방향도함수 최대화</li>
+<li>13.7 극값·이계도함수 판정 · 13.8 라그랑주 승수</li>
+</ul>
+<p class="note">'생략 가능'은 기말 단원 공식에 직접 쓰이지 않는다는 Claude의 판단입니다. 기말이 누적 범위인지는 모릅니다 — 공지로 확인하세요.</p>
+</section>
+
+<footer class="src">
+<b>출처</b><br>
+· 개념·공식: 업로드 문서 「미적분2_중간범위_개념요약_ch9-13(강의자료기준).md」 (강의자료 = 한국어판 『미적분학 9판』).<br>
+· 기말 연결·미리보기 식: 프로젝트의 기말 강의자료 ch14·ch15 슬라이드 목차(예: 14.3 '(1) 극좌표 복습', 15.6 '접평면·곡면의 넓이'), 원서 Stewart 9e §15.7 식 4(원기둥좌표 삼중적분), §16.7 식 5·6(그래프의 위 방향 법선, $\mathbf n=\mathbf r_u\times\mathbf r_v/|\mathbf r_u\times\mathbf r_v|$)·식 10(그래프 곡면의 유량), §16.8 예제 1(평면 $y+z=2$와 원기둥 $x^2+y^2=1$의 교선).<br>
+· 어떤 중간 개념이 어느 기말 단원에 필요한지, 중요도 표시는 Claude의 판단(비공식).<br>
+· 그림은 Claude가 식으로 직접 그린 도식.
+</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PI=Math.PI,cos=Math.cos,sin=Math.sin;
+const f1=v=>v.toFixed(1);
+
+/* ---------- 2D polar gallery ---------- */
+function polarSvg(id,fn,t0,t1,R,cx0,cy0){
+  const s=$(id);if(!s)return;const W=200,H=200,k=90/R;
+  const X=x=>100+(x-cx0)*k,Y=y=>100-(y-cy0)*k;
+  let pts=[];for(let i=0;i<=360;i++){const t=t0+(t1-t0)*i/360,r=fn(t);pts.push(f1(X(r*cos(t)))+','+f1(Y(r*sin(t))))}
+  s.innerHTML=`<line class="ax" x1="4" y1="${f1(Y(0))}" x2="196" y2="${f1(Y(0))}"/><line class="ax" x1="${f1(X(0))}" y1="196" x2="${f1(X(0))}" y2="4"/><polygon class="fill" points="${pts.join(' ')}"/><text x="188" y="${f1(Y(0)-6)}" class="m">x</text><text x="${f1(X(0)+6)}" y="14" class="m">y</text>`;
+}
+polarSvg('#pg1',t=>1,0,2*PI,1.35,0,0);
+polarSvg('#pg2',t=>2*cos(t),-PI/2,PI/2,1.35,1,0);
+polarSvg('#pg3',t=>2*sin(t),0,PI,1.35,0,1);
+polarSvg('#pg4',t=>1+sin(t),0,2*PI,1.6,0,.6);
+polarSvg('#pg5',t=>cos(2*t),0,2*PI,1.15,0,0);
+
+/* ---------- 3D projection ---------- */
+const AZ=25*PI/180,EL=20*PI/180;
+function view(s,cx,cy){return p=>{const d=p[0]*cos(AZ)+p[1]*sin(AZ);const u=-p[0]*sin(AZ)+p[1]*cos(AZ),v=p[2]*cos(EL)-d*sin(EL);return [cx+s*u,cy-s*v]}}
+const S=P=>p=>{const q=P(p);return f1(q[0])+','+f1(q[1])};
+function mesh(P,fn,u0,u1,v0,v1,nu,nv,cls){
+  const Q=S(P);let o='';const seg=48;
+  const line=pts=>pts.length>1?`<polyline class="${cls}" points="${pts.join(' ')}"/>`:'';
+  for(let i=0;i<=nu;i++){const u=u0+(u1-u0)*i/nu;let pts=[];for(let j=0;j<=seg;j++){const p=fn(u,v0+(v1-v0)*j/seg);if(p)pts.push(Q(p));else{o+=line(pts);pts=[]}}o+=line(pts)}
+  for(let j=0;j<=nv;j++){const v=v0+(v1-v0)*j/nv;let pts=[];for(let i=0;i<=seg;i++){const p=fn(u0+(u1-u0)*i/seg,v);if(p)pts.push(Q(p));else{o+=line(pts);pts=[]}}o+=line(pts)}
+  return o;
+}
+function axes(P,L){
+  const Q=P,o=Q([0,0,0]);let s='';
+  [[[L,0,0],'x'],[[0,L,0],'y'],[[0,0,L],'z']].forEach(([e,n])=>{const q=Q(e);s+=`<line class="ax" x1="${f1(o[0])}" y1="${f1(o[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" marker-end="url(#ahm)"/><text class="m" x="${f1(q[0]+(n==='x'?-12:5))}" y="${f1(q[1]+(n==='z'?-4:12))}">${n}</text>`});
+  return s;
+}
+function arrow(P,a,b,cls,mk){const p=P(a),q=P(b);return `<line class="${cls}" x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" marker-end="url(#${mk})"/>`}
+function label(P,p,t,cls,dx=0,dy=0){const q=P(p);return `<text class="${cls||''}" x="${f1(q[0]+dx)}" y="${f1(q[1]+dy)}">${t}</text>`}
+function poly(P,ps,cls){return `<polygon class="${cls}" points="${ps.map(S(P)).join(' ')}"/>`}
+
+/* quadric gallery */
+const cosh=Math.cosh,sinh=Math.sinh;
+const Q6=[
+ ['#q1',(u,v)=>[sin(v)*cos(u),sin(v)*sin(u),cos(v)],0,2*PI,0,PI,12,8,1.5],
+ ['#q2',(u,v)=>[cos(u),sin(u),v],0,2*PI,-1,1,12,4,1.5],
+ ['#q3',(u,v)=>[v*cos(u),v*sin(u),v*v],0,2*PI,0,1.1,12,5,1.5],
+ ['#q4',(u,v)=>[v*cos(u),v*sin(u),v],0,2*PI,-1,1,12,6,1.4],
+ ['#q5',(u,v)=>[u,v,v*v-u*u],-1,1,-1,1,8,8,1.5],
+ ['#q6',(u,v)=>[cosh(v)*cos(u),cosh(v)*sin(u),sinh(v)],0,2*PI,-1,1,12,6,1.7]
+];
+Q6.forEach(([id,fn,u0,u1,v0,v1,nu,nv,L])=>{const s=$(id);if(!s)return;const P=view(40,100,95);s.innerHTML=axes(P,L)+mesh(P,fn,u0,u1,v0,v1,nu,nv,'mesh')});
+
+/* 11.1 sphere touching origin */
+(()=>{const s=$('#f-sph');if(!s)return;const P=view(62,125,160);
+ s.innerHTML=axes(P,2.4)+mesh(P,(u,v)=>[sin(v)*cos(u),sin(v)*sin(u),1+cos(v)],0,2*PI,0,PI,14,8,'mesh')+
+ `<circle cx="${f1(P([0,0,1])[0])}" cy="${f1(P([0,0,1])[1])}" r="3.5" style="fill:var(--red)"/>`+label(P,[0,0,1],'(0,0,1)','r',8,4);})();
+
+/* 11.4 cross product */
+(()=>{const s=$('#f-cross');if(!s)return;const P=view(70,140,165);
+ const a=[1.5,0.3,0],b=[0.3,1.5,0],ab=[a[0]+b[0],a[1]+b[1],0];
+ s.innerHTML=axes(P,1.9)+poly(P,[[0,0,0],a,ab,b],'fill')+arrow(P,[0,0,0],a,'c1','ah')+arrow(P,[0,0,0],b,'c1','ah')+arrow(P,[0,0,0],[0,0,1.45],'c2','ahr')+
+ label(P,a,'a','b',-14,14)+label(P,b,'b','b',6,-4)+label(P,[0,0,1.45],'a × b','r',8,6)+label(P,[0.9,0.9,0],'넓이 = |a×b|','m',-38,4);})();
+
+/* 11.5 intercept plane */
+(()=>{const s=$('#f-plane');if(!s)return;const P=view(68,120,170);
+ const A=[1.5,0,0],B=[0,1.6,0],C=[0,0,1.3];
+ s.innerHTML=axes(P,2)+poly(P,[[0,0,0],A,B],'fill')+poly(P,[A,B,C],'fill')+
+ label(P,A,'(a,0,0)','m',8,14)+label(P,B,'(0,b,0)','m',-34,18)+label(P,C,'(0,0,c)','m',-56,4)+label(P,[0.5,0.5,0],'D','b',-4,10)+label(P,C,'x/a+y/b+z/c=1','r',10,-4);})();
+
+/* 12.1 cylinder ∩ plane */
+(()=>{const s=$('#f-curve');if(!s)return;const P=view(52,150,205);
+ const cyl=mesh(P,(u,v)=>[cos(u),sin(u),v],0,2*PI,0,3,16,2,'faint');
+ const pl=poly(P,[[-1.3,-1.3,3.3],[1.3,-1.3,3.3],[1.3,1.3,0.7],[-1.3,1.3,0.7]],'fill');
+ let pts=[];for(let i=0;i<=120;i++){const t=2*PI*i/120;pts.push(S(P)([cos(t),sin(t),2-sin(t)]))}
+ s.innerHTML=axes(P,1.9)+cyl+`<g style="opacity:.55">${pl}</g>`+`<polyline class="c2" points="${pts.join(' ')}"/>`+
+ arrow(P,[1,0,2],[1,0.55,1.45],'c2','ahr')+label(P,[1,0,2],'C','r',-16,4)+label(P,[-1.3,1.3,0.7],'y+z=2','b',-6,16);})();
+
+/* 13.4 tangent plane */
+(()=>{const s=$('#f-tp');if(!s)return;const P=view(62,140,185);
+ const g=(x,y)=>2-0.5*(x*x+y*y),x0=0.7,y0=0.5,z0=g(x0,y0),fx=-x0,fy=-y0;
+ const T=(dx,dy)=>[x0+dx,y0+dy,z0+fx*dx+fy*dy],h=0.32;
+ const n=[-fx,-fy,1],m=0.8/Math.hypot(...n);
+ s.innerHTML=axes(P,2.1)+mesh(P,(u,v)=>[v*cos(u),v*sin(u),g(v*cos(u),v*sin(u))],0,2*PI,0,1.5,14,5,'mesh')+
+ `<polygon points="${[T(-h,-h),T(h,-h),T(h,h),T(-h,h)].map(S(P)).join(' ')}" style="fill:var(--red);fill-opacity:.18;stroke:var(--red);stroke-width:1.4"/>`+
+ arrow(P,[x0,y0,z0],[x0+n[0]*m,y0+n[1]*m,z0+n[2]*m],'c2','ahr')+
+ `<circle cx="${f1(P([x0,y0,z0])[0])}" cy="${f1(P([x0,y0,z0])[1])}" r="3.5" style="fill:var(--red)"/>`+
+ label(P,[x0+n[0]*m,y0+n[1]*m,z0+n[2]*m],'⟨−fx, −fy, 1⟩','r',10,-2);})();
+
+/* 13.6 gradient */
+(()=>{const s=$('#f-grad');if(!s)return;const W=300,H=220,X=x=>W/2+x*62,Y=y=>H/2-y*62;
+ let o=`<line class="ax" x1="10" y1="${Y(0)}" x2="290" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="212" x2="${X(0)}" y2="8"/>`;
+ [0.5,1,2,3].forEach(k=>{let p=[];for(let i=0;i<=100;i++){const t=2*PI*i/100;p.push(f1(X(Math.sqrt(k)*cos(t)))+','+f1(Y(Math.sqrt(k/2)*sin(t))))}o+=`<polygon class="mesh" points="${p.join(' ')}" style="opacity:.9"/>`;
+  o+=`<text class="m" x="${f1(X(Math.sqrt(k))+3)}" y="${f1(Y(0)-4)}">${k}</text>`});
+ [30,105,200,290].forEach(d=>{const t=d*PI/180,x=Math.sqrt(2)*cos(t),y=sin(t),gx=2*x*0.16,gy=4*y*0.16;
+  o+=`<line class="c2" x1="${f1(X(x))}" y1="${f1(Y(y))}" x2="${f1(X(x+gx))}" y2="${f1(Y(y+gy))}" marker-end="url(#ahr)"/><circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="3" style="fill:var(--red)"/>`});
+ o+=`<text class="r" x="${f1(X(1.25)+12)}" y="${f1(Y(0.5)-14)}">∇f</text>`;
+ s.innerHTML=o;})();
+
+/* ---------- 색인(기말 단원 → 카드) ---------- */
+const MAP=[
+['14.1','직사각형 위 이중적분',['s13-1']],
+['14.2','일반 영역 이중적분',['s13-1']],
+['14.3','극좌표 이중적분',['s9-3','s9-4']],
+['14.4','이중적분의 응용',['s9-3','s9-4']],
+['14.5','곡면적',['s13-3','s13-4','s11-4']],
+['14.6','삼중적분',['s11-1','s11-5','s11-6']],
+['14.7','원기둥좌표 삼중적분',['s9-3','s11-6']],
+['14.8','구면좌표 삼중적분',['s9-3','s11-1','s11-6']],
+['14.9','다중적분의 변수변환',['s11-4','s13-3','s13-5']],
+['15.1','벡터장',['s11-2','s13-1','s13-6']],
+['15.2','선적분',['s9-1','s9-2','s11-3','s11-5','s12-1','s12-2','s12-3']],
+['15.3','선적분의 기본정리',['s13-3','s13-5','s13-6']],
+['15.4','그린 정리',['s9-1','s9-2','s13-3']],
+['15.5','회전과 발산',['s11-4','s13-3','s13-6']],
+['15.6','매개곡면과 넓이',['s9-3','s11-4','s11-6','s12-1','s13-4']],
+['15.7','면적분',['s11-3','s11-4','s13-4','s13-6']],
+['15.8','스토크스 정리',['s11-4','s12-1','s12-2']],
+['15.9','발산정리',['s11-1','s11-6','s13-3']]];
+const cards=$$('.card'),title=id=>{const c=document.getElementById(id);return c?c.querySelector('.no').textContent+' '+c.querySelector('h3').textContent:id};
+$('#map').innerHTML=MAP.map(([n,t,ids])=>`<div class="mr"><button class="mb" data-f="${n}">${n} ${t}</button><div class="ls">${ids.map(i=>`<a href="#${i}">${title(i)}</a>`).join('')}</div></div>`).join('');
+$('#fin').innerHTML+=MAP.map(([n,t])=>`<option value="${n}">${n} ${t}</option>`).join('');
+
+/* ---------- 검색 ---------- */
+const idx=cards.map(c=>((c.dataset.k||'')+' '+c.textContent).toLowerCase());
+let lv='';
+function apply(){
+  const terms=$('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const fin=$('#fin').value,need=fin?MAP.find(m=>m[0]===fin)[2]:null;
+  let n=0;
+  cards.forEach((c,i)=>{const ok=terms.every(t=>idx[i].includes(t))&&(!lv||c.dataset.lv===lv)&&(!need||need.includes(c.id));c.hidden=!ok;if(ok)n++});
+  $$('.ch').forEach(h=>{h.hidden=!cards.some(c=>c.dataset.ch===h.dataset.ch&&!c.hidden)});
+  $('#cnt').textContent=n+' / '+cards.length+'개';
+  $('#empty').style.display=n?'none':'block';
+}
+$('#q').addEventListener('input',apply);
+$('#fin').addEventListener('change',apply);
+$$('.chip').forEach(b=>b.addEventListener('click',()=>{lv=b.dataset.lv;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
+$('#map').addEventListener('click',e=>{const b=e.target.closest('.mb');if(!b)return;$('#fin').value=b.dataset.f;apply();const first=cards.find(c=>!c.hidden);if(first)first.scrollIntoView({behavior:'smooth',block:'start'})});
+apply();
+
+/* ---------- 수식 렌더 ---------- */
+if(window.renderMathInElement){
+  renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:'ignore',ignoredTags:['script','noscript','style','textarea','pre','code','option','select','svg']});
+}
+}
+</script>
+</body>
+</html>

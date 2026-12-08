@@ -61,7 +61,7 @@
     }
     var verdict = st === "ok" ? '<span class="verdict ok">맞음</span>' : st === "bad" ? '<span class="verdict bad">틀림</span>' : '';
     return '<article class="item ' + (st === "todo" ? "" : st) + '" data-id="' + esc(it.id) + '">' +
-      '<div class="ihead"><span class="sec">' + esc(it.sec) + '</span>' + (it.note ? '<span class="note">노트 ' + esc(it.note) + '</span>' : '') +
+      '<div class="ihead"><a class="sec" href="CLAUDE_final-prereq.html#f' + esc(it.sec.replace(".", "")) + '" title="' + esc(it.sec) + ' 선수개념">' + esc(it.sec) + '</a>' + (it.note ? '<span class="note">노트 ' + esc(it.note) + '</span>' : '') +
       '<button data-act="bm" class="icon star' + (S.bm[it.id] ? ' on' : '') + '" aria-pressed="' + !!S.bm[it.id] + '" aria-label="북마크">' + STAR + '</button></div>' +
       '<div class="stmt">' + it.s + '</div>' +
       '<div class="ans">' + btn(true) + btn(false) + verdict + '</div>' +
@@ -138,7 +138,31 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-f]"), function (b) {
     b.addEventListener("click", function () { S.f = b.getAttribute("data-f"); render(); window.scrollTo(0, 0); });
   });
-  $("secSel").addEventListener("change", function () { S.sec = this.value; render(); window.scrollTo(0, 0); });
+  $("secSel").addEventListener("change", function () { setSec(this.value, true); window.scrollTo(0, 0); });
+
+  /* 절 고르기 = 주소 #sec=18.4 와 같이 움직인다. 고른 절의 선수개념·과제 풀이 링크를 보여 준다 */
+  var HW = { "18.4": 1, "19.1": 1, "19.2": 1, "19.3": 1, "19.4": 1, "19.5": 1, "19.6": 1 };
+  function setSec(sec, push) {
+    var sel = $("secSel");
+    if (sec && !sel.querySelector('option[value="' + sec + '"]')) {
+      var o = document.createElement("option"); o.value = sec; o.textContent = sec + " (0)"; sel.appendChild(o);
+    }
+    S.sec = sec; sel.value = sec;
+    if (push) { try { history.replaceState(null, "", sec ? "#sec=" + sec : location.pathname + location.search); } catch (e) { } }
+    var nav = $("secLinks");
+    if (sec) {
+      nav.innerHTML = '<a class="xlink" href="CLAUDE_final-prereq.html#f' + sec.replace(".", "") + '">선수개념 ' + esc(sec) + '</a>' +
+        (HW[sec] ? '<a class="xlink" href="solutions.html#sec=' + sec + '">과제 풀이 ' + esc(sec) + '</a>' : '');
+      nav.hidden = false;
+    } else { nav.innerHTML = ""; nav.hidden = true; }
+    render();
+  }
+  function hashSec() {
+    var h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch (e) { }
+    return /^sec=\d+\.\d+$/.test(h) ? h.slice(4) : null;
+  }
+  window.addEventListener("hashchange", function () { var s = hashSec(); if (s !== null && s !== S.sec) setSec(s, false); });
 
   var qt;
   $("q").addEventListener("input", function () {
@@ -198,5 +222,6 @@
     else if (e.key === "a" || e.key === "A") { S.all = !S.all; save("all", S.all); render(); }
   });
 
-  render();
+  var hs = hashSec();
+  if (hs) setSec(hs, false); else render();
 })();

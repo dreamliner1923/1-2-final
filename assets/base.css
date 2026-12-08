@@ -44,6 +44,15 @@ button:disabled { opacity: .4; cursor: default; }
 button.primary { background: var(--book); border-color: var(--book); color: #fff; font-weight: 600; }
 button.primary:active:not(:disabled) { background: #154a8a; }
 button[aria-pressed="true"] { background: var(--book-soft); border-color: var(--book); color: var(--book); font-weight: 600; }
+a.iconlink {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: var(--tap); min-height: var(--tap); border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--paper); color: var(--text); -webkit-tap-highlight-color: transparent;
+}
+a.iconlink:active { background: #e9edf2; }
+/* 다른 페이지로 가는 작은 링크(절 번호 연결) */
+a.xlink { color: var(--book); font-weight: 600; text-decoration: none; border: 1px solid #c9d8ee; background: var(--book-soft); border-radius: 4px; padding: 1px 7px; }
+a.xlink:active { background: #dbe6f6; }
 button.icon { padding: 0; min-width: var(--tap); display: inline-flex; align-items: center; justify-content: center; }
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--book); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
