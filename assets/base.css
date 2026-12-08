@@ -1,0 +1,71 @@
+/* 1-2 기말 공용 바탕
+ * 흰 종이 + 교과서(Zill) 파랑 + 손필기 펜 색(빨강=조건·정리, 초록=곁말).
+ * 주인공은 수식. 주변 UI는 조용히, 누르는 동작에는 애니메이션 없음. */
+:root {
+  --paper: #ffffff;
+  --chrome: #f3f5f8;
+  --rule: #d5dce4;
+  --text: #1c2632;
+  --muted: #5a6776;
+  --book: #1b5aa6;        /* 교과서 절 번호 파랑 */
+  --book-soft: #e9f0f9;
+  --pen-red: #c8262b;     /* 노트의 빨간 펜: 정리 조건, 주의 */
+  --pen-green: #23804a;   /* 노트의 초록 펜: 곁말, 근거 */
+  --pen-blue: #2b45b3;
+  --ok: #1f7a46;  --ok-soft: #e6f4ec;
+  --bad: #c8262b; --bad-soft: #fbeaea;
+  --star: #d99100;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  --serif: "Times New Roman", Times, "Nimbus Roman", "Noto Serif", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+  --tap: 32px;
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (pointer: coarse) { :root { --tap: 44px; } }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; }
+body {
+  font: 15px/1.6 var(--sans);
+  color: var(--text); background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+@media (pointer: coarse) { body { font-size: 16px; } }
+
+button {
+  font: inherit; color: inherit; background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 6px;
+  min-height: var(--tap); padding: 0 12px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  -webkit-appearance: none; appearance: none;
+}
+button:active:not(:disabled) { transform: scale(0.97); background: #e9edf2; }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--book); border-color: var(--book); color: #fff; font-weight: 600; }
+button.primary:active:not(:disabled) { background: #154a8a; }
+button[aria-pressed="true"] { background: var(--book-soft); border-color: var(--book); color: var(--book); font-weight: 600; }
+button.icon { padding: 0; min-width: var(--tap); display: inline-flex; align-items: center; justify-content: center; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--book); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  button:hover:not(:disabled) { border-color: #9aa7b5; }
+  button.primary:hover:not(:disabled) { background: #154a8a; }
+}
+input[type=search], select {
+  font: inherit; color: inherit; background: #fff;
+  border: 1px solid var(--rule); border-radius: 6px;
+  min-height: var(--tap); padding: 0 10px;
+}
+input[type=search] { -webkit-appearance: none; appearance: none; }
+
+.star { color: #b4bcc6; }
+.star.on { color: var(--star); }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.star.on svg.i { fill: currentColor; }
+
+/* KaTeX: 긴 식은 가로 스크롤(잘리지 않게) */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: .6em 0; -webkit-overflow-scrolling: touch; }
+.katex { font-size: 1.08em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
