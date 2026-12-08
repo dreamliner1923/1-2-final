@@ -1,0 +1,66 @@
+/* T/F 목록 — 폰에서 엄지로 쭉 내리며 보는 화면. 넓은 화면에서는 가운데 한 줄 */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--chrome); border-bottom: 1px solid var(--rule);
+  padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+  padding-top: max(8px, env(safe-area-inset-top));
+}
+.top > div { max-width: 760px; margin: 0 auto; }
+.row1 { display: flex; align-items: center; gap: 8px; }
+.row1 h1 { font-size: 17px; margin: 0; flex: none; }
+.score { flex: 1; min-width: 0; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.score b.ok { color: var(--ok); } .score b.bad { color: var(--bad); }
+.row2 { margin-top: 8px; }
+.row2 input { width: 100%; }
+.row3 { margin-top: 8px; display: flex; gap: 8px; align-items: center; }
+.chips { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips button { flex: none; border-radius: 999px; padding: 0 12px; font-size: 14px; }
+.chips button span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.chips button[aria-pressed="true"] span { color: inherit; }
+#secSel { flex: none; max-width: 40%; font-size: 14px; }
+
+.menuwrap { position: relative; }
+.menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 210px;
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 6px;
+  box-shadow: 0 8px 24px rgba(20, 30, 45, .14);
+  transform-origin: top right;
+  transition: opacity 140ms ease-out, transform 140ms ease-out;
+}
+.menu[hidden] { display: block; opacity: 0; transform: scale(.96); pointer-events: none; visibility: hidden; transition: opacity 100ms ease-out, transform 100ms ease-out, visibility 0s linear 100ms; }
+.menu button { display: block; width: 100%; text-align: left; border: 0; }
+.menu button.danger { color: var(--bad); }
+.menu hr { border: 0; border-top: 1px solid var(--rule); margin: 4px 2px; }
+
+/* 목록 */
+#list { max-width: 760px; margin: 0 auto; padding: 4px 0 calc(40px + env(safe-area-inset-bottom)); }
+.item {
+  padding: 14px max(14px, env(safe-area-inset-right)) 14px max(14px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--rule); border-left: 4px solid transparent;
+}
+.item.ok { border-left-color: var(--ok); }
+.item.bad { border-left-color: var(--bad); background: #fffafa; }
+.ihead { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.ihead .sec { color: #fff; background: var(--book); font-weight: 700; padding: 0 6px; border-radius: 3px; }
+.ihead .note { color: var(--pen-green); }
+.ihead .star { margin-left: auto; border: 0; background: transparent; }
+.stmt { font-family: var(--serif); font-size: 17.5px; line-height: 1.6; }
+.ans { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+.ans button { min-width: 64px; font-weight: 700; font-size: 16px; }
+@media (pointer: coarse) { .ans button { min-width: 76px; } }
+.ans button.pick.right { background: var(--ok); border-color: var(--ok); color: #fff; }
+.ans button.pick.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+.ans button.truth:not(.pick) { border: 2px solid var(--ok); color: var(--ok); }
+.verdict { font-size: 14px; font-weight: 600; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.why { margin-top: 10px; padding: 8px 12px; border-left: 3px solid #bfe0cb; background: #f6fbf8; font-size: 15px; line-height: 1.65; }
+.why .key { font-weight: 700; margin-right: 6px; }
+.why .key.t { color: var(--ok); } .why .key.f { color: var(--bad); }
+
+.empty { max-width: 760px; margin: 30px auto; padding: 0 16px; color: var(--muted); }
+.toast {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: #1c2632; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 14px; margin: 0; z-index: 30;
+}
+.toast button { margin-left: 10px; min-height: 28px; background: transparent; color: #9fc3ff; border-color: #4b5a6c; }
