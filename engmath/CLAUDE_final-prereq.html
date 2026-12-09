@@ -222,6 +222,44 @@ $$\begin{gathered}f=\frac gh,\ g,h\text{ 해석},\ h(z_0)=0,\ h'(z_0)\ne0\\ \Rig
 $$\begin{gathered}\int_0^{2\pi}F(\cos\theta,\sin\theta)\,d\theta\\=\oint_{|z|=1}F\!\left(\frac{z+z^{-1}}{2},\frac{z-z^{-1}}{2i}\right)\frac{dz}{iz}\end{gathered}$$
 $$\begin{gathered}\int_{-\infty}^{\infty}f(x)\,dx\\=2\pi i\sum_{\mathrm{Im}\,z_k&gt;0}\mathrm{Res}(f,z_k)\\ (f=P/Q,\ \deg Q\ge\deg P+2,\\ Q\text{의 실근 없음})\end{gathered}$$
 $$\begin{gathered}\lim_{r\to0}\int_{C_r}f\,dz=\pi i\,\mathrm{Res}(f,c)\\ (c:\text{ 실축 위 단순극, Thm 19.6.3})\\ C_r: z=c+re^{i\theta},\ 0\le\theta\le\pi\end{gathered}$$</div>
+<div class="Code-figs" style="word-break:keep-all;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0 6px">
+<figure><svg viewBox="0 0 240 220" role="img" aria-label="z=e^{iθ}: θ가 0에서 2π까지 가면 z는 단위원을 반시계로 한 바퀴">
+<line class="ax" x1="20" y1="110" x2="225" y2="110"/><line class="ax" x1="120" y1="205" x2="120" y2="12"/>
+<circle class="c1" cx="120" cy="110" r="70"/>
+<path class="c1" d="M85,49.4 A70,70 0 0 0 59.4,75" marker-end="url(#ah)"/>
+<path class="c1" d="M155,170.6 A70,70 0 0 0 180.6,145" marker-end="url(#ah)"/>
+<line class="dash" x1="120" y1="110" x2="165" y2="56.4"/><circle cx="165" cy="56.4" r="4.5" style="fill:var(--red)"/>
+<path class="ax" d="M140,110 A20,20 0 0 0 132.9,94.7"/>
+<text x="171" y="50" class="r">z = e<tspan dy="-6" font-size="10">iθ</tspan></text>
+<text x="145" y="104">θ</text><text x="193" y="126" class="m">1</text><text x="200" y="104" class="m">Re</text><text x="126" y="24" class="m">Im</text>
+<text x="20" y="40" class="b">|z| = 1</text>
+</svg><figcaption>$z=e^{i\theta}$: $\theta$가 $0\to2\pi$이면 $z$는 $|z|=1$을 반시계로 한 바퀴, $d\theta=\frac{dz}{iz}$</figcaption></figure>
+<figure><svg viewBox="0 0 260 200" role="img" aria-label="큰 반원 C_R과 [-R,R]로 된 닫힌 경로, 상반평면의 극만 안에 있다">
+<line class="ax" x1="12" y1="140" x2="250" y2="140"/><line class="ax" x1="130" y1="195" x2="130" y2="18"/>
+<path class="c1" d="M225,140 A95,95 0 0 0 35,140"/><line class="c1" x1="35" y1="140" x2="225" y2="140"/>
+<path class="c1" d="M202.8,78.9 A95,95 0 0 0 177.5,57.7" marker-end="url(#ah)"/>
+<line class="c1" x1="70" y1="140" x2="88" y2="140" marker-end="url(#ah)"/><line class="c1" x1="172" y1="140" x2="190" y2="140" marker-end="url(#ah)"/>
+<text x="99" y="110" class="r">×</text><text x="159" y="80" class="r">×</text><text x="144" y="182" class="m">×</text>
+<text x="70" y="104" class="r">z<tspan dy="4" font-size="10">1</tspan></text><text x="171" y="75" class="r">z<tspan dy="4" font-size="10">2</tspan></text>
+<text x="160" y="184" class="m">하반평면 (밖)</text>
+<text x="206" y="62" class="b">C<tspan dy="4" font-size="10">R</tspan></text>
+<text x="22" y="158" class="m">−R</text><text x="221" y="158" class="m">R</text>
+</svg><figcaption>$C=C_R\cup[-R,R]$: $R$을 키워 상반평면의 극을 모두 감싼다. $R\to\infty$이면 $\int_{C_R}f\,dz\to0$ (Thm 19.6.1)</figcaption></figure>
+<figure><svg viewBox="0 0 260 200" role="img" aria-label="실축 위 단순극 c를 작은 반원 -C_r로 피해 가는 경로">
+<line class="ax" x1="12" y1="140" x2="250" y2="140"/><line class="ax" x1="130" y1="195" x2="130" y2="18"/>
+<path class="c1" d="M225,140 A95,95 0 0 0 35,140"/>
+<line class="c1" x1="35" y1="140" x2="108" y2="140"/><line class="c1" x1="152" y1="140" x2="225" y2="140"/>
+<path class="c2" d="M108,140 A22,22 0 0 1 152,140"/>
+<path class="c2" d="M114.4,124.4 A22,22 0 0 1 126.2,118.3" marker-end="url(#ahr)"/>
+<path class="c1" d="M202.8,78.9 A95,95 0 0 0 177.5,57.7" marker-end="url(#ah)"/>
+<line class="c1" x1="55" y1="140" x2="73" y2="140" marker-end="url(#ah)"/><line class="c1" x1="180" y1="140" x2="198" y2="140" marker-end="url(#ah)"/>
+<text x="124" y="145" class="r">×</text><text x="126" y="160" class="r">c</text>
+<text x="164" y="95" class="r">×</text>
+<text x="88" y="112" class="r">−C<tspan dy="4" font-size="10">r</tspan></text>
+<text x="206" y="62" class="b">C<tspan dy="4" font-size="10">R</tspan></text>
+<text x="22" y="158" class="m">−R</text><text x="221" y="158" class="m">R</text>
+</svg><figcaption>실축 위 단순극 $c$는 작은 반원으로 피해 간다. $C_r: z=c+re^{i\theta},\ 0\le\theta\le\pi$이면 $\lim_{r\to0}\int_{C_r}f\,dz=\pi i\,\mathrm{Res}(f,c)$이고, 경로에서는 반대 방향 $-C_r$로 지나가므로 $-\int_{C_r}$로 들어간다 (Thm 19.6.3)</figcaption></figure>
+</div>
 <div class="use" data-c="c-trig"><b>여기서</b>삼각적분 치환 $\cos\theta=\frac{z+z^{-1}}{2}$, $d\theta=\frac{dz}{iz}$, 경로 $|z|=1$ (#111 ex1).</div>
 <div class="use" data-c="c-polar"><b>여기서</b>큰 반원 $z=Re^{i\theta}$, 작은 반원 $z=c+re^{i\theta}$, $0\le\theta\le\pi$ (Thm 19.6.3).</div>
 <div class="use" data-c="c-ml"><b>여기서</b>큰 반원 적분 → 0 ($R\to\infty$). 작은 반원 정리 증명에서 나머지 항 $|I_2|\le\pi rM\to0$ ($r\to0$).</div>
