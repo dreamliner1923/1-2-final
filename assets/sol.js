@@ -1,7 +1,10 @@
-/* 문제-해설 화면 동작. 데이터는 EM.sections / EM.problems (engmath/data/problems.js) */
+/* 문제-해설 화면 동작. 데이터는 EM.sections / EM.problems
+ * 교재 과제(solutions.html)와 노트 예제(Code_examples.html)가 같이 쓴다. 차이는 window.SOLCFG로 준다:
+ *   key: 저장 키 접두사, links(secId): 문제 아래 절 링크 [[글자, 주소], ...], title: 문서 제목 앞부분 */
 (function () {
   "use strict";
-  var KEY = "em-final:sol:";
+  var CFG = window.SOLCFG || {};
+  var KEY = CFG.key || "em-final:sol:";
   function load(k, d) { try { var v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) { /* 사생활 보호 모드 등 */ } }
 
@@ -40,13 +43,15 @@
     var cap = p.figCaption ? esc(p.figCaption).replace(/^(FIGURE [\d.]+)/, "<b>$1</b>") : "";
     qPane.innerHTML =
       '<div class="qhead"><span class="secno">' + s.id + '</span><span class="sectitle">' + esc(s.title) + '</span>' +
-      '<span class="pnum">Problem ' + p.num + '</span></div>' +
+      '<span class="pnum">' + esc(p.head || ("Problem " + p.num)) + '</span></div>' +
       p.q +
       (p.fig ? '<figure class="fig-wrap">' + p.fig() + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>' : '') +
-      '<div class="qmeta"><a class="xlink" href="CLAUDE_final-prereq.html#' + fid(s.id) + '">선수개념 ' + s.id + '</a>' +
-      '<a class="xlink" href="tf.html#sec=' + s.id + '">T/F ' + s.id + '</a>' +
-      '<span class="src">' + s.hw + '</span><span class="src">교재 p.' + s.page + '</span>' +
-      (p.notes || []).map(function (n) { return '<span class="ref">노트 ' + esc(n) + '</span>'; }).join("") + '</div>';
+      '<div class="qmeta">' + secLinks(s.id) +
+      (s.hw ? '<span class="src">' + s.hw + '</span>' : '') + (s.page ? '<span class="src">교재 p.' + s.page + '</span>' : '') +
+      (p.notes || []).map(function (n) { return '<span class="ref">노트 ' + esc(n) + '</span>'; }).join("") + '</div>' +
+      (p.tags && p.tags.length ? '<div class="qtags" aria-label="선수개념 바로가기">' + p.tags.map(function (t) {
+        return '<a class="tag" href="CLAUDE_final-prereq.html#' + t[1] + '">#' + esc(t[0]) + '</a>';
+      }).join("") + '</div>' : '');
     window.typeset(qPane);
     qPane.scrollTop = 0;
   }
@@ -55,13 +60,24 @@
   function covered() { return mqWide.matches && S.hide && !revealed; }
   function renderS() {
     var p = EM.problems[cur];
-    sBody.innerHTML = p[S.ver]() +
-      '<div class="answer"><span class="k">답</span><span>$' + p.answer + '$</span></div>';
+    var v = typeof p[S.ver] === "function" ? p[S.ver]() : (p.imgs ? imgsHTML(p) : "");
+    sBody.innerHTML = v + (p.answer ? '<div class="answer"><span class="k">답</span><span>' + p.answer + '</span></div>' : '');
     window.typeset(sBody);
     Array.prototype.forEach.call(document.querySelectorAll("[data-ver]"), function (b) {
       b.setAttribute("aria-selected", String(b.getAttribute("data-ver") === S.ver));
     });
     syncReveal();
+  }
+  function imgsHTML(p) {
+    return '<div class="noteimgs">' + p.imgs.map(function (m, i) {
+      return '<figure class="noteimg"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" loading="' + (i ? "lazy" : "eager") +
+        '" decoding="async" alt="강의노트 #' + m.page + ' 손필기 풀이"><figcaption>강의노트 #' + m.page + '</figcaption></figure>';
+    }).join("") + '</div>';
+  }
+  function label(s, n) { return (s.labels && s.labels[n]) || n; }
+  function secLinks(sid) {
+    var L = CFG.links ? CFG.links(sid) : [["선수개념 " + sid, "CLAUDE_final-prereq.html#" + fid(sid)], ["T/F " + sid, "tf.html#sec=" + sid]];
+    return L.map(function (x) { return '<a class="xlink" href="' + x[1] + '">' + esc(x[0]) + '</a>'; }).join("");
   }
   function syncReveal() {
     var c = covered();
@@ -69,6 +85,7 @@
     body.classList.toggle("reveal", revealed);
     $("revealBtn").textContent = revealed ? "해설 접기" : "해설 보기";
     $("hideBtn").setAttribute("aria-pressed", String(S.hide));
+    if (window.fitMath && !sBody.hidden) window.fitMath(sBody);   /* 펼친 뒤에야 폭을 잴 수 있다 */
   }
   function toggleReveal() {
     revealed = !revealed;
@@ -83,14 +100,14 @@
   /* ---------- 머리줄 ---------- */
   function renderTop() {
     var s = secOf[cur], p = EM.problems[cur];
-    $("crumb").textContent = s.id + "  #" + p.num;
+    $("crumb").textContent = s.id + "  " + (p.head ? p.head : "#" + p.num);
     $("bmBtn").setAttribute("aria-pressed", String(!!S.bm[cur]));
     $("bmBtn").classList.toggle("on", !!S.bm[cur]);
     $("doneBtn").setAttribute("aria-pressed", String(!!S.done[cur]));
     var i = order.indexOf(cur);
     $("prevBtn").disabled = i <= 0;
     $("nextBtn").disabled = i >= order.length - 1;
-    document.title = "공업수학 " + s.id + " #" + p.num;
+    document.title = (CFG.title || "공업수학") + " " + s.id + " " + (p.head || "#" + p.num);
   }
 
   /* ---------- 목록 ---------- */
@@ -105,12 +122,12 @@
       });
       if (!items.length) return;
       any = true;
-      html += '<div class="sec" data-sec="' + s.id + '"><h3><span class="no">' + s.id + '</span>' + esc(s.title) + '<span class="hw">' + s.hw + '</span></h3><div class="nums">';
+      html += '<div class="sec" data-sec="' + s.id + '"><h3><span class="no">' + s.id + '</span>' + esc(s.title) + '<span class="hw">' + (s.hw || "") + '</span></h3><div class="nums">';
       items.forEach(function (n) {
         var id = s.id + "-" + n, has = !!EM.problems[id];
         var cls = [has ? "" : "na", id === cur ? "cur" : "", S.done[id] ? "done" : "", S.bm[id] ? "bm" : ""].join(" ").trim();
         html += '<button data-go="' + id + '" class="' + cls + '"' + (has ? '' : ' disabled title="아직 준비 중"') +
-          (id === cur ? ' aria-current="true"' : '') + ' aria-label="' + s.id + ' ' + n + '번' + (S.bm[id] ? ', 북마크' : '') + (S.done[id] ? ', 풀었음' : '') + '">' + n + '</button>';
+          (id === cur ? ' aria-current="true"' : '') + ' aria-label="' + s.id + ' ' + esc(label(s, n)) + (S.bm[id] ? ', 북마크' : '') + (S.done[id] ? ', 풀었음' : '') + '">' + esc(label(s, n)) + '</button>';
       });
       html += '</div></div>';
     });

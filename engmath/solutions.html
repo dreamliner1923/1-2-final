@@ -70,6 +70,11 @@
   </button>
 </nav>
 
+<script>
+window.SOLCFG = { key: "em-final:sol:", title: "공업수학 과제", links: function (s) {
+  return [["선수개념 " + s, "CLAUDE_final-prereq.html#f" + s.replace(".", "")], ["노트 예제 " + s, "Code_examples.html#sec=" + s], ["T/F " + s, "tf.html#sec=" + s]];
+} };
+</script>
 <script src="../assets/math.js"></script>
 <script src="../assets/fig.js"></script>
 <script src="data/problems.js"></script>

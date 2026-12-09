@@ -45,13 +45,14 @@ EM.problems = {};
   EM.problems["18.4-23"] = {
     sec: "18.4", num: 23,
     notes: ["#61 Thm 18.4.1", "#64 Thm 18.4.2", "#66 ex4 (C = C₁ + C₂)", "#109 (M1)/(M2)"],
+    tags: [["orientation (−C)", "c-param"], ["analytic", "c-ana"], ["key result ∮dz/(z−z₀)ⁿ", "c-key"]],
     q: String.raw`
 <p>Use Theorems 18.4.1 and 18.4.2, when appropriate, to evaluate the given integral along the indicated closed contour.</p>
 $$\oint_C \frac{3z+1}{z(z-2)^2}\,dz;$$
 <p>$C$ is given in FIGURE 18.4.4.</p>`,
     fig: figContour,
     figCaption: "FIGURE 18.4.4 Contour in Problem 23",
-    answer: String.raw`-\pi i`,
+    answer: String.raw`$-\pi i$`,
 
     brief: function () { return String.raw`
 <p>$f(z)=\dfrac{3z+1}{z(z-2)^2}$ is not analytic at $z=0,\ z=2$ ($z=0$ inside the left loop, $z=2$ inside the right loop).</p>

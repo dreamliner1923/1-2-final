@@ -142,6 +142,7 @@
 
   /* 절 고르기 = 주소 #sec=18.4 와 같이 움직인다. 고른 절의 선수개념·과제 풀이 링크를 보여 준다 */
   var HW = { "18.4": 1, "19.1": 1, "19.2": 1, "19.3": 1, "19.4": 1, "19.5": 1, "19.6": 1 };
+  var EXS = { "18.4": 1, "19.1": 1, "19.2": 1, "19.3": 1, "19.4": 1, "19.5": 1, "19.6": 1, "20.3": 1 };
   function setSec(sec, push) {
     var sel = $("secSel");
     if (sec && !sel.querySelector('option[value="' + sec + '"]')) {
@@ -152,6 +153,7 @@
     var nav = $("secLinks");
     if (sec) {
       nav.innerHTML = '<a class="xlink" href="CLAUDE_final-prereq.html#f' + sec.replace(".", "") + '">선수개념 ' + esc(sec) + '</a>' +
+        (EXS[sec] ? '<a class="xlink" href="Code_examples.html#sec=' + sec + '">노트 예제 ' + esc(sec) + '</a>' : '') +
         (HW[sec] ? '<a class="xlink" href="solutions.html#sec=' + sec + '">과제 풀이 ' + esc(sec) + '</a>' : '');
       nav.hidden = false;
     } else { nav.innerHTML = ""; nav.hidden = true; }
