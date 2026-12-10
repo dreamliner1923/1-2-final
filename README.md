@@ -14,3 +14,7 @@
 ## 미적분2
 
 - [기말 선수개념](https://dreamliner1923.github.io/1-2-final/calculus2/CLAUDE_final-prereq.html) (중간 ch9·11·12·13 중 ch14·15에 필요한 것)
+
+## 논리회로
+
+- [게이트 지연 시뮬레이터](https://dreamliner1923.github.io/logic-circuit-lab/) (필기본 회로 89개, Logic03-2~07, 별도 레포 logic-circuit-lab)
