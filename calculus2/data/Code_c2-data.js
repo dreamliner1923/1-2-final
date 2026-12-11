@@ -1036,7 +1036,7 @@ window.C2 = {
 "sec": "15.3",
 "t": "보존적 판정과 잠재함수 찾기",
 "imgs": [],
-"body": "<div class=\"key\">$$\\mathbf F=P\\mathbf i+Q\\mathbf j\\ \\text{ 가 단순연결 영역에서 } \\frac{\\partial P}{\\partial y}=\\frac{\\partial Q}{\\partial x}\\ \\Rightarrow\\ \\text{보존적}$$</div>\n<ul><li>필요조건: 보존적이면 항상 $P_y=Q_x$. 이것이 깨지면 바로 '보존적 아님'.</li>\n<li>3차원: $\\nabla\\times\\mathbf F=\\mathbf 0$ (15.5).</li>\n<li>잠재함수 찾기: $f_x=P$ 를 $x$ 로 적분 → $f=\\int P\\,dx+g(y,z)$ → $f_y=Q$ 와 비교해 $g$ 결정 → $f_z=R$ 과 비교.</li></ul>",
+"body": "<div class=\"key\">$$\\mathbf F=P\\mathbf i+Q\\mathbf j\\ \\text{ 가 단순연결 영역에서 } \\frac{\\partial P}{\\partial y}=\\frac{\\partial Q}{\\partial x}\\ \\Rightarrow\\ \\text{보존적}$$</div>\n<ul><li>조건: $P,Q$ 가 열린 단순연결 영역 $D$ 에서 연속인 1계 편도함수를 가질 것.</li>\n<li>필요조건: 보존적이면 항상 $P_y=Q_x$. 이것이 깨지면 바로 '보존적 아님'.</li>\n<li>3차원: $\\nabla\\times\\mathbf F=\\mathbf 0$ (15.5).</li>\n<li>잠재함수 찾기: $f_x=P$ 를 $x$ 로 적분 → $f=\\int P\\,dx+g(y,z)$ → $f_y=Q$ 와 비교해 $g$ 결정 → $f_z=R$ 과 비교.</li></ul>",
 "rep": "69",
 "probs": [
 69,
@@ -1346,7 +1346,7 @@ window.C2 = {
 "경계가 같으면 곡면이 달라도 값이 같음"
 ]
 ],
-"body": "<div class=\"key\">$$\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S$$</div>\n<ul><li>$C$ 의 방향: 법선 $\\mathbf n$ 쪽에 머리를 두고 걸을 때 곡면이 왼쪽(오른손 규칙).</li>\n<li>교선 $C$ 의 선적분 → 그 교선을 경계로 하는 가장 쉬운 곡면(보통 평면)에서 면적분.</li>\n<li>곡면 위 curl 면적분 → 경계 곡선의 선적분, 또는 같은 경계를 가진 더 쉬운 곡면으로 교체.</li>\n<li>평면 $xy$ 의 경우 그린 정리와 같다.</li></ul>",
+"body": "<div class=\"key\">$$\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S$$</div>\n<ul><li>조건: $S$ 는 방향이 정해진 구간별로 매끄러운 곡면, 경계 $C$ 는 구간별로 매끄러운 단순닫힌곡선, $\\mathbf F$ 의 성분이 $S$ 를 포함하는 열린 영역에서 연속 편도함수.</li>\n<li>$C$ 의 방향: 법선 $\\mathbf n$ 쪽에 머리를 두고 걸을 때 곡면이 왼쪽(오른손 규칙).</li>\n<li>교선 $C$ 의 선적분 → 그 교선을 경계로 하는 가장 쉬운 곡면(보통 평면)에서 면적분.</li>\n<li>곡면 위 curl 면적분 → 경계 곡선의 선적분, 또는 같은 경계를 가진 더 쉬운 곡면으로 교체.</li>\n<li>평면 $xy$ 의 경우 그린 정리와 같다.</li></ul>",
 "rep": "72",
 "probs": [
 72,
@@ -1389,7 +1389,7 @@ window.C2 = {
 "예제 2의 영역"
 ]
 ],
-"body": "<div class=\"key\">$$\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iiint_E\\nabla\\cdot\\mathbf F\\,dV\\qquad(S=\\partial E,\\ \\text{바깥 방향})$$</div>\n<ul><li>닫힌 곡면 전체의 플럭스 → div 의 삼중적분. 원기둥·구·원뿔 경계면 여러 장을 각각 계산할 필요가 없다.</li>\n<li>$\\nabla\\cdot\\mathbf F$ 가 상수 $c$ 이면 플럭스 $=c\\cdot V(E)$.</li>\n<li>열린 곡면이면 뚜껑을 덮어 닫은 뒤, 뚜껑의 플럭스를 빼는 방법도 있다.</li></ul>",
+"body": "<div class=\"key\">$$\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iiint_E\\nabla\\cdot\\mathbf F\\,dV\\qquad(S=\\partial E,\\ \\text{바깥 방향})$$</div>\n<ul><li>조건: $E$ 는 단순 입체 영역, $S$ 는 그 경계 닫힌곡면(바깥 방향), $\\mathbf F$ 의 성분이 $E$ 를 포함하는 열린 영역에서 연속 편도함수.</li>\n<li>닫힌 곡면 전체의 플럭스 → div 의 삼중적분. 원기둥·구·원뿔 경계면 여러 장을 각각 계산할 필요가 없다.</li>\n<li>$\\nabla\\cdot\\mathbf F$ 가 상수 $c$ 이면 플럭스 $=c\\cdot V(E)$.</li>\n<li>열린 곡면이면 뚜껑을 덮어 닫은 뒤, 뚜껑의 플럭스를 빼는 방법도 있다.</li></ul>",
 "rep": "89",
 "probs": [
 89,
@@ -3114,7 +3114,7 @@ window.C2 = {
 ],
 "q": "$C$ 가 반시계 방향 단위원일 때 $\\displaystyle\\oint_C\\sqrt{x^2+y^2}\\,dx+y\\big(xy+\\ln(x+\\sqrt{x^2+y^2})\\big)dy$ 를 구하라.",
 "a": "$\\dfrac{\\pi}{4}$",
-"n": "$Q$ 의 $\\ln$ 항은 음의 $x$축 위에서 정의되지 않지만 앞의 $y$ 때문에 연속으로 이어지고, $Q_x-P_y=y^2$ 이 유계라서 문제 의도대로 그린 정리를 적용했다(엄밀한 근거 확인은 하지 않음).",
+"n": "$Q$ 의 $\\ln$ 항은 음의 $x$축 위에서 정의되지 않지만 앞의 $y$ 때문에 연속으로 이어지고, $Q_x-P_y=y^2$ 이 유계라서 문제 의도대로 그린 정리를 적용했다. 단위원을 직접 매개화해도 $\\int_0^{2\\pi}\\sin^2\\theta\\cos^2\\theta\\,d\\theta=\\frac{\\pi}{4}$ 이고 $\\ln$ 항 적분은 $\\theta$ 에 대해 홀함수라 $0$ 이므로 답이 같다.",
 "sec": "15.4"
 },
 "96": {

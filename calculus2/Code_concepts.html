@@ -439,11 +439,11 @@ document.addEventListener('click',e=>{
   const im=t.closest('.imgs img');if(im){lastFocus=im;zm.querySelector('img').src=im.src;zm.querySelector('img').alt=im.alt;zm.querySelector('figcaption').textContent=im.alt;zm.hidden=false;return;}
   const a=t.closest('.toc a');if(a){e.preventDefault();const id=a.getAttribute('href').slice(1);reveal(id);history.replaceState(null,'','#'+id);}
 });
-let mt;
+/* 메모 저장 타이머는 칸마다 따로(ta._mt): 다른 카드로 바로 옮겨 써도 앞 카드 저장이 취소되지 않게 */
 document.addEventListener('input',e=>{
   const ta=e.target.closest('.memo textarea');if(!ta)return;
-  const cd=ta.closest('.card');clearTimeout(mt);
-  mt=setTimeout(()=>{const v=ta.value;if(v.trim())MEMO[cd.id]=v;else delete MEMO[cd.id];sv('c2c-memo',MEMO);
+  const cd=ta.closest('.card');clearTimeout(ta._mt);
+  ta._mt=setTimeout(()=>{const v=ta.value;if(v.trim())MEMO[cd.id]=v;else delete MEMO[cd.id];sv('c2c-memo',MEMO);
     cd.querySelector('.memo-b').classList.toggle('has',!!MEMO[cd.id]);cd.querySelector('.memo').classList.toggle('has',!!MEMO[cd.id]);},300);
 });
 window.addEventListener('hashchange',()=>reveal(location.hash.slice(1),true));

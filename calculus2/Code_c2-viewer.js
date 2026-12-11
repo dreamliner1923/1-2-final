@@ -48,12 +48,12 @@
     window.typeset(qPane);
     if (window.FigFit) FigFit.apply(qPane);
     qPane.scrollTop = 0;
-    var box = $("memoBox"), t;
+    var box = $("memoBox"), t, k = cur; /* k: 이 메모가 속한 문제(타이머 도중 문제를 넘겨도 원래 문제에 저장) */
     box.addEventListener("input", function () {
       clearTimeout(t);
       t = setTimeout(function () {
         var v = box.value.trim();
-        if (v) S.memo[cur] = box.value; else delete S.memo[cur];
+        if (v) S.memo[k] = box.value; else delete S.memo[k];
         save("memo", S.memo); renderList();
       }, 300);
     });
