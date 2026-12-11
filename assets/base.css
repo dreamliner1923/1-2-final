@@ -29,6 +29,7 @@ body {
   font: 15px/1.6 var(--sans);
   color: var(--text); background: var(--paper);
   -webkit-font-smoothing: antialiased;
+  word-break: keep-all; overflow-wrap: break-word;  /* 한글이 글자 중간에서 줄바꿈되지 않게 */
 }
 @media (pointer: coarse) { body { font-size: 16px; } }
 

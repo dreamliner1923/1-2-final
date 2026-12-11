@@ -34,12 +34,13 @@ body.drawer-open #drawer { transform: none; visibility: visible; transition: tra
 .dhead { position: sticky; top: calc(-1 * max(10px, env(safe-area-inset-top))); background: var(--paper); padding: 4px 0 8px; z-index: 1; }
 .dnote { margin: 8px 2px 0; color: var(--muted); font-size: 13px; }
 
-.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 7px; padding: 2px; gap: 2px; background: #fff; }
-.seg button { border: 0; border-radius: 5px; min-height: calc(var(--tap) - 4px); }
+.seg { display: flex; max-width: 100%; border: 1px solid var(--rule); border-radius: 7px; padding: 2px; gap: 2px; background: #fff; }
+.seg button { flex: 1 1 auto; border: 0; border-radius: 5px; min-height: calc(var(--tap) - 4px); padding: 0 8px; white-space: nowrap; }
 .seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--book); color: #fff; font-weight: 600; }
 
 .sec { margin: 14px 0 4px; }
 .sec h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; display: flex; gap: 8px; align-items: baseline; }
+.sec h3 .no, .sec h3 .hw { flex: none; white-space: nowrap; }
 .sec h3 .no { color: #fff; background: var(--book); padding: 0 6px; border-radius: 3px; font-variant-numeric: tabular-nums; }
 .sec h3 .hw { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 12px; }
 .nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 6px; }
@@ -67,6 +68,8 @@ body.drawer-open #drawer { transform: none; visibility: visible; transition: tra
 .fig-wrap figcaption { font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 2px; }
 .fig-wrap figcaption b { color: var(--book); }
 svg.fig { width: 100%; max-width: 440px; height: auto; overflow: visible; }
+/* 폰: 그림이 문제 글과 한 화면에 같이 들어오도록 높이를 묶는다(가로는 비율대로 줄어듦) */
+#qPane svg.fig { max-height: 46vh; max-height: 46dvh; }
 svg.fig .ax line, svg.fig .tick { stroke: #2b3440; stroke-width: 1.1; }
 svg.fig .ax polygon { fill: #2b3440; }
 svg.fig .cv { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
@@ -150,6 +153,12 @@ body.reveal #sPane { display: block; }
   #sPane { display: block; border-top: 0; border-left: 1px solid var(--rule); background: #fcfdfe; }
   .sbar { position: sticky; top: -22px; background: #fcfdfe; padding: 6px 0 8px; margin-top: -6px; z-index: 2; }
   .pager { position: static; }
+  /* 문제 칸: 글과 그림이 한 화면에 다 보이게. 칸이 모자라면 그림이 먼저 줄어든다. */
+  #qPane { display: flex; flex-direction: column; }
+  #qPane > * { flex: none; }
+  #qPane > .fig-wrap { flex: 0 1 auto; min-height: 150px; display: flex; flex-direction: column; align-items: center; margin: 8px 0; }
+  #qPane > .fig-wrap svg.fig { flex: 0 1 auto; min-height: 0; max-height: none; }
+  #qPane > .fig-wrap figcaption { flex: none; }
 }
 /* 아주 넓은 화면: 목록을 왼쪽에 고정 */
 @media (min-width: 1200px) {

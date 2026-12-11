@@ -143,7 +143,7 @@
     body.classList.toggle("drawer-open", open);
     $("scrim").hidden = !open;
     $("menuBtn").setAttribute("aria-expanded", String(open));
-    if (open) { var c = document.querySelector("#list .cur"); if (c) c.focus({ preventScroll: false }); }
+    if (open) { var c = document.querySelector("#list .cur"); if (c) c.focus({ preventScroll: true }); if (window.ListNav) setTimeout(ListNav.reveal, 0); }
   }
 
   /* ---------- 이동 ---------- */
@@ -153,6 +153,7 @@
     save("cur", id);
     try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; }
     renderQ(); renderS(); renderTop(); renderList();
+    if (window.ListNav) ListNav.reveal();
     if (!mqWide.matches) window.scrollTo(0, 0); else sPane.scrollTop = 0;
   }
   function step(d) {
@@ -193,8 +194,18 @@
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
     var k = e.key;
     if (k === "Escape") { openDrawer(false); return; }
-    if (k === "ArrowLeft") { step(-1); e.preventDefault(); }
-    else if (k === "ArrowRight") { step(1); e.preventDefault(); }
+    if (k === "ArrowLeft" || k === "k" || k === "K") { step(-1); e.preventDefault(); }
+    else if (k === "ArrowRight" || k === "j" || k === "J") { step(1); e.preventDefault(); }
+    else if (k === "ArrowUp" || k === "ArrowDown") {   /* 목록 격자에서 위/아래 칸 */
+      e.preventDefault();
+      var nb = window.ListNav && ListNav.neighbor(k === "ArrowDown" ? 1 : -1);
+      if (nb) go(nb.getAttribute("data-go")); else step(k === "ArrowDown" ? 1 : -1);
+    }
+    else if (k === "PageDown" || k === "PageUp") {   /* 해설 스크롤 */
+      e.preventDefault();
+      var sc = mqWide.matches ? sPane : document.scrollingElement, h = mqWide.matches ? sPane.clientHeight : innerHeight;
+      sc.scrollBy({ top: (k === "PageDown" ? 1 : -1) * h * 0.85, behavior: "smooth" });
+    }
     else if (k === " ") {
       if (t && t.tagName === "BUTTON") return;   /* 키보드로 고른 버튼은 Space로 누르게 둔다 */
       e.preventDefault(); if (covered()) { revealed = true; syncReveal(); } else toggleReveal();
