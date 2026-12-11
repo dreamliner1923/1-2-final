@@ -57,7 +57,7 @@
     if (!pane) return;
     current = pane;
     var memo = pane.querySelector(":scope > .memo");
-    if (memo) memo.style.marginTop = "";
+    if (memo) memo.style.marginTop = memo.style.display = "";
     reset(pane);
     if (mq.matches) place(pane);
     pinMemo(pane);
@@ -78,7 +78,9 @@
     var svg = fig && fig.querySelector("svg.fig");
     if (!svg || !svg.viewBox || !svg.viewBox.baseVal || !svg.viewBox.baseVal.width) return;
     var vb = svg.viewBox.baseVal, ratio = vb.width / vb.height;
-    var items = kids(pane, fig);
+    /* 메모 칸은 그림 크기를 정할 때 빼고 잰다 (그림이 먼저, 메모는 남는 자리 맨 아래) */
+    var memo = pane.querySelector(":scope > .memo");
+    var items = kids(pane, fig).filter(function (c) { return c !== memo; });
     if (!items.length) return;
 
     var cs = getComputedStyle(pane);
@@ -95,6 +97,11 @@
       return w > 0 ? { w: w, h: w / ratio } : { w: 0, h: 0 };
     }
 
+    var memoH = 0;
+    if (memo) {
+      memoH = memo.offsetHeight + px(getComputedStyle(memo).marginTop);
+      memo.style.display = "none";
+    }
     fig.style.display = "none";
 
     /* 1) 아래 배치 */
@@ -121,6 +128,13 @@
     }
 
     fig.style.display = "";
+    if (memo) memo.style.display = "";
+    /* 아래 배치에서 메모까지 한 화면에 넣으려면 그림을 줄여야 하는데,
+     * 15% 넘게 줄어야 하면 그림을 그대로 두고 메모는 스크롤 아래로 보낸다 */
+    if (best.mode === "stack" && memo && best.h > 0) {
+      var fit = size(W, H - stackText - capH - 16 - memoH);
+      if (fit.w >= best.w * 0.85) { best.w = fit.w; best.h = fit.h; }
+    }
     if (best.mode === "side") {
       pane.style.gridTemplateColumns = best.tw + "px minmax(0,1fr)";
       pane.style.gridTemplateRows = "repeat(" + items.length + ", auto) 1fr";
