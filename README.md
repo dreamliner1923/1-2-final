@@ -19,6 +19,10 @@
 
 - [기말 벼락치기](https://dreamliner1923.github.io/1-2-final/entre/Code_cram.html) (9–15주차 = 5·6·7·9·8·10장, 도표 그림·교수강조 표시, 강의 PDF + 영상 전사 기반, 14주차 자료 없음)
 
+## 일반물리2
+
+- [기말 공식집](https://dreamliner1923.github.io/1-2-final/physics2/Code_formulas.html) (강의노트 6개 순서: 26 · 27 · 28~29 I · 28~29 II · 30 · 31장, 공식만, 유도·계산은 버튼, 검색·단축키 `?`)
+
 ## 논리회로
 
 - [게이트 지연 시뮬레이터](https://dreamliner1923.github.io/logic-circuit-lab/) (필기본 회로 89개, Logic03-2~07, 별도 레포 logic-circuit-lab)
