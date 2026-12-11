@@ -1,9 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>qa</title>
-<style>body{margin:0;font:12px sans-serif;background:#888}#row{display:flex;gap:8px;align-items:flex-start;padding:4px}.b{background:#fff}.b p{margin:0;padding:2px 4px;background:#222;color:#fff}.w{overflow:hidden}iframe{border:0;transform-origin:0 0;background:#fff}</style>
-<div id="row"></div>
-<script>
-var q=new URLSearchParams(location.search),u=q.get("u")||"../calculus2/Code_problems.html#54";
-var sizes=(q.get("s")||"1440x900,1180x820,820x1180,390x844").split(",").map(function(s){return s.split("x").map(Number)});
-var H=960,tot=0;sizes.forEach(function(s){tot+=s[0]*Math.min(1,(H-20)/s[1])});var k=Math.min(1,(1900-8*sizes.length)/tot);
-sizes.forEach(function(s){var sc=Math.min(1,(H-20)/s[1])*k,b=document.createElement("div");b.className="b";b.innerHTML="<p>"+s[0]+"×"+s[1]+"</p>";var w=document.createElement("div");w.className="w";w.style.width=s[0]*sc+"px";w.style.height=s[1]*sc+"px";var f=document.createElement("iframe");f.src=u;f.width=s[0];f.height=s[1];f.style.transform="scale("+sc+")";w.appendChild(f);b.appendChild(w);document.getElementById("row").appendChild(b)});
-</script>
