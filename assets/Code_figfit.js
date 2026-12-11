@@ -37,12 +37,43 @@
     });
   }
 
+  /* 메모 칸: 부수 기능이라 문제에서 떼어 문제 칸 맨 아래에 붙인다.
+   * 남는 세로 공간만큼 위 여백을 늘린다 (글·그림 크기는 그대로). */
+  function pinMemo(pane) {
+    var memo = pane.querySelector(":scope > .memo");
+    if (!memo) return;
+    memo.style.marginTop = "";
+    if (!mq.matches) return;
+    var cs = getComputedStyle(pane), ms = getComputedStyle(memo);
+    var r = pane.getBoundingClientRect();
+    var contentBottom = r.top + pane.clientTop + pane.clientHeight - px(cs.paddingBottom);
+    var memoBottom = memo.getBoundingClientRect().bottom + pane.scrollTop + px(ms.marginBottom);
+    var extra = Math.floor(contentBottom - memoBottom);
+    if (extra > 0) memo.style.marginTop = (px(ms.marginTop) + extra) + "px";
+  }
+
   function layout(pane) {
     pane = pane || current;
     if (!pane) return;
     current = pane;
+    var memo = pane.querySelector(":scope > .memo");
+    if (memo) memo.style.marginTop = "";
     reset(pane);
-    if (!mq.matches) return;
+    if (mq.matches) place(pane);
+    pinMemo(pane);
+    watch(pane);
+  }
+
+  /* 칸 크기가 바뀌면(해설 가리기, 목록 열고 닫기 등) 다시 맞춘다 */
+  var ro = window.ResizeObserver ? new ResizeObserver(function () { later(); }) : null, watched = null;
+  function watch(pane) {
+    if (!ro || watched === pane) return;
+    if (watched) ro.unobserve(watched);
+    ro.observe(pane);
+    watched = pane;
+  }
+
+  function place(pane) {
     var fig = pane.querySelector(":scope > .fig-wrap");
     var svg = fig && fig.querySelector("svg.fig");
     if (!svg || !svg.viewBox || !svg.viewBox.baseVal || !svg.viewBox.baseVal.width) return;
