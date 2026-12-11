@@ -8,594 +8,714 @@
 <title>Code_앙트레프레너십 회계 기말 벼락치기</title>
 <link rel="stylesheet" href="../assets/base.css">
 <style>
-/* 앙트레프레너십 시대의 회계 — 9~15주차(5·6·7·9·8·10장) 벼락치기 한 장.
- * 근거: 강의 PDF(김보영 교수) + 9주차 5.1·5.2, 13주차 8.1·8.2 영상 자동 전사.
- * 외부 CDN 없음(수식은 CSS 분수) → 오프라인에서도 그대로 보임. */
-main { max-width: 760px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 60px; }
+/* 앙트레프레너십 시대의 회계 9~15주차 벼락치기.
+ * 그림 먼저, 글은 키워드만. 근거: 강의 PDF(도표까지 이미지로 확인) + 5장·8장 영상 전사.
+ * 외부 CDN 없음 → 오프라인에서도 보임. 막대그래프는 data-chart를 아래 스크립트가 SVG로 그린다. */
+main { max-width: 720px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 14px 60px; }
 .home { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--book); font-weight: 700; text-decoration: none; font-size: 14px; }
-h1 { font-size: 22px; margin: 4px 0 6px; }
-.lead { color: var(--muted); margin: 0 0 4px; font-size: 14px; }
-.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 8px 0; margin: 10px 0 0; }
-.bar .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-#q { flex: 1 1 200px; }
-.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-.chips button { font-size: 13px; padding: 0 10px; }
-#cnt { font-size: 12px; color: var(--muted); margin-left: auto; }
-@media (max-width: 600px) { .chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; } .chips button { flex: none; } }
+h1 { font-size: 21px; margin: 2px 0 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--muted); margin: 4px 0 0; align-items: center; }
 
-section.ch { margin-top: 26px; }
-section.ch > h2 { font-size: 18px; margin: 0 0 2px; color: var(--book); }
-section.ch > .meta { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
-.card { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; margin: 0 0 10px; background: #fff; }
-.card h3 { font-size: 15px; margin: 0 0 6px; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
-.card p, .card ul, .card ol { margin: 4px 0; }
-.card ul, .card ol { padding-left: 20px; }
+/* 표시 3종 */
+.em, .trap, .lec { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 4px; padding: 0 6px; line-height: 19px; white-space: nowrap; vertical-align: 1px; }
+.em { background: var(--pen-red); color: #fff; }
+.trap { background: #fff3d6; color: #8a5a00; border: 1px solid #e9b949; }
+.lec { background: #efe9fb; color: #5b3fa8; border: 1px solid #c9b8ef; }
+q.say { display: block; quotes: none; font-size: 12.5px; color: var(--pen-red); margin: 3px 0 0; }
+q.say i { font-style: normal; color: var(--muted); font-size: 11px; margin-left: 4px; }
+
+.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 6px 0; margin-top: 8px; }
+.bar .row { display: flex; gap: 6px; align-items: center; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.bar .row::-webkit-scrollbar { display: none; }
+.bar button { flex: none; font-size: 13px; padding: 0 10px; }
+.bar .row + .row { margin-top: 6px; }
+#q { flex: 1 1 140px; min-width: 120px; }
+
+/* TOP 목록 */
+.top { border: 2px solid var(--pen-red); border-radius: 10px; padding: 8px 12px 10px; margin: 14px 0 0; background: #fff8f8; scroll-margin-top: 100px; }
+.top h2 { font-size: 15px; margin: 2px 0 6px; color: var(--pen-red); }
+.top ol { margin: 0; padding-left: 22px; font-size: 14px; }
+.top li { margin: 3px 0; }
+.top a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.top small { color: var(--muted); }
+
+section.ch { margin-top: 24px; scroll-margin-top: 100px; }
+section.ch > h2 { font-size: 17px; margin: 0; color: #fff; background: var(--book); border-radius: 8px; padding: 6px 12px; }
+section.ch > h2 small { font-weight: 400; opacity: .85; font-size: 12.5px; margin-left: 6px; }
+.card { border: 1px solid var(--rule); border-radius: 8px; padding: 9px 12px; margin: 8px 0 0; background: #fff; scroll-margin-top: 100px; }
+.card.emc { border-left: 4px solid var(--pen-red); }
+.card h3 { font-size: 15px; margin: 0 0 6px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.card ul { margin: 4px 0; padding-left: 18px; }
 .card li { margin: 2px 0; }
-.hot { color: var(--pen-red); font-weight: 700; font-size: 12px; border: 1px solid var(--pen-red); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
-.src { font-size: 11.5px; color: var(--pen-green); margin-top: 6px; }
-.warn { font-size: 13px; color: var(--pen-red); background: var(--bad-soft); border-radius: 6px; padding: 6px 10px; margin: 6px 0; }
+.card p { margin: 4px 0; }
 b.k { color: var(--pen-red); }
-.f { display: block; background: var(--book-soft); border-radius: 6px; padding: 8px 12px; margin: 6px 0; font-weight: 600; overflow-x: auto; }
-.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; }
+.f { display: block; background: var(--book-soft); border-left: 3px solid var(--book); border-radius: 4px; padding: 6px 10px; margin: 6px 0; font-weight: 700; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; font-weight: 700; }
 .fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 4px; }
-.fr > span:last-child { padding: 0 4px; }
-table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 6px 0; }
-th, td { border: 1px solid var(--rule); padding: 4px 7px; text-align: left; vertical-align: top; }
-th { background: var(--chrome); font-weight: 600; }
+.src { font-size: 11px; color: var(--pen-green); margin-top: 6px; }
+.note { font-size: 12.5px; color: var(--muted); }
+.diff { font-size: 12.5px; color: var(--pen-red); background: var(--bad-soft); border-radius: 6px; padding: 5px 9px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0; }
+th, td { border: 1px solid var(--rule); padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: var(--chrome); font-weight: 700; }
 td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.hl { background: #fff0f0; font-weight: 700; }
+td.c, th.c { text-align: center; }
 .tw { overflow-x: auto; }
-details.ex { border-top: 1px dashed var(--rule); margin-top: 8px; padding-top: 6px; }
-details.ex summary { cursor: pointer; font-weight: 600; color: var(--book); min-height: var(--tap); display: flex; align-items: center; }
-details.ex .ans { background: var(--ok-soft); border-radius: 6px; padding: 6px 10px; margin-top: 4px; }
+details.ex { border-top: 1px dashed var(--rule); margin-top: 8px; }
+details.ex summary { cursor: pointer; font-weight: 600; color: var(--book); min-height: var(--tap); display: flex; align-items: center; font-size: 13.5px; }
+details.ex .ans { background: var(--ok-soft); border-radius: 6px; padding: 6px 10px; margin-bottom: 4px; font-size: 13.5px; }
 .hide { display: none !important; }
-footer { margin-top: 30px; font-size: 12px; color: var(--muted); }
+
+/* 그림 공통 */
+.chart svg.ch { max-width: 440px; }
+svg.ch { display: block; width: 100%; max-width: 560px; height: auto; margin: 6px auto; font-family: var(--sans); }
+.cap { font-size: 11.5px; color: var(--muted); text-align: center; margin: -2px 0 4px; }
+
+/* 상자 도식 */
+.tree { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 6px 0; }
+.tree .root { grid-column: 1 / -1; text-align: center; font-weight: 800; background: var(--book); color: #fff; border-radius: 6px; padding: 4px; }
+.box { border: 1.5px solid var(--rule); border-radius: 6px; padding: 5px 7px; font-size: 12.5px; background: #fff; }
+.box > b:first-child { display: block; font-size: 13px; margin-bottom: 2px; }
+.box.hot { border-color: var(--pen-red); background: #fff6f6; }
+.box.no { border: 1.5px dashed var(--pen-red); background: #fff; color: var(--pen-red); }
+.box.blue { border-color: #9fbbe0; background: var(--book-soft); }
+.box.green { border-color: #9bcdb0; background: var(--ok-soft); }
+.box.gray { background: var(--chrome); }
+.box.lecb { border-color: #c9b8ef; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 6px 0; }
+.span2 { grid-column: span 2; }
+.span3 { grid-column: 1 / -1; }
+
+/* 시간 띠 */
+.tl { display: flex; margin: 22px 0 24px; position: relative; font-size: 12px; }
+.tl > div { position: relative; padding: 6px 4px; text-align: center; color: #fff; font-weight: 700; line-height: 1.3; }
+.tl > div:first-child { border-radius: 6px 0 0 6px; }
+.tl > div:last-child { border-radius: 0 6px 6px 0; }
+.tl .t { position: absolute; top: -18px; left: 0; color: var(--text); font-weight: 600; font-size: 11px; white-space: nowrap; }
+.tl .b { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); color: var(--muted); font-weight: 500; font-size: 11px; white-space: nowrap; }
+
+/* 흐름 · 비교 */
+.flow { display: flex; align-items: stretch; gap: 4px; margin: 6px 0; }
+.flow .box { flex: 1 1 0; text-align: center; }
+.flow .op { align-self: center; font-weight: 800; color: var(--muted); }
+.vs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: stretch; margin: 6px 0; }
+.vs .mid { align-self: center; font-weight: 800; color: var(--muted); font-size: 12px; }
+.big { font-size: 20px; font-weight: 800; }
+
+footer { margin-top: 28px; font-size: 11.5px; color: var(--muted); }
+@media (max-width: 420px) { .tree, .grid3 { grid-template-columns: minmax(0, 1fr); } .span2 { grid-column: auto; } .grid2.keep { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid3.keep3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid3.keep3 .box { padding: 5px; font-size: 12px; } }
 </style>
 </head>
 <body>
 <main>
 <a class="home" href="../index.html">1-2 기말 홈</a>
-<h1>앙트레프레너십 시대의 회계 — 기말 벼락치기</h1>
-<p class="lead">9~15주차 = 5·6·7·9·8·10장(주차 순). 장마다 개념 카드 → 공식 → 예제(누르면 풀이). <span class="hot">★강조</span> = 교수가 영상에서 "외우세요/별표/중요"라고 한 것.</p>
-<p class="lead">14주차 자료는 드라이브 폴더에 없어서 빠져 있음. 7·6·9·10장은 영상 전사가 없어 PDF만 근거.</p>
-
-<div class="bar"><div class="row">
-  <input id="q" type="search" placeholder="검색: 당좌차월, 영업권, 정률법, 할증 …" autocomplete="off" aria-label="검색">
-  <button id="hotOnly" aria-pressed="false">★강조만</button>
-  <button id="openAll" aria-pressed="false">풀이 전부 펼치기</button>
+<h1>앙트레프레너십 회계 — 기말 벼락치기</h1>
+<div class="legend">
+  <span><span class="em">교수강조</span> 영상에서 "외우세요·별표·가장 중요"라고 한 것</span>
+  <span><span class="trap">함정</span> 헷갈리기 쉬운 것</span>
+  <span><span class="lec">강의만</span> PDF엔 없고 영상에서만 말한 것</span>
 </div>
-<div class="chips" role="group" aria-label="장 이동">
-  <button data-go="c5">5장 현금</button><button data-go="c6">6장 재고</button><button data-go="c7">7장 유형</button>
-  <button data-go="c9">9장 자본</button><button data-go="c8">8장 무형</button><button data-go="c10">10장 부채</button>
-  <button data-go="sum">공식 한 장</button><span id="cnt"></span>
-</div></div>
+<p class="note" style="margin:6px 0 0">범위 9~15주차 = 5·6·7·9·8·10장 (14주차 자료 없음). 영상 전사는 5장·8장만 있어서 <span class="em">교수강조</span>는 이 두 장에만 있어요. 6·7·9·10장은 PDF가 파란 글씨로 강조한 키워드를 <b class="k">빨간 굵은 글씨</b>로 표시.</p>
+
+<div class="bar">
+  <div class="row">
+    <input id="q" type="search" placeholder="검색" autocomplete="off" aria-label="검색">
+    <button id="emOnly" aria-pressed="false">교수강조만</button>
+    <button id="openAll" aria-pressed="false">풀이 펼치기</button>
+  </div>
+  <div class="row" role="group" aria-label="장 이동">
+    <button data-go="top">TOP</button><button data-go="c5">5 현금</button><button data-go="c6">6 재고</button><button data-go="c7">7 유형</button>
+    <button data-go="c9">9 자본</button><button data-go="c8">8 무형</button><button data-go="c10">10 부채</button><button data-go="pair">헷갈림</button><button data-go="sum">공식</button>
+  </div>
+</div>
+
+<!-- ===================== TOP ===================== -->
+<div class="top" id="top">
+<h2>교수가 직접 찍은 것 (영상 기준, 이것부터)</h2>
+<ol>
+<li><a href="#k-ratio">유동비율 = 유동자산 ÷ 유동부채 × 100%</a> <small>"공식이니까 외우셔야"</small></li>
+<li><a href="#k-cash">회계상 현금의 종류</a> <small>"외우셔야", 통화대용증권 별표</small></li>
+<li><a href="#k-cash">우표·수입인지 = 현금 아님 → 소모품</a> <small>"현금이 아닌 것에서 많이 나와요"</small></li>
+<li><a href="#k-ce">현금성자산 = 취득 시점부터 만기 3개월 이내</a> <small>"셋째에 별표, 꼭 기억"</small></li>
+<li><a href="#k-cur">당좌예금 / 당좌차월 = 부채</a> <small>"별표, 5장에서 가장 중요"</small></li>
+<li><a href="#k-iakind">무형자산 종류</a> <small>"반드시 알아두셔야"</small></li>
+<li><a href="#k-iaam">무형자산 상각이 유형자산과 다른 점</a> <small>"차이점 꼭 기억"</small></li>
+<li><a href="#k-gw">영업권 = 인수대가 − 순자산 공정가치</a> <small>"중점적으로 잘 기억"</small></li>
+<li><a href="#k-rd">연구비(비용) / 개발비(자산) / 경상개발비(비용)</a> <small>"잘 들으세요, 가장 중요"</small></li>
+</ol>
+</div>
 
 <!-- ===================== 5장 ===================== -->
 <section class="ch" id="c5">
-<h2>9주차 · 5장 부정이나 도난 가능성이 큰 현금</h2>
-<p class="meta">유동성·유동비율 / 현금 및 현금성자산 / 당좌예금·당좌수표 / 현금관리(내부통제)</p>
+<h2>5장 현금 <small>9주차 · 부정이나 도난 가능성이 큰 현금</small></h2>
 
-<div class="card hot-c">
-<h3>유동성과 유동비율 <span class="hot">★공식 외우기</span></h3>
-<ul>
-<li><b>유동성</b> = 자산을 현금화하는 데 걸리는 시간(현금으로 전환하는 능력).</li>
-<li>기준은 <b class="k">1년</b>: 1년 이내 현금화 → 유동자산, 초과 → 비유동자산. 부채도 1년 이내 상환 → 유동부채, 초과 → 비유동부채.</li>
-<li>1년 기준인 이유: 정상 영업주기(현금 투입→다시 현금)가 보통 1년 이내.</li>
-</ul>
+<div class="card emc" id="k-ratio">
+<h3>유동성 · 유동비율 <span class="em">교수강조</span></h3>
+<q class="say">"공식이니까 외우셔야 됩니다" <i>5.1 04:18</i></q>
 <span class="f">유동비율 = <span class="fr"><span>유동자산</span><span>유동부채</span></span> × 100%</span>
-<p>높을수록 안전. 100% 미만이면 1년 내 갚을 빚 &gt; 1년 내 현금화 자산 → 위험.</p>
-<details class="ex"><summary>예: (주)S전자 / 예제 5-1</summary><div class="ans">
-S전자: 5,400만 ÷ 3,000만 = <b>180%</b> (안정적).<br>
-예제 5-1: 1억 ÷ 2억 × 100% = <b>50%</b> → 산업평균 120%보다 크게 낮음 → 안전성 취약.
-</div></details>
-<p class="src">PDF 5장 1절 · 강의 5.1 [04:18–07:15]</p>
-</div>
-
-<div class="card hot-c">
-<h3>회계상 현금의 종류 <span class="hot">★외우기 · 통화대용증권 별표</span></h3>
-<div class="tw"><table>
-<tr><th>구분</th><th>내용</th></tr>
-<tr><td>통화</td><td>지폐·동전. 외화도 포함(거래일 환율로 기록, 기말에 원화로 평가)</td></tr>
-<tr><td>요구불예금</td><td>보통예금·당좌예금 (입출금이 자유로운 통장)</td></tr>
-<tr><td>타인발행수표</td><td>자기앞수표·당좌수표</td></tr>
-<tr><td><b class="k">통화대용증권</b></td><td>국고환급금통지서 · 만기경과 채권(만기 지난 받을어음 등) · 우편환증서 · 배당금통지표 · 이자표</td></tr>
-</table></div>
-<p class="warn">함정: <b>우표·수입인지</b>는 현금이 아님(교환수단 X). 금액 크면 <b>소모품</b>, 적으면 우편요금 등 <b>비용</b>으로 처리.</p>
-<details class="ex"><summary>예제 5-2: 현금및현금성자산이 아닌 것은? ① 현금 ② 만기경과채권 ③ 취득시점부터 만기 3개월 이내 RP ④ 우표</summary><div class="ans">
-<b>④ 우표</b>.
-</div></details>
-<p class="src">PDF 도표 5-2(그림이라 텍스트 없음) · 표 항목은 강의 5.1 [08:16–23:14] 기준</p>
-</div>
-
-<div class="card hot-c">
-<h3>현금성자산의 3조건 <span class="hot">★셋째 조건</span></h3>
-<ol>
-<li>이자율 변동에 따른 가치변동 위험이 거의 없을 것</li>
-<li>큰 거래비용 없이 쉽게 현금으로 바꿀 수 있을 것</li>
-<li><b class="k">취득 시점부터 만기가 3개월 이내</b>일 것 ← 교수: "1·2번은 당연, 3번을 꼭 기억"</li>
-</ol>
-<p>예: 취득 시점부터 만기 3개월 이내인 <b>CD</b>(양도성예금증서), <b>RP</b>(환매조건부채권), <b>MMF</b>, <b>CMA</b>.</p>
-<p class="warn">"발행일"이 아니라 <b>우리 회사가 취득(투자)한 시점</b>부터 3개월. 3개월 넘고 1년 이내 만기면 단기금융자산, 1년 넘으면 장기금융자산(강의 5.1).</p>
-<p class="src">PDF 5장 2절 · 강의 5.1 [24:20–27:52]</p>
-</div>
-
-<div class="card hot-c">
-<h3>당좌예금 · 당좌차월 <span class="hot">★5장에서 가장 중요(3절)</span></h3>
 <ul>
-<li><b>당좌예금</b> = 기업의 주거래 통장. 은행이 현금관리를 대행. 아무나 못 만듦(사업자등록 + 신용).</li>
-<li>개설 시 <b>당좌개설보증금</b>을 맡김 → 해지(폐업) 때까지 못 빼는 돈이라 <b class="k">장기금융자산</b>. 이 보증금이 당좌차월 한도를 정함(강의).</li>
-<li>원칙: 예금 잔액 안에서 당좌수표 발행. 은행과 <b>당좌차월약정</b>이 있으면 잔액을 넘어 발행 가능.</li>
-<li><b>당좌차월</b> = 잔액을 넘어 발행해서 생긴 채무 = 은행에서 빌린 것 → <b class="k">부채</b>.</li>
-<li>이후 당좌예금에 입금되면 당좌차월부터 자동으로 갚아짐(강의).</li>
+<li>기준 <b class="k">1년</b>: 1년 안에 현금화(상환) → 유동, 넘으면 비유동 (정상 영업주기가 보통 1년 이내)</li>
+<li>높을수록 안전, <b>100% 미만 = 위험</b></li>
 </ul>
-<details class="ex"><summary>강의 예: 당좌예금 500만, 상품 300만 매입 두 번 (당좌수표 발행)</summary><div class="ans">
-1회: 잔액 500 → 200만.<br>
-2회: 300만 중 잔액 200만 지급 + 부족한 <b>100만은 당좌차월(부채)</b>.
-</div></details>
-<p class="src">PDF 5장 3절 · 강의 5.2 [04:56–13:27]</p>
+<div class="chart" data-chart='{"max":200,"lw":56,"rows":[{"l":"S전자","s":[{"v":180,"t":"5,400만÷3,000만 = 180%","c":"g"}]},{"l":"A기업","s":[{"v":50,"t":"50%","c":"r"}],"after":"1억÷2억 → 취약"}],"marks":[{"v":100,"t":"100%"},{"v":120,"t":"산업평균 120%"}]}'></div>
+<p class="note">대표 유동자산: 현금및현금성자산 · 매출채권 · 재고자산 (강의 5.1 07:15)</p>
+<p class="src">PDF 도표 5-1·예제 5-1 · 강의 5.1 04:18–07:15</p>
 </div>
 
-<div class="card hot-c">
-<h3>자기앞수표 vs 당좌수표</h3>
+<div class="card emc" id="k-cash">
+<h3>회계상 현금 = 3묶음 <span class="em">교수강조</span></h3>
+<q class="say">"회계에서의 현금을 외우셔야 됩니다" <i>5.1 08:16</i> · "통화대용증권, 별표 쳐놓으세요" <i>5.1 13:54</i></q>
+<div class="tree">
+  <div class="root">현금 (재무상태표엔 합계 한 줄, 내역은 주석)</div>
+  <div class="box blue"><b>① 통화 · 요구불예금</b>동전 · 지폐<br>외화 <span class="note">(거래일 환율, 기말 평가)</span><br>보통예금 · 당좌예금</div>
+  <div class="box blue"><b>② 타인발행수표</b>자기앞수표<br>당좌수표</div>
+  <div class="box hot"><b>③ 통화대용증권 ★</b>국고환급금통지서<br>만기경과채권<br>우편환증서<br>배당금통지표 · 이자표</div>
+  <div class="box no span3"><b>✕ 현금 아님: 우표 · 수입인지</b>교환수단이 아님 → 금액 크면 <b>소모품</b>, 적으면 우편요금 등 <b>비용</b> <span class="trap">함정</span></div>
+</div>
+<q class="say">"현금이 현금성이 아닌 것에서 많이 나오는 게 있어요. 뭐냐? 우표 수입인지" <i>5.1 23:14</i></q>
+<details class="ex"><summary>예제 5-2: 현금및현금성자산이 아닌 것? ① 현금 ② 만기경과채권 ③ 3개월 이내 RP ④ 우표</summary><div class="ans"><b>④ 우표</b></div></details>
+<p class="src">PDF 도표 5-2 · 강의 5.1 08:16–23:14</p>
+</div>
+
+<div class="card emc" id="k-ce">
+<h3>현금성자산 3조건 <span class="em">교수강조</span></h3>
+<div class="grid3 keep3">
+  <div class="box gray"><b>가치변동</b>이자율 변동 위험 거의 없음</div>
+  <div class="box gray"><b>거래비용</b>큰 비용 없이 현금 전환</div>
+  <div class="box hot"><b>만기 ★</b>취득 시점부터 3개월 이내</div>
+</div>
+<q class="say">"셋째에다 별표… 1·2번은 당연한 거, 꼭 기억하실 게 3번 조건" <i>5.1 24:20</i></q>
+<div class="tl">
+  <div style="flex:2;background:var(--pen-red)"><span class="t">취득(투자)</span>현금성자산<span class="b">CD·RP·MMF·CMA</span></div>
+  <div style="flex:3;background:#8fb3e3;color:var(--text)"><span class="t">3개월</span>단기금융자산</div>
+  <div style="flex:2;background:#9aa7b5"><span class="t">1년</span>장기금융자산</div>
+</div>
+<p class="note">기준은 발행일이 아니라 <b>우리가 취득한 시점부터 만기까지</b> <span class="trap">함정</span> · 단기/장기 구분은 <span class="lec">강의만</span>(5.1 25:25)</p>
+<p class="src">PDF 도표 5-3 · 강의 5.1 24:20–27:52</p>
+</div>
+
+<div class="card emc" id="k-cur">
+<h3>당좌예금 · 당좌수표 · 당좌차월 <span class="em">교수강조</span></h3>
+<q class="say">"당좌예금 통장, 별표 쳐놓으세요… 5장에서 배우는 3절 내용, 가장 중요" <i>5.1 10:26</i></q>
+<svg class="ch" viewBox="0 0 360 192" role="img" aria-label="당좌거래 흐름: 1 입금, 2 수표책 제공, 3 상품, 4 당좌수표 발행, 5 수표대금 청구, 6 현금 지급">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1b5aa6"/></marker>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#c8262b"/></marker></defs>
+  <rect x="135" y="4" width="90" height="30" rx="6" fill="#1b5aa6"/><text x="180" y="24" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">우리 기업</text>
+  <rect x="8" y="146" width="90" height="30" rx="6" fill="#23804a"/><text x="53" y="166" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">은행</text>
+  <rect x="262" y="146" width="90" height="30" rx="6" fill="#d99100"/><text x="307" y="166" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">거래처</text>
+  <line x1="138" y1="36" x2="56" y2="142" stroke="#1b5aa6" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="70" y1="142" x2="150" y2="38" stroke="#1b5aa6" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="56" y="82" font-size="11.5" fill="#1c2632">① 입금</text>
+  <text x="112" y="108" font-size="11.5" fill="#1c2632">② 수표책</text>
+  <line x1="290" y1="142" x2="212" y2="38" stroke="#1b5aa6" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="222" y1="36" x2="304" y2="142" stroke="#c8262b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="268" y="82" font-size="11.5" fill="#1c2632">③ 상품</text>
+  <text x="192" y="108" font-size="11.5" fill="#c8262b" font-weight="700">④ 당좌수표</text>
+  <line x1="260" y1="154" x2="102" y2="154" stroke="#1b5aa6" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="102" y1="170" x2="260" y2="170" stroke="#1b5aa6" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="180" y="149" text-anchor="middle" font-size="11.5" fill="#1c2632">⑤ 수표대금 청구</text>
+  <text x="180" y="188" text-anchor="middle" font-size="11.5" fill="#1c2632">⑥ 우리 당좌예금에서 지급</text>
+</svg>
+<p class="cap">PDF 5장 3절 그림 (입금 → 수표책 받음 → 상품 대금으로 당좌수표 → 거래처가 은행에 청구 → 지급)</p>
+<div class="grid2 keep">
+  <div class="box green"><b>당좌개설보증금</b>개설 때 맡김, 폐업까지 못 뺌 → <b class="k">장기금융자산</b>. 당좌차월 한도를 정함 <span class="lec">강의만</span></div>
+  <div class="box hot"><b>당좌차월</b>잔액 넘게 발행(당좌차월약정 있을 때) = 은행에서 빌린 것 → <b class="k">부채</b></div>
+</div>
+<div class="chart" data-chart='{"max":500,"lw":62,"rows":[{"l":"개설","s":[{"v":500,"t":"당좌예금 500만","c":"a"}]},{"l":"수표①","s":[{"v":300,"t":"예금 300","c":"b"},{"v":200,"t":"잔액 200","c":"m"}]},{"l":"수표②","s":[{"v":200,"t":"예금 200","c":"b"},{"v":100,"t":"당좌차월 100","c":"r"}],"after":"부채"}],"rpad":30}'></div>
+<p class="cap">강의 예 (5.2 09:45–12:00). 이후 입금되면 <b>당좌차월부터 자동 상환</b> <span class="lec">강의만</span></p>
+<p class="src">PDF 5장 3절 · 강의 5.2 04:56–13:27</p>
+</div>
+
+<div class="card emc">
+<h3>자기앞수표 vs 당좌수표 <span class="trap">함정</span></h3>
+<q class="say">"이 같은 차이가 있다는 것도 알아두시면 되겠습니다" <i>5.2 17:21</i></q>
 <div class="tw"><table>
 <tr><th></th><th>자기앞수표</th><th>당좌수표</th></tr>
-<tr><td>발행자</td><td>은행</td><td>은행에 당좌계좌를 연 기업(사업자)</td></tr>
-<tr><td>지급보증</td><td>은행이 보증</td><td><b class="k">은행 보증 없음</b>(은행은 지급업무만 대행, 책임은 기업)</td></tr>
-<tr><td>지급기일</td><td>없음</td><td>없음 (지급기일이 있는 건 어음)</td></tr>
-<tr><td>부도 시</td><td>해당 없음</td><td>발행 기업에 형사고발 가능</td></tr>
+<tr><td>발행</td><td>은행</td><td>은행에 당좌계좌 연 <b>사업자</b></td></tr>
+<tr><td>지급보증</td><td>은행 보증</td><td class="hl">보증 없음 (계좌 잔액으로 지급업무만)</td></tr>
+<tr><td>지급기일</td><td colspan="2">둘 다 없음 (제출 즉시 지급) — 지급기일 있는 건 <b>어음</b></td></tr>
+<tr><td>부도</td><td>해당 없음</td><td>은행이 발행인 <b>형사고발</b></td></tr>
 </table></div>
-<p>둘 다 타인발행수표 → <b>현금</b>.</p>
-<p class="src">PDF 도표 5-4 · 지급기일·부도 행은 강의 5.2 [13:27–17:21]</p>
+<p class="note">둘 다 타인발행수표 → <b>현금</b></p>
+<p class="src">PDF 도표 5-4 · 강의 5.2 13:27–17:21</p>
 </div>
 
-<div class="card hot-c">
-<h3>현금관리(내부통제제도)</h3>
-<ul>
-<li><b>업무분장</b>: 입금·출금 업무와 기록 업무를 다른 직원에게(한 명이 다 하면 횡령 가능).</li>
-<li><b>당좌예금 활용</b>, 소액은 <b>소액현금제도</b>, 수시 <b>현금실사</b>.</li>
-<li><b>직무순환제도</b>: 일정 기간마다 자리를 바꿈(오래 한 자리 → 부정 위험, 짜고 하는 것 방지).</li>
-<li>(강의 추가, "써놓으세요") 직원별 <b>신용보증보험</b> 가입. 현금은 내부에 소액만 두고 은행에 예치.</li>
-<li>(강의 추가) 현금은 많아도 적어도 안 좋음 → <b>적정량</b> 보유.</li>
-</ul>
-<details class="ex"><summary>예제 5-3: 적절한 현금통제 방법이 아닌 것? ① 업무분장 ② 소액현금제도 ③ 당좌수표 활용 ④ 예금잔액 대조·현금 실사 ⑤ 현금영수증 발급</summary><div class="ans">
-<b>⑤</b> — 현금영수증은 세원 노출(세금 확보)을 위한 의무 제도이지 현금통제가 아님.
-</div></details>
-<p class="src">PDF 5장 4절 · 강의 5.2 [17:21–22:55]</p>
+<div class="card">
+<h3>현금관리 = 내부통제제도</h3>
+<div class="grid2 keep">
+  <div class="box"><b>① 업무분장</b>입금·출금·기록을 다른 사람에게, 현금출납장</div>
+  <div class="box"><b>② 수표 사용</b>당좌예금</div>
+  <div class="box"><b>③ 소액현금제도</b>적은 지출은 따로</div>
+  <div class="box"><b>④ 현금실사</b>정기 + 수시</div>
+  <div class="box"><b>⑤ 직무순환제도</b>자리 바꿔 부정 적발</div>
+  <div class="box lecb"><b>+ 신용보증보험</b>직원별 가입 <span class="lec">강의만</span> "써놓으세요"</div>
+</div>
+<p class="note">현금은 너무 많아도(경영활동 안 함) 적어도(부도 위험) 나쁨 → <b>적정량</b> <span class="lec">강의만</span></p>
+<details class="ex"><summary>예제 5-3: 현금통제 방법이 아닌 것? ① 업무분장 ② 소액현금 ③ 당좌수표 ④ 예금대조·실사 ⑤ 현금영수증 발급</summary><div class="ans"><b>⑤</b> 현금영수증 = 세원 노출용 의무 제도 <span class="trap">함정</span></div></details>
+<p class="src">PDF 도표 5-5 · 강의 5.2 17:21–22:55</p>
 </div>
 </section>
 
 <!-- ===================== 6장 ===================== -->
 <section class="ch" id="c6">
-<h2>10주차 · 6장 재고자산 평가에 따라 이익이 달라진다고?</h2>
-<p class="meta">기업 유형별 재고자산 / 매출원가·매출총이익 / 수량결정(계속기록법·실지재고조사법) / 단가결정(개별법·평균원가법·선입선출법) — PDF만 근거</p>
+<h2>6장 재고자산 <small>10주차 · PDF만</small></h2>
 
 <div class="card">
-<h3>기업 유형과 재고자산</h3>
-<ul>
-<li>서비스기업(은행·병원·회계법인) / 제조기업(제품을 만들어 팜) / 상기업(남이 만든 상품을 사서 팜).</li>
-<li>상기업 재고자산 = <b>상품</b>. 제조기업 재고자산 = <b>원재료 · 재공품 · 제품</b>.</li>
-<li>제품은 제조원가로, 상품은 <b>취득원가</b>로 기록.</li>
-</ul>
-<span class="f">재고자산 취득원가 = 매입가액 + 매입부대비용(매입수수료·매입운임·하역료·보험료·세금 등)</span>
-<details class="ex"><summary>예제 6-1: 상품 1,000,000 + 매입운임 20,000 + 매입수수료 30,000</summary><div class="ans">취득원가 = <b>1,050,000원</b></div></details>
-<p class="src">PDF 6장 1절</p>
+<h3>기업 유형 → 재고자산</h3>
+<div class="grid3 keep3">
+  <div class="box blue"><b>제조기업</b>직접 생산<br>재고 = <b class="k">원재료 · 재공품 · 제품</b><br><span class="note">제조원가로 기록</span></div>
+  <div class="box blue"><b>상기업</b>외부 매입<br>재고 = <b class="k">상품</b><br><span class="note">취득원가로 기록</span></div>
+  <div class="box gray"><b>서비스기업</b>무형 서비스<br>(은행·병원·회계법인)</div>
+</div>
+<span class="f">상품 취득원가 = 매입가액 + 매입부대비용</span>
+<p class="note">매입부대비용 = 매입수수료 · 매입운임 · 하역료 · 보험료 · 세금</p>
+<details class="ex"><summary>예제 6-1: 1,000,000 + 운임 20,000 + 수수료 30,000</summary><div class="ans"><b>1,050,000원</b></div></details>
+<p class="src">PDF 도표 6-1~6-4</p>
 </div>
 
 <div class="card">
-<h3>매출원가와 매출총이익</h3>
+<h3>매출원가 · 매출총이익</h3>
 <span class="f">매출원가 = 기초재고 + 당기매입 − 기말재고</span>
 <span class="f">매출총이익 = 매출액 − 매출원가</span>
-<ul>
-<li>판매가능원가(기초재고 + 당기매입)를 <b>매출원가</b>와 <b>기말재고</b>로 나누는 절차 = 재고자산의 평가.</li>
-<li>기말재고액 = 기말재고 <b>수량 × 단가</b>.</li>
-</ul>
-<details class="ex"><summary>예제 6-2: 기초 2,000,000 / 매입 12,000,000 / 매출 20,000,000 / 기말 3,000,000</summary><div class="ans">
-매출원가 = 2,000,000 + 12,000,000 − 3,000,000 = 11,000,000<br>
-매출총이익 = 20,000,000 − 11,000,000 = <b>9,000,000원</b>
-</div></details>
-<p class="src">PDF 6장 2절</p>
+<div class="chart" data-chart='{"max":20000,"lw":72,"rows":[{"l":"판매가능원가","s":[{"v":2000,"t":"기초 2,000","c":"m"},{"v":12000,"t":"당기매입 12,000","c":"b"}]},{"l":"↓ 나누면","s":[{"v":11000,"t":"매출원가 11,000","c":"a"},{"v":3000,"t":"기말 3,000","c":"g"}]},{"l":"매출액","s":[{"v":11000,"t":"매출원가 11,000","c":"a"},{"v":9000,"t":"매출총이익 9,000","c":"r"}]}]}'></div>
+<p class="cap">예제 6-2 (천원). 판매가능원가를 매출원가·기말재고로 나누는 것 = <b>재고자산의 평가</b> (도표 6-6)</p>
+<span class="f">기말재고액 = 기말재고 <b class="k">수량</b> × <b class="k">단가</b></span>
+<div class="grid2 keep">
+  <div class="box"><b>수량: 계속기록법</b>팔 때마다 기록<br>기초 + 매입 − <b>매출</b> = 기말</div>
+  <div class="box"><b>수량: 실지재고조사법</b>기말에 창고 실사<br>기초 + 매입 − <b>기말</b> = 매출</div>
+</div>
+<details class="ex"><summary>예제 6-3: 기초 1,500 / 매입 2,500 / 매출 3,000 / 매입 1,000 / 실사 1,900</summary><div class="ans">계속기록법 기말 = 1,500+2,500−3,000+1,000 = <b>2,000개</b><br>실지재고 매출 = 1,500+2,500+1,000−1,900 = <b>3,100개</b></div></details>
+<p class="src">PDF 도표 6-5~6-8</p>
 </div>
 
 <div class="card">
-<h3>수량 결정: 계속기록법 vs 실지재고조사법</h3>
-<div class="tw"><table>
-<tr><th>계속기록법</th><th>실지재고조사법</th></tr>
-<tr><td>팔 때마다 수량을 장부에 기록<br>기말재고수량 = 기초 + 매입 − <b>매출</b></td><td>판매 때 기록 X, 기말에 창고 실사<br>매출수량 = 기초 + 매입 − <b>기말 실사</b></td></tr>
-</table></div>
-<details class="ex"><summary>예제 6-3: 기초 1,500 / 매입 2,500 / 매출 3,000 / 매입 1,000 / 기말 실사 1,900</summary><div class="ans">
-계속기록법 기말재고수량 = 1,500 + 2,500 − 3,000 + 1,000 = <b>2,000개</b><br>
-실지재고조사법 매출수량 = 1,500 + 2,500 + 1,000 − 1,900 = <b>3,100개</b>
-</div></details>
-<p class="src">PDF 6장 3절</p>
+<h3>단가: 원가흐름 가정 3가지</h3>
+<div class="grid3 keep3">
+  <div class="box"><b>개별법</b>가정 없이 실제 흐름(꼬리표)<br><span class="note">부동산·골동품·귀금속</span></div>
+  <div class="box"><b>평균원가법</b>섞여서 팔린다<br><span class="note">실무 최다 · 교재는 총평균법</span></div>
+  <div class="box"><b>선입선출법</b>먼저 산 게 먼저 팔린다</div>
 </div>
-
-<div class="card">
-<h3>단가 결정(원가흐름 가정): 개별법 · 평균원가법 · 선입선출법</h3>
-<ul>
-<li><b>개별법</b>: 가정 없이 실제 흐름 추적(꼬리표). 부동산·골동품·귀금속처럼 종류 적고 비싼 것.</li>
-<li><b>평균원가법</b>: 섞여서 팔린다고 가정. 실무에서 가장 많이 씀. 총평균법(실지재고조사법과 짝)·이동평균법(계속기록법과 짝) — 교재는 <b>총평균법</b>.</li>
-</ul>
-<span class="f">단위당 평균매입원가 = <span class="fr"><span>기초상품재고액 + 당기매입 취득원가</span><span>기초상품수량 + 당기매입수량</span></span></span>
-<ul>
-<li><b>선입선출법(FIFO)</b>: 먼저 산 것이 먼저 팔림 → 기말재고는 최근 단가.</li>
-<li><b>후입선출법</b>: 국제회계기준(K-IFRS)에서 <b class="k">인정 안 됨</b>.</li>
-<li>물가 상승기: 기말재고·매출총이익 선입선출 &gt; 평균, 매출원가 선입선출 &lt; 평균.</li>
-</ul>
-<details class="ex"><summary>예제 6-4~6-6: 100,000 / 110,000 / 120,000에 1개씩 매입, 2개를 150,000에 판매(실제로 판 것은 110,000·120,000짜리)</summary><div class="ans">
+<span class="f">평균단가 = <span class="fr"><span>기초재고액 + 당기매입액</span><span>기초수량 + 매입수량</span></span></span>
+<div class="chart" data-chart='{"max":330000,"lw":56,"rows":[{"l":"개별법","s":[{"v":230000,"t":"매출원가 230,000","c":"a"},{"v":100000,"t":"기말 100,000","c":"g"}],"after":"이익 70,000"},{"l":"평균원가","s":[{"v":220000,"t":"매출원가 220,000","c":"a"},{"v":110000,"t":"기말 110,000","c":"g"}],"after":"이익 80,000"},{"l":"선입선출","s":[{"v":210000,"t":"매출원가 210,000","c":"a"},{"v":120000,"t":"기말 120,000","c":"g"}],"after":"이익 90,000"}],"rpad":76}'></div>
+<p class="cap">예제 6-4~6-6 = 도표 6-10 (100,000·110,000·120,000에 1개씩 사서 2개를 150,000에 판매, 매출 300,000)</p>
+<p><b class="k">물가 상승기</b>, 선입선출법이면 평균원가법보다 기말재고 ↑ · 매출원가 ↓ · 이익 ↑</p>
+<p><b>후입선출법</b> = 국제회계기준에서 <b class="k">인정 안 됨</b> <span class="trap">함정</span></p>
+<p class="note">총평균법 ↔ 실지재고조사법, 이동평균법 ↔ 계속기록법</p>
+<details class="ex"><summary>예제 6-7: 9/1 100@500 · 9/5 200@550 · 9/17 250개 판매(9/5분 200 + 9/1분 50) · 9/25 100@600</summary><div class="ans">
 <div class="tw"><table>
-<tr><th></th><th class="n">매출원가</th><th class="n">기말재고</th><th class="n">매출총이익</th></tr>
-<tr><td>개별법</td><td class="n">230,000</td><td class="n">100,000</td><td class="n">70,000</td></tr>
-<tr><td>평균원가법(@110,000)</td><td class="n">220,000</td><td class="n">110,000</td><td class="n">80,000</td></tr>
-<tr><td>선입선출법</td><td class="n">210,000</td><td class="n">120,000</td><td class="n">90,000</td></tr>
-</table></div>
-매출액은 셋 다 300,000.
-</div></details>
-<details class="ex"><summary>예제 6-7: 9/1 기초 100@500 · 9/5 매입 200@550 · 9/17 매출 250(9/5분 200 + 9/1분 50) · 9/25 매입 100@600</summary><div class="ans">
-판매가능 400개 · 220,000원 / 기말 150개
-<div class="tw"><table>
-<tr><th></th><th class="n">매출원가</th><th class="n">기말재고</th></tr>
-<tr><td>개별법</td><td class="n">200×550 + 50×500 = 135,000</td><td class="n">50×500 + 100×600 = 85,000</td></tr>
-<tr><td>평균원가법(220,000÷400 = @550)</td><td class="n">250×550 = 137,500</td><td class="n">150×550 = 82,500</td></tr>
-<tr><td>선입선출법</td><td class="n">100×500 + 150×550 = 132,500</td><td class="n">50×550 + 100×600 = 87,500</td></tr>
-</table></div>
-<span style="font-size:12px;color:var(--muted)">PDF에는 이 풀이 표가 그림이라 텍스트가 없음 → 위 숫자는 문제 자료로 직접 계산한 값(검산: 각 행 합 = 220,000).</span>
-</div></details>
-<p class="src">PDF 6장 4절</p>
+<tr><th></th><th class="n">매출원가</th><th class="n">기말</th></tr>
+<tr><td>개별법</td><td class="n">25,000+110,000 = 135,000</td><td class="n">85,000</td></tr>
+<tr><td>평균 (@550)</td><td class="n">250×550 = 137,500</td><td class="n">82,500</td></tr>
+<tr><td>선입선출</td><td class="n">50,000+82,500 = 132,500</td><td class="n">87,500</td></tr>
+</table></div>판매가능 400개 · 220,000원. PDF 풀이표와 일치.</div></details>
+<p class="src">PDF 도표 6-9·6-10, 예제 6-4~6-7</p>
 </div>
 </section>
 
 <!-- ===================== 7장 ===================== -->
 <section class="ch" id="c7">
-<h2>11주차 · 7장 시간이 흘러가면 감소하는 것은?</h2>
-<p class="meta">유형자산 의미·종류 / 취득원가 / 감가상각 / 정액법·정률법 — PDF만 근거</p>
+<h2>7장 유형자산 · 감가상각 <small>11주차 · PDF만</small></h2>
 
 <div class="card">
-<h3>유형자산이란</h3>
-<ul>
-<li>영업활동에 장기간 쓰려고 보유하는 눈에 보이는 자산: 토지·건물·기계장치·차량운반구·비품.</li>
-<li>특징: ① 영업활동에 사용할 목적 ② 물리적 실체 있음 ③ 장기 보유 → 비유동자산.</li>
-<li>같은 토지·건물이라도 목적이 다르면 분류도 다름: <b>임대·시세차익</b> 목적 → <b class="k">투자부동산</b>, <b>판매</b> 목적 → <b class="k">재고자산</b>.</li>
-</ul>
-<span class="f">유형자산 취득원가 = 구입가격 + 취득부대비용(중개수수료·등기비·취득세·등록비·배송료 등)</span>
-<details class="ex"><summary>예제 7-1: 차량 1,100,000 + 등록비 100,000 + 취득세 70,000 + 배송료 30,000</summary><div class="ans">취득원가 = <b>1,300,000원</b></div></details>
-<p class="src">PDF 7장 1·2절</p>
+<h3>비유동자산 구분 = 목적 × 실체</h3>
+<div class="tw"><table>
+<tr><th>보유 목적</th><th>물리적 실체</th><th>분류</th></tr>
+<tr><td rowspan="2">영업활동 (생산·판매에 사용)</td><td>있음</td><td class="hl">유형자산</td></tr>
+<tr><td>없음</td><td>무형자산</td></tr>
+<tr><td>투자 (임대·시세차익)</td><td>있음</td><td>투자부동산</td></tr>
+</table></div>
+<p class="note">같은 토지·건물이라도 <b>판매 목적</b>이면 재고자산(유동) <span class="trap">함정</span></p>
+<span class="f">유형자산 취득원가 = 구입가격 + 취득부대비용</span>
+<p class="note">취득부대비용 = 중개수수료 · 등기비 · 취득세 · 등록비 · 배송료 등</p>
+<details class="ex"><summary>예제 7-1: 차 1,100,000 + 등록비 100,000 + 취득세 70,000 + 배송료 30,000</summary><div class="ans"><b>1,300,000원</b></div></details>
+<p class="src">PDF 도표 7-1·7-2</p>
 </div>
 
 <div class="card">
 <h3>감가상각</h3>
-<p><b>감가상각</b> = 감소될 것으로 추정되는 가액(취득원가 − 잔존가치)을 <b>내용연수</b> 동안 체계적·합리적으로 배분해 비용으로 인식하는 과정.</p>
+<div class="flow">
+  <div class="box"><b>손익계산서</b>감가상각비 (비용)</div><div class="op">누적 →</div>
+  <div class="box"><b>재무상태표</b>건물 ×××<br>(감가상각누계액) <b>차감 표시</b></div>
+</div>
 <ul>
-<li><b class="k">토지는 감가상각하지 않음</b>.</li>
-<li>감가상각비(비용)의 누적 = <b>감가상각누계액</b> → 재무상태표에서 취득원가에서 <b>차감하는 형식</b>으로 표시.</li>
-<li>장부금액 = 취득원가 − 감가상각누계액.</li>
-<li>잔존가치 = 사용 종료 시 예상 처분가액 − 예상 처분비용. 내용연수 = 사용할 것으로 기대되는 기간.</li>
-<li>감가상각비를 덜 잡으면 자산 과대평가, 비용 과소평가.</li>
+<li>감가상각대상금액 = 취득원가 − 잔존가치 → <b>내용연수</b> 동안 배분</li>
+<li><b class="k">토지는 감가상각 X</b></li>
+<li>장부금액 = 취득원가 − 감가상각누계액</li>
+<li>잔존가치 = 예상 처분가액 − 예상 처분비용</li>
 </ul>
-<p class="src">PDF 7장 3·4절</p>
+<p class="src">PDF 도표 7-3</p>
 </div>
 
 <div class="card">
 <h3>정액법 vs 정률법</h3>
-<span class="f">정액법: 매년 감가상각비 = <span class="fr"><span>취득원가 − 잔존가치</span><span>내용연수</span></span></span>
-<span class="f">정률법: 감가상각비 = 기초 장부금액(취득원가 − 감가상각누계액) × 상각률</span>
+<span class="f">정액법 = <span class="fr"><span>취득원가 − 잔존가치</span><span>내용연수</span></span> (매년 <b class="k">균등액</b>)</span>
+<span class="f">정률법 = 기초 장부금액(취득원가 − 누계액) × 상각률</span>
+<span class="f">상각률 = 1 − <sup>n</sup>√(잔존가치 ÷ 취득원가) <span class="note" style="font-weight:400">n = 내용연수</span></span>
+<div class="chart" data-chart='{"max":600000,"lw":40,"rows":[{"l":"1년","s":[{"v":300000,"t":"정액 300,000","c":"b"}]},{"l":"","s":[{"v":540000,"t":"정률 540,000","c":"r"}]},{"l":"2년","s":[{"v":300000,"t":"정액 300,000","c":"b"}]},{"l":"","s":[{"v":248400,"t":"정률 248,400","c":"r"}]},{"l":"3년","s":[{"v":300000,"t":"정액 300,000","c":"b"}]},{"l":"","s":[{"v":111600,"t":"정률 111,600","c":"r"}],"after":"← 끝해 맞춤"}],"rh":22,"gap":3}'></div>
+<p class="cap">예제 7-2·7-3 = 도표 7-6·7-7 (1,000,000 / 3년 / 잔존 100,000 / 상각률 0.54). 합계는 둘 다 900,000</p>
 <ul>
-<li>정액법: 매년 같은 금액.</li>
-<li>정률법: 초기에 크게, 갈수록 급격히 감소 → <b>가속상각법</b>.</li>
-<li>정률법 <b class="k">마지막 해</b>: 장부금액이 잔존가치가 되도록 <b>기초 장부금액 − 잔존가치</b>로 맞춤.</li>
-<li>감가상각 방법을 바꿔 이익이 늘어도 실제 성과가 나아진 것은 아님 → 정보이용자는 방법을 확인할 것.</li>
+<li>정률법 = 초기에 크게 → <b class="k">가속상각법</b></li>
+<li>정률법 <b>마지막 해</b> = 기초 장부금액 − 잔존가치 (211,600×0.54 = 114,264가 아니라 <b>111,600</b>) <span class="trap">함정</span></li>
+<li>방법을 바꿔 이익이 늘어도 실제로 좋아진 건 아님</li>
 </ul>
-<details class="ex"><summary>예제 7-2 · 7-3: 복사기 1,000,000 / 내용연수 3년 / 잔존가치 100,000 / 정률 0.54</summary><div class="ans">
-<div class="tw"><table>
-<tr><th>연도</th><th class="n">정액법</th><th class="n">정률법</th><th class="n">정률 연말 장부금액</th></tr>
-<tr><td>1</td><td class="n">300,000</td><td class="n">1,000,000×0.54 = 540,000</td><td class="n">460,000</td></tr>
-<tr><td>2</td><td class="n">300,000</td><td class="n">460,000×0.54 = 248,400</td><td class="n">211,600</td></tr>
-<tr><td>3</td><td class="n">300,000</td><td class="n">211,600−100,000 = <b>111,600</b></td><td class="n">100,000</td></tr>
-</table></div>
-정액법 누계액: 300,000 → 600,000 → 900,000. 마지막 장부금액 100,000 = 잔존가치.<br>
-3년차를 0.54로 곱하면 114,264가 되지만, 잔존가치에 맞춰 111,600.
-</div></details>
-<p class="src">PDF 7장 4절(1·2년차 정률 금액은 PDF에 나온 211,600·540,000과 맞도록 계산)</p>
+<details class="ex"><summary>정률법 표 (예제 7-3 풀이)</summary><div class="ans"><div class="tw"><table>
+<tr><th>연말</th><th class="n">계산</th><th class="n">상각비</th><th class="n">누계액</th><th class="n">장부금액</th></tr>
+<tr><td>1년</td><td class="n">1,000,000×0.54</td><td class="n">540,000</td><td class="n">540,000</td><td class="n">460,000</td></tr>
+<tr><td>2년</td><td class="n">460,000×0.54</td><td class="n">248,400</td><td class="n">788,400</td><td class="n">211,600</td></tr>
+<tr><td>3년</td><td class="n">211,600−100,000</td><td class="n">111,600</td><td class="n">900,000</td><td class="n">100,000</td></tr>
+</table></div>정액법 누계액 300,000 → 600,000 → 900,000, 끝 장부금액 100,000 = 잔존가치</div></details>
+<p class="src">PDF 도표 7-3(정률법)·7-6·7-7, 예제 7-2·7-3</p>
 </div>
 </section>
 
 <!-- ===================== 9장 ===================== -->
 <section class="ch" id="c9">
-<h2>12주차 · 9장 내 지갑에서 나온 자금, 자본</h2>
-<p class="meta">자금조달 방법 / 주식회사·자본 구성 / 보통주·우선주 / 액면·할증·할인발행 / 이익잉여금 변동 — PDF만 근거</p>
+<h2>9장 자본 <small>12주차 · PDF만</small></h2>
 
 <div class="card">
-<h3>자금조달 방법(재무활동)</h3>
-<div class="tw"><table>
-<tr><th>구분</th><th>방법</th><th>재무상태표</th></tr>
-<tr><td rowspan="2">타인자본(부채)</td><td>은행 차입</td><td>차입금</td></tr>
-<tr><td>채권 발행</td><td>사채</td></tr>
-<tr><td rowspan="2">자기자본(자본)</td><td>주식 발행</td><td>납입자본</td></tr>
-<tr><td>이익 유보(내부유보)</td><td>이익잉여금</td></tr>
-</table></div>
-<p>부채: 상환 의무 + 이자. 자본: 상환 의무·이자 없음, 대신 이익 일부를 <b>배당</b>.</p>
-<p class="src">PDF 9장 1절</p>
+<h3>자금조달 = 재무상태표 오른쪽</h3>
+<div class="grid3 keep3" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1fr)">
+  <div class="box blue" style="grid-row:span 2;display:flex;align-items:center;justify-content:center;font-weight:800">자산</div>
+  <div class="box" style="background:#ece8f8"><b>부채 = 타인자본</b>차입금 · 사채</div>
+  <div class="box note" style="display:flex;align-items:center">갚아야 함 + 이자</div>
+  <div class="box" style="background:#fdeee6"><b>자본 = 자기자본</b>납입자본(주식) · 이익잉여금(유보)</div>
+  <div class="box note" style="display:flex;align-items:center">상환·이자 없음, 대신 배당</div>
+</div>
+<p class="note">자금 조달 활동 = <b>재무활동</b>. 두산(2017~19년 말): 자기자본이 타인자본의 2.7 · 1.9 · 2.2배</p>
+<p class="src">PDF 도표 9-1·9-2</p>
 </div>
 
 <div class="card">
-<h3>주식회사와 자본 구성</h3>
-<ul>
-<li>주식회사 특징: ① 대규모 자본조달 쉬움(유한책임, 자유 매매) ② <b>소유와 경영의 분리</b> → 전문경영인 ③ 자본유지 쉬움(이익처분은 주주총회 의결 필요). 국내 회사의 약 95%.</li>
-<li><b>자본</b> = 자산 − 부채 = 순자산 = 소유주(주주)지분.</li>
-</ul>
-<span class="f">자본 = 자본금 + 자본잉여금 + 이익잉여금 &nbsp;&nbsp;(자본금 + 자본잉여금 = 납입자본)</span>
-<ul>
-<li><b>자본금</b> = 발행주식의 <b>액면가액</b> 합계(법정자본금).</li>
-<li><b>자본잉여금</b> = 주주 납입액 중 자본금 초과분.</li>
-<li><b>이익잉여금</b> = 번 이익 중 배당 등 후 회사에 유보된 이익.</li>
-<li>액면가액은 1주 <b>100원 이상</b> 균일. 예: 5억 ÷ 액면 5,000 = 100,000주.</li>
-</ul>
-<p class="src">PDF 9장 2절</p>
+<h3>자본 구성</h3>
+<div class="flow">
+  <div class="box green"><b>자본금</b>발행주식 <b class="k">액면가액</b> 합계</div><div class="op">+</div>
+  <div class="box green"><b>자본잉여금</b>납입액 중 자본금 초과분</div><div class="op">+</div>
+  <div class="box" style="background:#fdeee6"><b>이익잉여금</b>유보된 이익</div>
+</div>
+<p class="note">자본금 + 자본잉여금 = <b class="k">납입자본</b> · 자본 = 자산 − 부채 = 순자산 = 주주지분</p>
+<div class="vs">
+  <div class="box"><b>보통주</b>의결권 · 배당권 · 잔여재산분배청구권</div><div class="mid">vs</div>
+  <div class="box"><b>우선주</b><b class="k">의결권 없음</b>, 대신 배당 우선</div>
+</div>
+<p class="note">주식회사(국내 약 95%): 대규모 자본조달 쉬움 · 소유와 경영 분리 · 자본유지 쉬움. 액면가 1주 <b>100원 이상</b></p>
+<p class="src">PDF 도표 9-3, 9장 2절</p>
 </div>
 
 <div class="card">
-<h3>보통주 vs 우선주</h3>
-<ul>
-<li><b>보통주</b>: 기준이 되는 주식. 권리 = 의결권(경영참가권) · 배당권 · 잔여재산분배청구권.</li>
-<li><b>우선주</b>: <b>의결권 없는 대신</b> 이익배당 등에서 우선권.</li>
-</ul>
-<p class="src">PDF 9장 2절</p>
+<h3>주식 발행 3가지 (액면 5,000)</h3>
+<svg class="ch" viewBox="0 0 360 170" role="img" aria-label="액면발행 5000 자본금 5000, 할증발행 8000 자본금 5000과 주식발행초과금 3000, 할인발행 3000 자본금 5000과 주식할인발행차금 2000">
+  <line x1="10" y1="50" x2="350" y2="50" stroke="#5b3fa8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="20" y="45" font-size="10.5" fill="#5b3fa8">액면 5,000 선</text>
+  <rect x="20" y="50" width="90" height="70" fill="#8fb3e3"/><text x="65" y="90" text-anchor="middle" font-size="12" fill="#1c2632">자본금 5,000</text>
+  <text x="65" y="138" text-anchor="middle" font-size="12.5" font-weight="700">액면발행</text><text x="65" y="154" text-anchor="middle" font-size="11" fill="#5a6776">받은 돈 5,000</text>
+  <rect x="135" y="8" width="90" height="42" fill="#c8262b"/><text x="180" y="26" text-anchor="middle" font-size="10" fill="#fff">주식발행초과금 3,000</text><text x="180" y="41" text-anchor="middle" font-size="10" fill="#fff">(자본잉여금)</text>
+  <rect x="135" y="50" width="90" height="70" fill="#8fb3e3"/><text x="180" y="90" text-anchor="middle" font-size="12" fill="#1c2632">자본금 5,000</text>
+  <text x="180" y="138" text-anchor="middle" font-size="12.5" font-weight="700">할증발행</text><text x="180" y="154" text-anchor="middle" font-size="11" fill="#5a6776">받은 돈 8,000</text>
+  <rect x="250" y="50" width="90" height="28" fill="#fff" stroke="#d99100" stroke-width="1.5" stroke-dasharray="4 3"/><text x="295" y="62" text-anchor="middle" font-size="9.5" fill="#8a5a00">할인발행차금</text><text x="295" y="74" text-anchor="middle" font-size="9.5" fill="#8a5a00">2,000 (미달)</text>
+  <rect x="250" y="78" width="90" height="42" fill="#8fb3e3"/><text x="295" y="103" text-anchor="middle" font-size="11" fill="#1c2632">받은 돈 3,000</text>
+  <text x="295" y="138" text-anchor="middle" font-size="12.5" font-weight="700">할인발행</text><text x="295" y="154" text-anchor="middle" font-size="11" fill="#5a6776">자본금은 5,000</text>
+</svg>
+<p class="cap">도표 9-4. 납입자본: 액면 5,000 · 할증 8,000 · 할인 3,000</p>
+<p><b class="k">자본금은 언제나 액면가액</b> <span class="trap">함정</span> · 발행가액 = 실제로 받는 돈</p>
+<p class="src">PDF 도표 9-4</p>
 </div>
 
 <div class="card">
-<h3>주식 발행: 액면 · 할증 · 할인 (액면 5,000 기준)</h3>
-<div class="tw"><table>
-<tr><th>유형</th><th>조건</th><th>예</th><th>기록</th></tr>
-<tr><td>액면발행</td><td>발행가 = 액면가</td><td>5,000에 발행</td><td>자본금 5,000</td></tr>
-<tr><td>할증발행</td><td>발행가 &gt; 액면가</td><td>8,000에 발행</td><td>자본금 5,000 + <b>주식발행초과금 3,000</b>(자본잉여금)</td></tr>
-<tr><td>할인발행</td><td>발행가 &lt; 액면가</td><td>3,000에 발행</td><td>자본금 5,000, 미달 2,000 = <b>주식할인발행차금</b></td></tr>
-</table></div>
-<p class="warn">어느 경우든 <b>자본금은 항상 액면가액</b>.</p>
-<p class="src">PDF 9장 2절 4</p>
-</div>
-
-<div class="card">
-<h3>이익잉여금의 변동</h3>
-<span class="f">기말 이익잉여금 = 기초 + 당기순이익(− 순손실) − 배당금 − 적립금 적립</span>
-<p>도표 9-5: 기초 10만 + 순이익 100만 = 110만 − 배당 40만 = <b>70만</b>.</p>
-<details class="ex"><summary>예제 9-1: 전기이월 100,000 / 순이익 400,000 / 현금배당 150,000 / 이익준비금 적립 15,000</summary><div class="ans">
-차기이월이익잉여금 = 100,000 + 400,000 − 150,000 − 15,000 = <b>335,000원</b>
-</div></details>
-<p class="src">PDF 9장 3절</p>
+<h3>이익잉여금 변동</h3>
+<span class="f">기말 이익잉여금 = 기초 + 당기순이익 − 배당 − 적립</span>
+<div class="chart" data-chart='{"max":110,"lw":62,"rows":[{"l":"처분 가능","s":[{"v":10,"t":"기초 10","c":"m"},{"v":100,"t":"당기순이익 100 (증가)","c":"g"}]},{"l":"처분 후","s":[{"v":40,"t":"배당 40 (감소)","c":"r"},{"v":70,"t":"기말 70","c":"a"}]}]}'></div>
+<p class="cap">도표 9-5 (만원). 순손실이면 감소</p>
+<details class="ex"><summary>예제 9-1: 전기이월 100,000 / 순이익 400,000 / 현금배당 150,000 / 이익준비금 15,000</summary><div class="ans">100,000+400,000−150,000−15,000 = <b>335,000원</b></div></details>
+<p class="src">PDF 도표 9-5, 예제 9-1</p>
 </div>
 </section>
 
 <!-- ===================== 8장 ===================== -->
 <section class="ch" id="c8">
-<h2>13주차 · 8장 보이지 않는 그대, 무형자산</h2>
-<p class="meta">정의·4조건·종류 / 상각 / 영업권 / 연구개발비. 교수: "7장 유형자산과 같이, <b>차이점</b> 위주로 보라"</p>
+<h2>8장 무형자산 <small>13주차</small></h2>
+<q class="say" style="margin-top:6px">"유형자산과 같이 공부하시는 게 좋고… 차이점을 위주로 체크하시면서" <i>8.1 00:00</i></q>
 
-<div class="card hot-c">
-<h3>무형자산 정의와 4조건</h3>
-<p>장기간 영업·생산활동에 쓰려고 보유하는 <b>물리적 실체가 없는</b> 비유동자산. 핵심은 <b>권리</b>.</p>
-<ol>
-<li><b>식별가능성</b>: 법률상 권리를 식별할 수 있음</li>
-<li><b>통제</b>: 과거 사건(거래)의 결과로 현재 통제하고 있음</li>
-<li><b>측정</b>: 취득원가를 신뢰성 있게 측정할 수 있음</li>
-<li><b>미래 경제적 효익</b>의 유입 가능성이 높음</li>
-</ol>
-<p class="warn">이 조건은 <b>영업권을 제외한</b> 모든 무형자산에 적용.</p>
-<p class="src">PDF 8장 1절 · 강의 8.1 [01:23–05:01]</p>
+<div class="card emc">
+<h3>무형자산 = 눈에 안 보이는 <b class="k">권리</b> <span class="em">교수강조</span></h3>
+<q class="say">"권리가 있는 자산이다, 라고 보시는 게 가장 중요합니다" <i>8.1 01:23</i></q>
+<div class="grid2 keep">
+  <div class="box"><b>① 식별 가능성</b>법률상 권리를 식별</div>
+  <div class="box"><b>② 통제 가능성</b>과거 사건(거래) 결과로 현재 통제</div>
+  <div class="box"><b>③ 취득원가</b>신뢰성 있게 측정</div>
+  <div class="box"><b>④ 경제적 효익</b>유입 가능성 높음</div>
+</div>
+<p class="note">4조건은 <b>영업권 제외</b>. 비유동자산 · 영업활동용 · 상각함 = 유형자산과 공통</p>
+<p class="src">PDF 도표 8-1 · 강의 8.1 01:23–05:01</p>
 </div>
 
-<div class="card hot-c">
-<h3>무형자산의 종류 <span class="hot">★종류 반드시 알기</span></h3>
-<ul>
-<li><b>영업권</b>: 유일하게 <b class="k">경제적</b> 권리. 인수·합병 때만 생김.</li>
-<li>나머지는 모두 <b>법률상</b> 권리:
-  <ul>
-  <li><b>산업재산권</b>(대표): 특허권 · 실용신안권 · 의장권 · 상표권</li>
-  <li>저작권, 소프트웨어, 프랜차이즈, 어업권·광업권, 골프·콘도 회원권 (강의에서 든 예)</li>
-  <li><b>개발비</b>(4절, "비"로 끝나도 자산)</li>
-  </ul></li>
-</ul>
-<p class="src">PDF 도표 8-2는 그림이라 텍스트 없음 → 목록은 PDF 본문 + 강의 8.1 [05:01–10:17]</p>
+<div class="card emc" id="k-iakind">
+<h3>무형자산 종류 <span class="em">교수강조</span></h3>
+<q class="say">"종류도 반드시 알아 두셔야 돼요" <i>8.1 10:17</i></q>
+<div class="grid2 keep">
+  <div class="box hot span2"><b>영업권 — 유일한 경제적 권리</b>합병·영업양수 때 대가 주고 취득. 재무상태표에 갑자기 생기면 = 그해 인수·합병했다는 뜻</div>
+  <div class="box blue span2"><b>산업재산권 (대표)</b>특허권 · 실용신안권 · 의장권 · 상표권 — 법으로 일정 기간 독점·배타적 사용</div>
+  <div class="box blue"><b>저작권</b>문학·학술·예술 창작물</div>
+  <div class="box blue"><b>소프트웨어</b>컴퓨터 프로그램</div>
+  <div class="box blue"><b>프랜차이즈</b>체인점 사업상 권리</div>
+  <div class="box green"><b>개발비</b>"비"로 끝나도 <b class="k">자산</b> <span class="trap">함정</span></div>
+</div>
+<p class="note">영업권~프랜차이즈 5개 = PDF 도표 8-2. 어업권·광업권, 골프·콘도 회원권은 <span class="lec">강의만</span> 든 예</p>
+<p class="src">PDF 도표 8-2 · 강의 8.1 05:01–10:17</p>
 </div>
 
-<div class="card hot-c">
-<h3>취득원가와 영업권 인식</h3>
-<span class="f">무형자산 취득원가 = 구입가격 + 취득부대비용(사용 가능한 상태가 될 때까지의 지출)</span>
-<p>재고·유형·무형 모두 취득 시 <b>부대비용은 더함</b>(강의).</p>
-<p class="warn">영업권: 인수·합병으로 <b>외부에서 산 것만</b> 무형자산. <b>내부에서 창출한 영업권은 인식하지 않음</b>.</p>
-<p class="src">PDF 8장 1절 · 강의 8.1 [10:17–12:48]</p>
+<div class="card emc">
+<h3>취득원가 · 영업권 인식 <span class="em">교수강조</span></h3>
+<span class="f">무형자산 취득원가 = 구입가격 + 취득부대비용</span>
+<q class="say">"재고자산 유형자산 무형자산 모두 다… 부대비용이 발생하면 가산한다, 라는 거 기억" <i>8.1 11:26</i></q>
+<div class="vs">
+  <div class="box green"><b>외부에서 산 영업권</b>(인수·합병) → 무형자산 O</div><div class="mid">vs</div>
+  <div class="box no"><b>내부에서 창출한 영업권</b>→ 인식 X</div>
+</div>
+<p class="src">PDF 도표 8-3 · 강의 8.1 11:26–12:48</p>
 </div>
 
-<div class="card hot-c">
-<h3>상각: 유형자산과 다른 점 <span class="hot">★차이점</span></h3>
+<div class="card emc" id="k-iaam">
+<h3>상각: 유형자산과 다른 점 <span class="em">교수강조</span></h3>
+<q class="say">"상각 부분에 대한 무형자산의 차이점을 꼭 기억하시면 돼요" <i>8.1 17:29</i></q>
 <div class="tw"><table>
-<tr><th></th><th>유형자산(7장)</th><th>무형자산(8장)</th></tr>
-<tr><td>용어</td><td>감가상각</td><td><b>상각</b></td></tr>
-<tr><td>안 하는 것</td><td>토지</td><td><b>비한정 내용연수</b> 무형자산(영업권 등) → 상각 X, 가치 하락 시 <b>손상차손</b></td></tr>
-<tr><td>방법</td><td>정액법·정률법 등</td><td>유한 내용연수: 정액법·정률법·생산량비례법 중 합리적인 것</td></tr>
-<tr><td>잔존가치</td><td>추정</td><td>원칙적으로 <b class="k">0</b></td></tr>
-<tr><td>내용연수</td><td>사용 기대 기간</td><td>법적 내용연수(예: 특허권) — 강의</td></tr>
-<tr><td>표시</td><td>감가상각누계액으로 <b>간접</b> 차감</td><td>무형자산에서 <b class="k">직접</b> 차감 (누계액 안 씀)</td></tr>
+<tr><th></th><th>유형자산 (7장)</th><th>무형자산 (8장)</th></tr>
+<tr><td>용어</td><td>감가상각</td><td class="hl">상각</td></tr>
+<tr><td>상각 안 함</td><td>토지</td><td class="hl">비한정 내용연수 (영업권 포함) → 대신 <b>손상차손</b></td></tr>
+<tr><td>방법</td><td>정액·정률 등</td><td>유한 내용연수: 정액·정률·생산량비례법 중 합리적인 것</td></tr>
+<tr><td>내용연수</td><td>사용 기대 기간</td><td>법으로 정해짐 <span class="lec">강의만</span></td></tr>
+<tr><td>잔존가치</td><td>추정</td><td class="hl">0</td></tr>
+<tr><td>회계처리</td><td>감가상각누계액 (간접)</td><td class="hl">무형자산에서 직접 차감 (누계액 X)</td></tr>
 </table></div>
-<details class="ex"><summary>예제 8-1: 특허권 5,000,000 취득, 정액법, 내용연수 5년, 잔존가치 0</summary><div class="ans">
-특허권상각비 = (5,000,000 − 0) ÷ 5 = <b>1,000,000원</b>/년<br>
-분개(강의): (차) 무형자산상각비 1,000,000 / (대) 특허권 1,000,000 ← 직접법
-</div></details>
-<p class="src">PDF 8장 2절 · 강의 8.1 [12:48–22:22]</p>
-<p class="warn">강의에서 "토지랑 건물은 감가상각 안 한다"는 말이 있음(전사). PDF 7장은 <b>토지만</b> 제외 → PDF 기준으로 외울 것.</p>
+<p class="note">손상차손 = 가치가 <b>떨어졌을 때만</b> 인식, 올라도 기록 X <span class="lec">강의만</span>(8.1 18:48)</p>
+<details class="ex"><summary>예제 8-1: 특허권 5,000,000 / 정액법 / 5년 / 잔존 0</summary><div class="ans">(5,000,000 − 0) ÷ 5 = <b>1,000,000원</b><br>(차) 무형자산상각비 1,000,000 / (대) <b>특허권</b> 1,000,000 ← 직접 차감</div></details>
+<p class="diff">영상(8.1 14:01)에선 "토지랑 건물은 감가상각 안 해요"로 들리지만 PDF 7장은 <b>토지만</b> 제외 → PDF대로</p>
+<p class="src">PDF 8장 2절 · 강의 8.1 12:48–22:22</p>
 </div>
 
-<div class="card hot-c">
-<h3>영업권 산정 <span class="hot">★중점</span></h3>
-<p>영업권 = 피인수기업의 미래 초과이익 창출능력(잠재력)에 대해 더 낸 값. 순자산 공정가치보다 더 많이 지급한 부분.</p>
+<div class="card emc" id="k-gw">
+<h3>영업권 산정 <span class="em">교수강조</span></h3>
+<q class="say">"영업권에 대한 차이점이 굉장히 많기 때문에… 중점적으로 잘 기억하셔야 됩니다" <i>8.2 00:00</i></q>
 <span class="f">순자산 공정가치 = 자산 공정가치 합 − 부채 공정가치 합</span>
 <span class="f">영업권 = 인수대가 − 순자산 공정가치</span>
-<p>장부가치(역사적 원가)가 아니라 <b>공정가치</b>(현재 가치)로 계산.</p>
-<details class="ex"><summary>예제 8-2: 인수대가 5,000만 / 피인수기업 자산 공정가치 1,000+2,000+1,500만 / 부채 500만</summary><div class="ans">
-순자산 공정가치 = 4,500만 − 500만 = 4,000만<br>
-영업권 = 5,000만 − 4,000만 = <b>1,000만원</b>
-</div></details>
-<p>PDF 예: 순자산 시가 10억인 회사를 12억에 사면 영업권 2억. 점포 권리금도 영업권에 해당.</p>
-<p class="src">PDF 8장 1·3절 · 강의 8.2 [00:00–08:17] (자산 공정가치 내역은 전사 기준, PDF 표는 그림)</p>
+<div class="chart" data-chart='{"max":5000,"lw":56,"rows":[{"l":"인수대가","s":[{"v":5000,"t":"현금 지급 5,000만","c":"a"}]},{"l":"= 내용","s":[{"v":4000,"t":"순자산 공정가치 4,000","c":"b"},{"v":1000,"t":"영업권 1,000","c":"r"}]}]}'></div>
+<div class="tw"><table>
+<tr><th>피인수 (만원)</th><th class="n">장부가치</th><th class="n">공정가치</th></tr>
+<tr><td>재고자산</td><td class="n">900</td><td class="n">1,000</td></tr>
+<tr><td>건물</td><td class="n">1,000</td><td class="n">2,000</td></tr>
+<tr><td>토지</td><td class="n">500</td><td class="n">1,500</td></tr>
+<tr><td><b>자산 합</b></td><td class="n">2,400</td><td class="n hl">4,500</td></tr>
+<tr><td>차입금(부채)</td><td class="n">300</td><td class="n hl">500</td></tr>
+</table></div>
+<p class="note">예제 8-2 (만원). <b class="k">장부가치 말고 공정가치</b>로 계산 <span class="trap">함정</span> · PDF 예: 순자산 10억 회사를 12억에 → 영업권 2억 (점포 권리금도 영업권)</p>
+<p class="src">PDF 도표 8-4, 예제 8-2 · 강의 8.2 00:00–08:17</p>
 </div>
 
-<div class="card hot-c">
-<h3>연구개발비: 자산 vs 비용 <span class="hot">★가장 중요(강의)</span></h3>
-<div class="tw"><table>
-<tr><th>단계</th><th>계정</th><th>처리</th></tr>
-<tr><td>연구 단계(초반, 실패 확률 큼)</td><td>연구비</td><td><b>비용</b></td></tr>
-<tr><td rowspan="2">개발 단계(시운전·임상 막바지)</td><td><b>개발비</b> — 3조건 충족</td><td><b class="k">무형자산</b></td></tr>
-<tr><td>경상개발비 — 조건 미충족·경상적 지출</td><td><b>비용</b></td></tr>
-</table></div>
-<p><b>개발비 3조건</b>: ① 신제품·신기술 개발 관련(기존 제품 보완·변경은 X) ② 특정 제품·기술에 쓴 비용임이 명확(공통비 구분 불가면 X) ③ 미래 경제적 효익이 예상됨.</p>
-<details class="ex"><summary>예제 8-3: 신제품 Z 특별개발활동 20,000,000 (그중 예년 수준의 경상 임차료·소모품 5,000,000)</summary><div class="ans">
-개발비(무형자산) <b>15,000,000</b> / 경상개발비(당기비용) <b>5,000,000</b>
-</div></details>
-<p class="src">PDF 8장 4절 · 강의 8.2 [08:17–20:30]</p>
-<p class="warn">역사 부분은 강의(전사)와 PDF가 반대로 들림. PDF: 1990년대엔 대부분 자산 처리 → 벤처 거품·비리 후 무조건 자산 처리하지 않음. 시험엔 PDF 쪽이 안전.</p>
+<div class="card emc" id="k-rd">
+<h3>연구개발비: 자산? 비용? <span class="em">교수강조</span></h3>
+<q class="say">"잘 들으세요. 얘가 가장 중요해요. 개발비, 비로 끝났는데 얘는 비용이 아니고 자산이에요" <i>8.2 15:33</i></q>
+<div class="tl" style="margin-bottom:30px">
+  <div style="flex:4;background:var(--pen-red)"><span class="t">연구 시작</span>연구 단계<br>연구비 = 비용<span class="b">"연구" · 실패 확률 큼</span></div>
+  <div style="flex:3;background:var(--pen-green)"><span class="t">개발 단계</span>개발비<br>= 무형자산<span class="b">"설계" · 곧 출시</span></div>
+  <div style="flex:2;background:#9aa7b5">경상개발비<br>= 비용</div>
+</div>
+<div class="box green"><b>개발비(자산)가 되려면 3조건 모두</b>① <b class="k">신</b>제품·<b class="k">신</b>기술 (기존 제품 보완·변경 X)<br>② <b class="k">특정</b> 제품·기술에 쓴 돈이 명확 (공통비를 못 나누면 X)<br>③ 미래 경제적 효익 예상<br><span class="note">하나라도 안 되면 → 경상개발비(비용)</span></div>
+<p class="note">강의 예 <span class="lec">강의만</span>: 연습생 = 연구비, 데뷔 직전 아이돌 비용 = 개발비 / 신약 초기 연구 = 연구비, 마지막 임상 = 개발비</p>
+<details class="ex"><summary>예제 8-3: 신제품 Z 특별개발 20,000,000 (그중 예년 수준 경상 임차료·소모품 5,000,000)</summary><div class="ans">개발비(무형자산) <b>15,000,000</b> / 경상개발비(비용) <b>5,000,000</b></div></details>
+<p class="diff">역사(PDF): 1990년대엔 대부분 자산 처리 → 벤처 거품·비리 후 "무조건 자산"은 안 됨. 영상은 반대로 들리는 부분이 있음 → PDF대로</p>
+<p class="src">PDF 8장 4절, 예제 8-3 · 강의 8.2 08:17–20:30</p>
 </div>
 </section>
 
 <!-- ===================== 10장 ===================== -->
 <section class="ch" id="c10">
-<h2>15주차 · 10장 남한테 빌린 자금, 부채</h2>
-<p class="meta">차입금 / 사채 발행(액면·할인·할증) / 사채 vs 주식 / 법인세 절감효과 — PDF만 근거</p>
+<h2>10장 부채 <small>15주차 · PDF만</small></h2>
 
 <div class="card">
 <h3>차입금</h3>
-<ul>
-<li>다른 사람·금융기관에서 현금을 빌리는 것. 빌린 쪽 = 채무자, 빌려준 쪽 = 채권자.</li>
-<li>1년 이내 상환 → <b>단기차입금</b>(유동부채), 1년 이후 → <b>장기차입금</b>(비유동부채).</li>
-</ul>
-<details class="ex"><summary>예제 10-1: 1/2 1,000,000 차입(연 6%), 12/31 원리금 상환</summary><div class="ans">
-차입일: 현금(자산) +1,000,000 / 단기차입금(부채) +1,000,000<br>
-상환일: 현금 −1,060,000 / 단기차입금 −1,000,000 / 이자비용 60,000
-</div></details>
-<details class="ex"><summary>예제 10-2: 차입금 10,000,000(7%) + 사채 2,000,000(액면이자율 4.5%)</summary><div class="ans">
-1) 이자비용 = 10,000,000×7% + 2,000,000×4.5% = <b>790,000원</b><br>
-2) 차입금을 모두 사채로 바꾸면 감소액 = 10,000,000×(7% − 4.5%) = <b>250,000원</b>
-</div></details>
-<p class="src">PDF 10장 1·2절</p>
+<div class="vs">
+  <div class="box"><b>단기차입금</b>1년 이내 상환 → 유동부채</div><div class="mid">vs</div>
+  <div class="box"><b>장기차입금</b>1년 이후 → 비유동부채</div>
+</div>
+<details class="ex"><summary>예제 10-1: 1/2 1,000,000 차입 (연 6%), 12/31 원리금 상환</summary><div class="ans">차입일: 현금 ↑1,000,000 · 단기차입금 ↑1,000,000<br>상환일: 현금 ↓1,060,000 · 단기차입금 ↓1,000,000 · 이자비용 60,000</div></details>
+<details class="ex"><summary>예제 10-2: 차입금 10,000,000 (7%) + 사채 2,000,000 (4.5%)</summary><div class="ans">이자비용 = 700,000 + 90,000 = <b>790,000원</b><br>차입금 전부 사채로 → 10,000,000×(7%−4.5%) = <b>250,000원</b> 감소</div></details>
+<p class="src">PDF 10장 1절, 예제 10-1·10-2</p>
 </div>
 
 <div class="card">
-<h3>사채 용어와 발행 유형</h3>
-<ul>
-<li><b>액면가액</b>: 만기에 갚을 금액. <b>액면(표시)이자율</b>: 약정 이자율, 액면이자 = 액면가액 × 액면이자율.</li>
-<li><b>발행가액</b>: 발행 때 실제로 받는 금액 → <b>시장이자율</b>로 결정.</li>
-</ul>
+<h3>사채 발행 3가지</h3>
+<p class="note">액면가액 = 만기에 갚을 돈 · 액면(표시)이자율 = 약정 이자율 · 발행가액 = 받는 돈, <b>시장이자율</b>이 결정</p>
 <div class="tw"><table>
-<tr><th>유형</th><th>이자율</th><th>가액</th></tr>
-<tr><td>액면발행</td><td>시장 = 액면</td><td>발행가 = 액면가</td></tr>
-<tr><td>할인발행</td><td>시장 <b>&gt;</b> 액면</td><td>발행가 <b>&lt;</b> 액면가</td></tr>
-<tr><td>할증발행</td><td>시장 <b>&lt;</b> 액면</td><td>발행가 <b>&gt;</b> 액면가</td></tr>
+<tr><th>유형</th><th class="c">시장이자율 ? 액면이자율</th><th class="c">발행가 ? 액면가</th></tr>
+<tr><td>액면발행</td><td class="c"><span class="big">=</span></td><td class="c"><span class="big">=</span></td></tr>
+<tr><td><b class="k">할인</b>발행</td><td class="c">시장 <span class="big" style="color:var(--pen-red)">&gt;</span> 액면</td><td class="c">발행가 <span class="big" style="color:var(--pen-red)">&lt;</span> 액면가</td></tr>
+<tr><td><b class="k">할증</b>발행</td><td class="c">시장 <span class="big" style="color:var(--pen-green)">&lt;</span> 액면</td><td class="c">발행가 <span class="big" style="color:var(--pen-green)">&gt;</span> 액면가</td></tr>
 </table></div>
-<p>외우는 법: 액면이자가 시장보다 <b>짜면</b>(낮으면) 싸게 팔아야 팔림 → 할인.</p>
-<p class="warn">헷갈림 주의: 주식의 할인·할증은 <b>발행가 vs 액면가</b>로만 정의(9장). 사채는 그 원인이 <b>시장이자율 vs 액면이자율</b>.</p>
-<p class="src">PDF 10장 2절, 도표 10-1</p>
+<p class="note">외우기: 두 부등호는 <b>항상 반대</b>. 약정 이자가 시장보다 짜면 → <b>낮게</b> 팔아야 팔림 = 할인</p>
+<p class="src">PDF 도표 10-1, 10장 2절</p>
 </div>
 
 <div class="card">
-<h3>사채 vs 주식 (도표 10-2)</h3>
+<h3>사채 vs 주식</h3>
 <div class="tw"><table>
 <tr><th></th><th>사채</th><th>주식</th></tr>
-<tr><td>회계상 분류</td><td>부채</td><td>자본</td></tr>
-<tr><td>상환의무</td><td>만기에 원금 상환</td><td>없음</td></tr>
-<tr><td>청산 시</td><td>주주보다 먼저 변제(우선변제권)</td><td>사채 변제 후 잔여재산 분배</td></tr>
-<tr><td>이자·배당</td><td>이익과 상관없이 일정 이자</td><td>이익잉여금 있을 때 주총 의결로 배당</td></tr>
-<tr><td>소유자</td><td>채권자</td><td>주주</td></tr>
-<tr><td>경영 참여</td><td>권리 없음</td><td>주주총회 의결권</td></tr>
+<tr><td>분류</td><td class="hl">부채</td><td>자본</td></tr>
+<tr><td>상환</td><td>만기에 원금</td><td>없음</td></tr>
+<tr><td>청산 시</td><td>주주보다 <b>먼저</b></td><td>사채 갚은 뒤 잔여재산</td></tr>
+<tr><td>이자·배당</td><td>이익 없어도 일정 이자</td><td>이익잉여금 있을 때 배당</td></tr>
+<tr><td>지위</td><td>채권자</td><td>주주</td></tr>
+<tr><td>경영 참여</td><td>없음</td><td>의결권</td></tr>
 </table></div>
-<p class="src">PDF 10장 3절</p>
+<p class="src">PDF 도표 10-2</p>
 </div>
 
 <div class="card">
 <h3>부채의 법인세 절감효과</h3>
-<p>이자는 <b>비용</b>이라 법인세를 줄임. 배당은 이익잉여금을 줄일 뿐 비용이 아님 → 절감효과 없음.</p>
-<span class="f">법인세 절감액 = 이자비용 × 법인세율</span>
-<details class="ex"><summary>도표 10-3: 이자·법인세 차감 전 이익 1,000,000 / 이자 또는 배당 400,000 / 세율 30%</summary><div class="ans">
-<div class="tw"><table>
-<tr><th></th><th class="n">부채 조달</th><th class="n">자본 조달</th></tr>
-<tr><td>법인세·이자 차감 전 순이익</td><td class="n">1,000,000</td><td class="n">1,000,000</td></tr>
+<p>이자 = <b>비용</b> → 세금 줄어듦 · 배당 = 비용 아님 → 효과 없음</p>
+<span class="f">법인세 절감액 = 이자비용 × 세율 = 400,000 × 30% = 120,000</span>
+<div class="chart" data-chart='{"max":1000000,"lw":62,"rows":[{"l":"부채 조달","s":[{"v":400000,"t":"이자 400,000","c":"m"},{"v":180000,"t":"세금 180,000","c":"y"},{"v":420000,"t":"잉여금 +420,000","c":"g"}]},{"l":"자본 조달","s":[{"v":300000,"t":"세금 300,000","c":"y"},{"v":400000,"t":"배당 400,000","c":"m"},{"v":300000,"t":"잉여금 +300,000","c":"g"}]}]}'></div>
+<p class="cap">도표 10-3: 이자·세금 차감 전 이익 1,000,000이 어디로 가나. 잉여금 차이 120,000 = 절감액</p>
+<details class="ex"><summary>도표 10-3 전체 표</summary><div class="ans"><div class="tw"><table>
+<tr><th></th><th class="n">부채</th><th class="n">자본</th></tr>
+<tr><td>이자·법인세 차감 전 순이익</td><td class="n">1,000,000</td><td class="n">1,000,000</td></tr>
 <tr><td>이자비용</td><td class="n">(400,000)</td><td class="n">0</td></tr>
-<tr><td>법인세비용 차감 전 순이익</td><td class="n">600,000</td><td class="n">1,000,000</td></tr>
-<tr><td>법인세비용 30%</td><td class="n">(180,000)</td><td class="n">(300,000)</td></tr>
+<tr><td>법인세 차감 전 순이익</td><td class="n">600,000</td><td class="n">1,000,000</td></tr>
+<tr><td>법인세 30%</td><td class="n">(180,000)</td><td class="n">(300,000)</td></tr>
 <tr><td>당기순이익</td><td class="n">420,000</td><td class="n">700,000</td></tr>
 <tr><td>배당금</td><td class="n">0</td><td class="n">(400,000)</td></tr>
 <tr><td>이익잉여금 증가</td><td class="n"><b>420,000</b></td><td class="n"><b>300,000</b></td></tr>
+</table></div></div></details>
+<p class="src">PDF 도표 10-3</p>
+</div>
+</section>
+
+<!-- ===================== 헷갈리는 쌍 ===================== -->
+<section class="ch" id="pair">
+<h2>헷갈리는 쌍 <small>시험 직전 1분</small></h2>
+<div class="card">
+<div class="tw"><table>
+<tr><th>이것</th><th>vs 저것</th><th>구분</th></tr>
+<tr><td>통화대용증권 (현금)</td><td>우표 · 수입인지</td><td>후자는 소모품/비용</td></tr>
+<tr><td>현금성자산</td><td>단기금융자산</td><td><b>취득</b>부터 만기 3개월 이내냐</td></tr>
+<tr><td>당좌개설보증금</td><td>당좌차월</td><td>장기금융<b>자산</b> vs <b>부채</b></td></tr>
+<tr><td>자기앞수표</td><td>당좌수표</td><td>은행 보증 O vs X (둘 다 현금)</td></tr>
+<tr><td>계속기록법</td><td>실지재고조사법</td><td>매출을 기록 vs 기말을 실사</td></tr>
+<tr><td>선입선출법</td><td>후입선출법</td><td>후자는 국제회계기준 불인정</td></tr>
+<tr><td>감가상각 (유형)</td><td>상각 (무형)</td><td>누계액(간접) vs 직접 차감, 잔존가치 0</td></tr>
+<tr><td>토지</td><td>영업권 · 비한정 무형</td><td>감가상각 X / 상각 X (→ 손상차손)</td></tr>
+<tr><td>외부 구입 영업권</td><td>내부 창출 영업권</td><td>인식 O vs X</td></tr>
+<tr><td>개발비</td><td>연구비 · 경상개발비</td><td>자산 vs 비용</td></tr>
+<tr><td>주식 할증</td><td>사채 할증</td><td>발행가 &gt; 액면가 / 시장이자율 &lt; 액면이자율</td></tr>
+<tr><td>주식발행초과금</td><td>주식할인발행차금</td><td>초과분 (자본잉여금) vs 미달분</td></tr>
+<tr><td>이자</td><td>배당</td><td>비용 (세금 절감) vs 비용 아님</td></tr>
+<tr><td>보통주</td><td>우선주</td><td>의결권 O vs X (대신 배당 우선)</td></tr>
 </table></div>
-차이 120,000 = 400,000 × 30% (이자의 법인세 절감액).
-</div></details>
-<p class="src">PDF 10장 3절 2</p>
 </div>
 </section>
 
 <!-- ===================== 공식 한 장 ===================== -->
 <section class="ch" id="sum">
-<h2>공식 · 판단 기준 한 장</h2>
+<h2>공식 한 장</h2>
 <div class="card">
 <div class="tw"><table>
-<tr><th>항목</th><th>식 / 기준</th></tr>
 <tr><td>유동비율</td><td>유동자산 ÷ 유동부채 × 100%</td></tr>
-<tr><td>현금성자산</td><td>취득 시점부터 만기 3개월 이내</td></tr>
-<tr><td>당좌차월</td><td>부채 / 당좌개설보증금 = 장기금융자산</td></tr>
-<tr><td>취득원가(재고·유형·무형)</td><td>구입가격 + 부대비용</td></tr>
+<tr><td>취득원가 (재고·유형·무형)</td><td>구입가격 + 부대비용</td></tr>
 <tr><td>매출원가</td><td>기초재고 + 당기매입 − 기말재고</td></tr>
 <tr><td>매출총이익</td><td>매출액 − 매출원가</td></tr>
-<tr><td>평균단가(총평균)</td><td>(기초재고액 + 매입액) ÷ (기초수량 + 매입수량)</td></tr>
+<tr><td>기말재고액</td><td>수량 × 단가</td></tr>
+<tr><td>평균단가</td><td>(기초재고액 + 매입액) ÷ (기초수량 + 매입수량)</td></tr>
 <tr><td>정액법</td><td>(취득원가 − 잔존가치) ÷ 내용연수</td></tr>
-<tr><td>정률법</td><td>기초 장부금액 × 상각률 (마지막 해: 장부금액 − 잔존가치)</td></tr>
-<tr><td>무형자산 상각</td><td>잔존가치 0, 직접 차감 / 영업권·비한정은 상각 X → 손상차손</td></tr>
+<tr><td>정률법</td><td>기초 장부금액 × 상각률 (끝해: 장부금액 − 잔존가치)</td></tr>
+<tr><td>상각률</td><td>1 − ⁿ√(잔존가치 ÷ 취득원가)</td></tr>
+<tr><td>장부금액</td><td>취득원가 − 감가상각누계액</td></tr>
 <tr><td>영업권</td><td>인수대가 − (자산 공정가치 − 부채 공정가치)</td></tr>
-<tr><td>연구개발</td><td>연구비 = 비용 / 개발비(3조건) = 무형자산 / 경상개발비 = 비용</td></tr>
 <tr><td>자본</td><td>자본금(액면) + 자본잉여금 + 이익잉여금</td></tr>
-<tr><td>주식 할증·할인</td><td>초과분 = 주식발행초과금 / 미달분 = 주식할인발행차금</td></tr>
 <tr><td>이익잉여금</td><td>기초 + 순이익 − 배당 − 적립</td></tr>
-<tr><td>사채 할인·할증</td><td>시장 &gt; 액면 → 할인 / 시장 &lt; 액면 → 할증</td></tr>
-<tr><td>법인세 절감</td><td>이자비용 × 세율 (배당은 없음)</td></tr>
+<tr><td>법인세 절감액</td><td>이자비용 × 법인세율</td></tr>
 </table></div>
 </div>
 </section>
 
 <footer>
-Claude Code가 작성. 근거: 드라이브 「12.09_앙트레프레너십_9주차~15주차」의 강의 PDF 6개와 영상 전사 4개(whisper 자동 전사, 오인식 가능).
-PDF 속 그림·표(도표 번호만 있고 텍스트 없는 것)는 읽지 못했으므로, 그 내용은 전사 또는 직접 계산으로 채웠고 해당 카드에 표시함.
+Claude Code가 작성. 근거: 드라이브 「12.09_앙트레프레너십_9주차~15주차」의 강의 PDF 6개(도표는 원본 PDF를 이미지로 렌더링해 직접 확인)와 5장·8장 영상 자동 전사 4개(whisper, 오인식 가능).
+<span class="lec">강의만</span> 항목은 전사 기준이라 PDF와 다르면 PDF를 따를 것.
 </footer>
 </main>
 
 <script>
 (function () {
   "use strict";
+  /* ---------- 막대그래프: data-chart → SVG ---------- */
+  var COL = { a: ["#1b5aa6", "#fff"], b: ["#8fb3e3", "#1c2632"], r: ["#c8262b", "#fff"], g: ["#23804a", "#fff"], y: ["#e9b949", "#1c2632"], m: ["#d5dce4", "#1c2632"] };
+  function tw(s, fs) { var w = 0; for (var i = 0; i < s.length; i++) w += /[ㄱ-힝]/.test(s[i]) ? fs : (/[ ,.]/.test(s[i]) ? fs * .32 : fs * .6); return w; }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function txt(x, y, s, fs, fill, anchor) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + (anchor || "middle") + '" font-size="' + fs + '" fill="' + fill + '">' + esc(s) + "</text>"; }
+  function draw(el) {
+    var d = JSON.parse(el.getAttribute("data-chart"));
+    var W = 330, L = d.lw || 64, R = d.rpad || 6, rh = d.rh || 30, gap = d.gap == null ? 8 : d.gap, top = d.marks ? 18 : 4;
+    var sc = (W - L - R) / d.max, y = top, out = [];
+    d.rows.forEach(function (row) {
+      if (row.l) out.push('<text x="' + (L - 5) + '" y="' + (y + rh / 2 + 4) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#1c2632">' + esc(row.l) + "</text>");
+      var x = L, below = [];
+      row.s.forEach(function (s) {
+        var w = s.v * sc, c = COL[s.c] || COL.a, t = s.t, cx = x + w / 2, mid = y + rh / 2;
+        out.push('<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(w - 1, 1).toFixed(1) + '" height="' + rh + '" rx="3" fill="' + c[0] + '"/>');
+        var sp = t.lastIndexOf(" "), a = sp > 0 ? t.slice(0, sp) : t, b = sp > 0 ? t.slice(sp + 1) : "", placed = false;
+        [11, 10].some(function (fs) {
+          if (tw(t, fs) <= w - 5) { out.push(txt(cx, mid + fs * .36, t, fs, c[1])); return (placed = true); }
+          if (b && rh >= 2.3 * fs && Math.max(tw(a, fs), tw(b, fs)) <= w - 4) {
+            out.push(txt(cx, mid - fs * .2, a, fs, c[1])); out.push(txt(cx, mid + fs * .95, b, fs, c[1])); return (placed = true);
+          }
+          return false;
+        });
+        if (!placed) below.push([x, t]);
+        x += w;
+      });
+      if (row.after) out.push('<text x="' + (x + 4).toFixed(1) + '" y="' + (y + rh / 2 + 4) + '" font-size="11" font-weight="700" fill="#c8262b">' + esc(row.after) + "</text>");
+      y += rh;
+      if (below.length) { below.forEach(function (bb) { out.push(txt(bb[0], y + 11, "↑ " + bb[1], 10, "#1c2632", "start")); }); y += 14; }
+      y += gap;
+    });
+    (d.marks || []).forEach(function (m, i) {
+      var mx = L + m.v * sc;
+      out.push('<line x1="' + mx + '" y1="' + (top - 4) + '" x2="' + mx + '" y2="' + (y - gap + 2) + '" stroke="#5a6776" stroke-width="1" stroke-dasharray="3 3"/>');
+      out.push(txt(mx + (i ? 3 : -3), top - 7, m.t, 10, "#5a6776", i ? "start" : "end"));
+    });
+    var H = y - gap + 4;
+    el.innerHTML = '<svg class="ch" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(d.rows.map(function (r) { return (r.l || "") + " " + r.s.map(function (s) { return s.t; }).join(", "); }).join(" / ")) + '">' + out.join("") + "</svg>";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-chart]"), draw);
+
+  /* ---------- 검색 · 강조만 · 펼치기 · 이동 ---------- */
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
   var secs = Array.prototype.slice.call(document.querySelectorAll("section.ch"));
-  var q = document.getElementById("q"), hot = document.getElementById("hotOnly"), cnt = document.getElementById("cnt");
+  var q = document.getElementById("q"), em = document.getElementById("emOnly");
   function apply() {
-    var t = q.value.trim().toLowerCase(), h = hot.getAttribute("aria-pressed") === "true", n = 0;
+    var t = q.value.trim().toLowerCase(), h = em.getAttribute("aria-pressed") === "true";
     cards.forEach(function (c) {
-      var ok = (!t || c.textContent.toLowerCase().indexOf(t) >= 0) && (!h || c.classList.contains("hot-c"));
+      var ok = (!t || c.textContent.toLowerCase().indexOf(t) >= 0) && (!h || c.classList.contains("emc"));
       c.classList.toggle("hide", !ok);
-      if (ok) {
-        n++;
-        if (t) Array.prototype.forEach.call(c.querySelectorAll("details.ex"), function (d) {
-          if (d.textContent.toLowerCase().indexOf(t) >= 0) d.open = true;
-        });
-      }
     });
     secs.forEach(function (s) { s.classList.toggle("hide", !s.querySelector(".card:not(.hide)")); });
-    cnt.textContent = (t || h) ? n + "개" : "";
   }
   q.addEventListener("input", apply);
-  hot.addEventListener("click", function () {
-    hot.setAttribute("aria-pressed", hot.getAttribute("aria-pressed") === "true" ? "false" : "true"); apply();
-  });
+  em.addEventListener("click", function () { em.setAttribute("aria-pressed", em.getAttribute("aria-pressed") === "true" ? "false" : "true"); apply(); });
   var all = document.getElementById("openAll");
   all.addEventListener("click", function () {
     var on = all.getAttribute("aria-pressed") !== "true";
     all.setAttribute("aria-pressed", on ? "true" : "false");
     Array.prototype.forEach.call(document.querySelectorAll("details.ex"), function (d) { d.open = on; });
   });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) {
-    b.addEventListener("click", function () {
-      var el = document.getElementById(b.getAttribute("data-go"));
-      if (el) { var y = el.getBoundingClientRect().top + window.scrollY - document.querySelector(".bar").offsetHeight - 6; window.scrollTo(0, y); }
-    });
+  function go(id) {
+    var el = document.getElementById(id); if (!el) return;
+    if (el.classList.contains("hide") || (el.closest && el.closest(".hide"))) { q.value = ""; em.setAttribute("aria-pressed", "false"); apply(); }
+    var y = el.getBoundingClientRect().top + window.scrollY - document.querySelector(".bar").offsetHeight - 6;
+    window.scrollTo(0, y);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.addEventListener("click", function () { go(b.getAttribute("data-go")); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.top a[href^="#"]'), function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); go(a.getAttribute("href").slice(1)); });
   });
 })();
 </script>

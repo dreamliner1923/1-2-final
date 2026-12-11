@@ -17,7 +17,7 @@
 
 ## 앙트레프레너십 시대의 회계
 
-- [기말 벼락치기](https://dreamliner1923.github.io/1-2-final/entre/Code_cram.html) (9–15주차 = 5·6·7·9·8·10장, 강의 PDF + 영상 전사 기반, 14주차 자료 없음)
+- [기말 벼락치기](https://dreamliner1923.github.io/1-2-final/entre/Code_cram.html) (9–15주차 = 5·6·7·9·8·10장, 도표 그림·교수강조 표시, 강의 PDF + 영상 전사 기반, 14주차 자료 없음)
 
 ## 논리회로
 
