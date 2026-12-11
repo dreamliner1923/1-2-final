@@ -196,7 +196,8 @@
     if (k === "Escape") { openDrawer(false); return; }
     if (k === "ArrowLeft" || k === "k" || k === "K") { step(-1); e.preventDefault(); }
     else if (k === "ArrowRight" || k === "j" || k === "J") { step(1); e.preventDefault(); }
-    else if (k === "ArrowUp" || k === "ArrowDown") {   /* 목록 격자에서 위/아래 칸 */
+    else if ((k === "ArrowUp" || k === "ArrowDown") && (mqDock.matches || body.classList.contains("drawer-open"))) {
+      /* 목록이 보일 때: 목록 격자에서 위/아래 칸. 목록이 안 보이면 평소처럼 화면 스크롤 */
       e.preventDefault();
       var nb = window.ListNav && ListNav.neighbor(k === "ArrowDown" ? 1 : -1);
       if (nb) go(nb.getAttribute("data-go")); else step(k === "ArrowDown" ? 1 : -1);

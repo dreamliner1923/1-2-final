@@ -68,3 +68,6 @@
   background: #1c2632; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 14px; margin: 0; z-index: 30;
 }
 .toast button { margin-left: 10px; min-height: 28px; background: transparent; color: #9fc3ff; border-color: #4b5a6c; }
+
+/* 폰: 맞음·틀림 수가 '…'로 잘리지 않게 두 줄까지 허용 */
+@media (max-width: 480px) { .score { white-space: normal; font-size: 12px; line-height: 1.3; } }
