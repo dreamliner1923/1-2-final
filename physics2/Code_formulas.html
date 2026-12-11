@@ -56,9 +56,7 @@ body.keys .kh{display:block}
 .note{margin:22px 0 40px}
 .note>h2{font-size:24px;margin:0 0 4px;line-height:1.3}
 .note>.lead{margin:0 0 10px;color:var(--mute);font-size:14px}
-.sec{margin:18px 0 6px}
-.sec>h3{font-size:17px;margin:0 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ac);color:var(--ac);line-height:1.35}
-.sec>h3 .en{color:var(--mute)}
+.sec{margin:0}
 .fm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px 12px;margin:8px 0;position:relative;scroll-margin-top:160px}
 .fm.cur{outline:2.5px solid var(--ac);outline-offset:1px}
 .fm>header{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
@@ -121,7 +119,7 @@ footer{color:var(--mute);font-size:13px;padding-top:10px;padding-bottom:40px;bor
 <header class="wrap top">
 <a class="home" href="../index.html">1-2 기말 홈</a>
 <h1>일반물리(2) 기말 공식집</h1>
-<p>강의노트 6개(26 · 27 · 28~29 I · 28~29 II · 30 · 31장) 순서 그대로, 공식만 모았습니다. 용어는 강의노트 기준이고 영어를 옆에 달았습니다. 유도·계산·노트 물음은 <b>유도 보기</b>를 눌러야 보입니다. 빨간 표시는 노트 필기(출제, 무조건 출제 등)를 옮긴 것입니다. <kbd>?</kbd> 단축키 전체 보기.</p>
+<p>강의노트 6개(26 · 27 · 28~29 I · 28~29 II · 30 · 31장) 순서 그대로, 시험 범위 안의 공식만 모았습니다. 범위: 26~30장, 31.1, 33.1~33.2 (26.5 초전도체 · 29.6 물질 내의 자성 · 30.6 맴돌이 전류 제외), 상수는 뺐습니다. 용어는 강의노트 기준이고 영어를 옆에 달았습니다. 유도·계산·노트 물음은 <b>유도 보기</b>를 눌러야 보입니다. 빨간 표시는 노트 필기(출제, 무조건 출제 등)를 옮긴 것입니다. <kbd>?</kbd> 단축키 전체 보기.</p>
 </header>
 
 <div class="bar"><div class="wrap">
@@ -149,7 +147,7 @@ footer{color:var(--mute);font-size:13px;padding-top:10px;padding-bottom:40px;bor
 <button class="tb" role="tab" data-n="n28a"><b>28~29 I</b>자기장 I<small></small><span class="kh">3</span></button>
 <button class="tb" role="tab" data-n="n28b"><b>28~29 II</b>자기장 II<small></small><span class="kh">4</span></button>
 <button class="tb" role="tab" data-n="n30"><b>30</b>패러데이의 법칙<small></small><span class="kh">5</span></button>
-<button class="tb" role="tab" data-n="n31"><b>31</b>유도계수<small></small><span class="kh">6</span></button>
+<button class="tb" role="tab" data-n="n31"><b>31</b>유도계수 (31.1)<small></small><span class="kh">6</span></button>
 <button class="tb" role="tab" data-n="all"><b>전체</b>모든 강의노트<small></small><span class="kh">0</span></button>
 </nav>
 
@@ -159,9 +157,8 @@ footer{color:var(--mute);font-size:13px;padding-top:10px;padding-bottom:40px;bor
 <!-- ───────────────────────── 26장 ───────────────────────── -->
 <section class="note" id="n26">
 <h2>26장 전류와 저항 <span class="en">Current and Resistance</span></h2>
-<p class="lead">노트 순서: 26.1 → 26.2 → 26.4 → 26.6 → 26.5</p>
-
-<div class="sec"><h3>26.1 전류 <span class="en">Electric Current</span></h3>
+ 
+<div class="sec" data-t="26.1 전류 Electric Current">
 <article class="fm" data-k="평균전류 순간전류 average current ampere 암페어 coulomb">
 <header><h4>평균 전류 · 순간 전류 <span class="en">average / instantaneous current</span></h4></header>
 <div class="eq">$$I_{ave}=\frac{\Delta Q}{\Delta t},\qquad I=\frac{dQ}{dt}$$</div>
@@ -179,7 +176,7 @@ $$I=\frac{\Delta Q}{\Delta t}=\frac{q(nA\Delta l)}{\Delta t}=qnA\frac{\Delta l}{
 </article>
 </div>
 
-<div class="sec"><h3>26.2 전류밀도와 옴의 법칙 <span class="en">Current Density · Ohm's Law</span></h3>
+<div class="sec" data-t="26.2 전류밀도와 옴의 법칙 Current Density · Ohm's Law">
 <article class="fm" data-k="전류밀도 current density J" data-b="ex">
 <header><h4>전류밀도 <span class="en">current density</span></h4></header>
 <div class="eq">$$J=\frac{I}{A}=qnv_d$$</div>
@@ -214,7 +211,7 @@ $$R'=\rho\frac{2l}{A/2}=4R=16\ \Omega$$
 </article>
 </div>
 
-<div class="sec"><h3>26.4 비저항의 온도 의존성 <span class="en">Resistance and Temperature</span></h3>
+<div class="sec" data-t="26.4 비저항의 온도 의존성 Resistance and Temperature">
 <article class="fm" data-k="온도계수 temperature coefficient alpha 비저항 온도" data-b="ex">
 <header><h4>비저항 · 저항의 온도 변화 <span class="en">temperature dependence</span></h4></header>
 <div class="eq">$$\rho_T=\rho_0\left[1+\alpha(T-T_0)\right],\qquad R_T=R_0\left[1+\alpha(T-T_0)\right]$$</div>
@@ -246,7 +243,7 @@ $$R_T=5\times\left[1+0.4\times10^{-3}\times500\right]=6\ \Omega$$
 </article>
 </div>
 
-<div class="sec"><h3>26.6 전력 <span class="en">Electrical Power</span></h3>
+<div class="sec" data-t="26.6 전력 Electrical Power">
 <article class="fm" data-k="전력 평균전력 power watt 와트 일률" data-b="ex">
 <header><h4>전력 (평균 · 순간) <span class="en">power</span></h4></header>
 <div class="eq">$$P_{ave}=\frac{\Delta W}{\Delta t},\qquad P=\frac{dW}{dt}$$</div>
@@ -265,20 +262,13 @@ $$dU=\Delta V\,dq\ \Rightarrow\ P=\frac{dU}{dt}=\Delta V\frac{dq}{dt}=(\Delta V)
 </article>
 </div>
 
-<div class="sec"><h3>26.5 초전도체 <span class="en">Superconductors</span></h3>
-<article class="fm" data-k="초전도 superconductor 임계온도 critical temperature 수은">
-<header><h4>초전도체 <span class="en">superconductor</span></h4></header>
-<ul><li>임계 온도 $T_c$ 이하에서 저항이 0</li><li>수은: $T_c=4.2\ \mathrm K$, $\rho\le4\times10^{-25}\ \Omega\cdot\mathrm m$</li></ul>
-</article>
-</div>
 </section>
 
 <!-- ───────────────────────── 27장 ───────────────────────── -->
 <section class="note" id="n27">
 <h2>27장 직류 회로 <span class="en">Direct-Current Circuits</span></h2>
-<p class="lead">노트 필기: “시험 중요!” · 노트 순서: 27.1 → 27.2 → 27.3 → 27.4</p>
-
-<div class="sec"><h3>27.1 기전력 <span class="en">Electromotive Force</span></h3>
+ 
+<div class="sec" data-t="27.1 기전력 Electromotive Force">
 <article class="fm" data-k="기전력 emf 단자전압 terminal voltage 내부저항 internal resistance 부하저항 load">
 <header><h4>단자 전압과 기전력 <span class="en">terminal voltage · emf</span></h4></header>
 <div class="eq">$$\Delta V=\varepsilon-Ir,\qquad \varepsilon=I(r+R)$$</div>
@@ -286,7 +276,7 @@ $$dU=\Delta V\,dq\ \Rightarrow\ P=\frac{dU}{dt}=\Delta V\frac{dq}{dt}=(\Delta V)
 </article>
 </div>
 
-<div class="sec"><h3>27.2 저항기의 연결 <span class="en">Resistors in Series and Parallel</span></h3>
+<div class="sec" data-t="27.2 저항기의 연결 Resistors in Series and Parallel">
 <article class="fm" data-k="직렬 series 등가저항 equivalent resistance 에너지 보존">
 <header><h4>직렬 연결 <span class="en">series</span></h4></header>
 <div class="eq">$$R_s=R_1+R_2+\cdots$$</div>
@@ -309,7 +299,7 @@ $$I=I_1+I_2\ \Rightarrow\ \frac{\Delta V}{R_s}=\frac{\Delta V}{R_1}+\frac{\Delta
 </article>
 </div>
 
-<div class="sec"><h3>27.3 키르히호프의 법칙 <span class="en">Kirchhoff's Rules</span></h3>
+<div class="sec" data-t="27.3 키르히호프의 법칙 Kirchhoff's Rules">
 <article class="fm" data-k="키르히호프 kirchhoff 분기점 junction rule 제1법칙 전류" data-b="must">
 <header><h4>제1법칙: 분기점 법칙 <span class="en">junction rule</span></h4></header>
 <div class="eq">$$\sum_i I_i=0\qquad(\text{예: }I_1-I_2-I_3=0\Rightarrow I_1=I_2+I_3)$$</div>
@@ -340,7 +330,7 @@ $$I_3=-\tfrac13\ \mathrm A,\quad I_2=-\tfrac13\ \mathrm A,\quad I_1=-\tfrac23\ \
 </article>
 </div>
 
-<div class="sec"><h3>27.4 RC 회로 <span class="en">RC Circuits</span></h3>
+<div class="sec" data-t="27.4 RC 회로 RC Circuits">
 <article class="fm" data-k="시간상수 time constant tau rc 0.632" data-b="star">
 <header><h4>시간 상수 <span class="en">time constant</span></h4></header>
 <div class="eq">$$\tau=RC,\qquad t=RC\ \text{일 때}\ q=0.632\,Q$$</div>
@@ -385,9 +375,8 @@ $$t=RC:\ q=Q\left(1-e^{-1}\right)=Q(1-0.368)=0.632\,Q$$
 <!-- ───────────────────────── 28~29장 I ───────────────────────── -->
 <section class="note" id="n28a">
 <h2>28~29장 자기장 I <span class="en">Magnetic Fields I</span></h2>
-<p class="lead">노트 순서: 29.1·28.1 자기력과 자기장 → 29.3 앙페르의 법칙 → 29.4 솔레노이드의 자기장</p>
-
-<div class="sec"><h3>29.1, 28.1 자기력과 자기장 <span class="en">Magnetic Force and Field</span></h3>
+ 
+<div class="sec" data-t="29.1, 28.1 자기력과 자기장 Magnetic Force and Field">
 <article class="fm" data-k="두 운동 전하 자기력 magnetic force moving charges 이중외적">
 <header><h4>운동하는 두 전하 사이의 자기력 <span class="en">magnetic force between moving charges</span></h4></header>
 <div class="eq">$$\vec F_B=\frac{\mu_0}{4\pi}\frac{q_1q_2}{r^2}\left[\vec v_2\times\left(\vec v_1\times\hat r\right)\right]=q_2\vec v_2\times\vec B_1,\qquad \hat r=\frac{\vec r}{r}$$</div>
@@ -397,10 +386,6 @@ $$t=RC:\ q=Q\left(1-e^{-1}\right)=Q(1-0.368)=0.632\,Q$$
 <header><h4>운동하는 전하가 만드는 자기장 <span class="en">field of a moving charge</span></h4></header>
 <div class="eq">$$\vec B_1=\frac{\mu_0}{4\pi}\frac{q_1}{r^2}\left(\vec v_1\times\hat r\right)$$</div>
 <p class="sy">방향: 오른손 (외적) · 노트 ★★</p>
-</article>
-<article class="fm" data-k="진공 투자율 permeability mu0 뮤제로 4pi">
-<header><h4>진공 투자율 <span class="en">permeability of free space</span></h4></header>
-<div class="eq">$$\mu_0=4\pi\times10^{-7}\ \mathrm{T\cdot m/A}$$</div>
 </article>
 <article class="fm" data-k="내적 외적 dot product cross product 벡터곱 스칼라곱">
 <header><h4>내적과 외적 <span class="en">dot product · cross product</span></h4></header>
@@ -502,7 +487,7 @@ $$\vec B_{circle}=\int_0^{2\pi a}\frac{\mu_0I}{4\pi}\frac{a\,dl}{(a^2)^{3/2}}\ha
 </article>
 </div>
 
-<div class="sec"><h3>29.3 앙페르의 법칙 <span class="en">Ampère's Law</span></h3>
+<div class="sec" data-t="29.3 앙페르의 법칙 Ampère's Law">
 <article class="fm" data-k="앙페르 ampere 폐경로 알짜전류 net current closed path 선적분" data-b="star">
 <header><h4>앙페르의 법칙 <span class="en">Ampère's law</span></h4></header>
 <div class="eq">$$\oint_c\vec B\cdot d\vec s=\mu_0I\quad\Rightarrow\quad\oint_c\vec B\cdot d\vec s=\mu_0\sum_i I_i^{in}$$</div>
@@ -526,7 +511,7 @@ $$\oint_c\vec B\cdot d\vec s=\oint_c B\,ds\cos\phi=\int_0^{2\pi}\frac{\mu_0I}{2\
 </article>
 </div>
 
-<div class="sec"><h3>29.4 솔레노이드의 자기장 <span class="en">Magnetic Field of a Solenoid</span></h3>
+<div class="sec" data-t="29.4 솔레노이드의 자기장 Magnetic Field of a Solenoid">
 <article class="fm" data-k="솔레노이드 solenoid 단위길이당 감은수 turns per length n N/L 이상적" data-b="must">
 <header><h4>이상적인 솔레노이드 내부의 자기장 <span class="en">ideal solenoid</span></h4></header>
 <div class="eq">$$B=\mu_0\left(\frac{N}{L}\right)I=\mu_0nI,\qquad n=\frac{N}{L}$$</div>
@@ -549,9 +534,8 @@ $$L:N=l:N_{in}\Rightarrow N_{in}=\frac{l}{L}N\quad\Rightarrow\quad Bl=\mu_0\left
 <!-- ───────────────────────── 28~29장 II ───────────────────────── -->
 <section class="note" id="n28b">
 <h2>28~29장 자기장 II <span class="en">Magnetic Fields II</span></h2>
-<p class="lead">노트 순서: 28.2 → 28.4 → 29.2 → 28.5 → 29.6 → 28.3·6</p>
-
-<div class="sec"><h3>28.2 균일한 자기장 내에서의 대전입자의 운동 <span class="en">Charged Particle in a Uniform Field</span></h3>
+ 
+<div class="sec" data-t="28.2 균일한 자기장 내에서의 대전입자의 운동 Charged Particle in a Uniform Field">
 <article class="fm" data-k="자기력 대전입자 charged particle qvb uniform field">
 <header><h4>균일한 자기장 속 대전입자가 받는 자기력 <span class="en">magnetic force on a charge</span></h4></header>
 <div class="eq">$$\vec F_B=q\vec v\times\vec B$$</div>
@@ -568,7 +552,7 @@ $$\sum F=F_B=qvB\sin90^\circ=\frac{mv^2}{r}\ \Rightarrow\ r=\frac{mv}{qB}$$
 </article>
 </div>
 
-<div class="sec"><h3>28.4 균일한 자기장 내에 놓인 전류 도선이 받는 자기력 <span class="en">Force on a Current-Carrying Wire</span></h3>
+<div class="sec" data-t="28.4 균일한 자기장 내에 놓인 전류 도선이 받는 자기력 Force on a Current-Carrying Wire">
 <article class="fm" data-k="전류 도선 자기력 ilb il×b force on wire 플레밍 왼손 fleming" data-b="star">
 <header><h4>전류 도선이 받는 자기력 <span class="en">force on a wire</span></h4></header>
 <div class="eq">$$\vec F_B=I\vec L\times\vec B$$</div>
@@ -581,7 +565,7 @@ $$\vec F_B=\oint_2 I_2\,d\vec l_2\times\oint_1 d\vec B_1=I_2\oint_2 d\vec l_2\ti
 </article>
 </div>
 
-<div class="sec"><h3>29.2 두 평행한 직선 전류 도선 사이의 자기력 <span class="en">Force Between Parallel Wires</span></h3>
+<div class="sec" data-t="29.2 두 평행한 직선 전류 도선 사이의 자기력 Force Between Parallel Wires">
 <article class="fm" data-k="평행 도선 인력 척력 parallel wires attract repel">
 <header><h4>두 평행 도선 사이의 자기력 <span class="en">parallel currents</span></h4></header>
 <div class="eq">$$\vec F_B=-\frac{\mu_0I_1I_2L_2}{2\pi a}\hat y,\qquad F_B=\frac{\mu_0I_1I_2L_2}{2\pi a}$$</div>
@@ -594,7 +578,7 @@ $$\vec F_B=\int I_2\,d\vec l_2\times\vec B_1=I_2L_2\hat x\times\frac{\mu_0I_1}{2
 </article>
 </div>
 
-<div class="sec"><h3>28.5 균일한 자기장 내에서 전류 고리가 받는 돌림힘 <span class="en">Torque on a Current Loop</span></h3>
+<div class="sec" data-t="28.5 균일한 자기장 내에서 전류 고리가 받는 돌림힘 Torque on a Current Loop">
 <article class="fm" data-k="돌림힘 토크 torque r×f">
 <header><h4>돌림힘 <span class="en">torque</span></h4></header>
 <div class="eq">$$\vec\tau=\vec r\times\vec F,\qquad \tau=rF_\perp=rF\sin\theta$$</div>
@@ -618,14 +602,7 @@ $$\sum\vec\tau=2\times\left(-\frac12IabB\sin\theta\,\hat x\right)=-IabB\sin\thet
 </article>
 </div>
 
-<div class="sec"><h3>29.6 물질 내의 자성 <span class="en">Magnetism in Matter</span></h3>
-<article class="fm" data-k="강자성 상자성 반자성 ferromagnetism paramagnetism diamagnetism 자기구역 magnetic domain 철 니켈 코발트">
-<header><h4>물질의 자기적 성질 <span class="en">ferro · para · diamagnetism</span></h4></header>
-<ul><li>강자성(Ferromagnetism) — 철, 니켈, 코발트 · 상자성(Paramagnetism) · 반자성(Diamagnetism)</li><li>강자성체: 외부 자기장을 따라 자기구역(magnetic domain)이 배열 (공식 없음)</li></ul>
-</article>
-</div>
-
-<div class="sec"><h3>28.3, 28.6 로렌츠 힘 <span class="en">Lorentz Force</span></h3>
+<div class="sec" data-t="28.3, 28.6 로렌츠 힘 Lorentz Force">
 <article class="fm" data-k="로렌츠 힘 lorentz force qe+qv×b 전기력 자기력" data-b="star">
 <header><h4>로렌츠 힘 <span class="en">Lorentz force</span></h4></header>
 <div class="eq">$$\sum\vec F=\vec F_E+\vec F_B=q\vec E+q\vec v\times\vec B$$</div>
@@ -642,9 +619,8 @@ $$\sum\vec\tau=2\times\left(-\frac12IabB\sin\theta\,\hat x\right)=-IabB\sin\thet
 <!-- ───────────────────────── 30장 ───────────────────────── -->
 <section class="note" id="n30">
 <h2>30장 패러데이의 법칙 <span class="en">Faraday's Law</span></h2>
-<p class="lead">노트 순서: 30.2 → 29.5 → 30.1·30.3 → 30.4 → 33.1 → 33.2</p>
-
-<div class="sec"><h3>30.2 운동기전력 <span class="en">Motional emf</span></h3>
+ 
+<div class="sec" data-t="30.2 운동기전력 Motional emf">
 <article class="fm" data-k="운동기전력 motional emf vbl 막대 rod" data-b="star">
 <header><h4>운동기전력 <span class="en">motional emf</span></h4></header>
 <div class="eq">$$\varepsilon=\Delta V=vBL$$</div>
@@ -681,7 +657,7 @@ $$\therefore\ \vec F_{app}=-\vec F_B=\frac{vB^2L^2}{R}\hat x$$
 </article>
 </div>
 
-<div class="sec"><h3>29.5 자기에서의 가우스 법칙 <span class="en">Gauss's Law in Magnetism</span></h3>
+<div class="sec" data-t="29.5 자기에서의 가우스 법칙 Gauss's Law in Magnetism">
 <article class="fm" data-k="자기선속 magnetic flux phi weber 웨버 b·a 유효면적" data-b="star">
 <header><h4>자기선속 <span class="en">magnetic flux</span></h4></header>
 <div class="eq">$$\Phi_B=\vec B\cdot\vec A=BA\cos\theta,\qquad \Phi_B=\int\vec B\cdot d\vec A,\qquad \Phi_B=\oint\vec B\cdot d\vec A\ (\text{닫힌 면})$$</div>
@@ -699,7 +675,7 @@ $$\therefore\ \vec F_{app}=-\vec F_B=\frac{vB^2L^2}{R}\hat x$$
 </article>
 </div>
 
-<div class="sec"><h3>30.1 패러데이의 법칙, 30.3 렌츠의 법칙 <span class="en">Faraday's Law · Lenz's Law</span></h3>
+<div class="sec" data-t="30.1 패러데이의 법칙, 30.3 렌츠의 법칙 Faraday's Law · Lenz's Law">
 <article class="fm" data-k="패러데이 유도법칙 faraday induction 유도기전력 induced emf 렌츠 lenz 감은수 n" data-b="star">
 <header><h4>패러데이의 유도법칙 <span class="en">Faraday's law of induction</span></h4></header>
 <div class="eq">$$|\varepsilon|=\frac{d\Phi_B}{dt},\quad|\varepsilon|_{ave}=\frac{\Delta\Phi_B}{\Delta t}\quad\xrightarrow{\ \text{렌츠}\ }\quad\varepsilon=-\frac{d\Phi_B}{dt}\quad\xrightarrow{\ N\text{회}\ }\quad\varepsilon=-N\frac{d\Phi_B}{dt}$$</div>
@@ -736,7 +712,7 @@ $$\varepsilon=NBA\sin\theta\left(\frac{d\theta}{dt}\right)=NBA\omega\sin(\omega 
 </article>
 </div>
 
-<div class="sec"><h3>30.4 패러데이 법칙의 일반형 <span class="en">General Form of Faraday's Law</span></h3>
+<div class="sec" data-t="30.4 패러데이 법칙의 일반형 General Form of Faraday's Law">
 <article class="fm" data-k="유도전기장 induced electric field 비보존력 nonconservative -r/2 db/dt">
 <header><h4>유도전기장 <span class="en">induced electric field</span></h4></header>
 <div class="eq">$$E=-\frac{r}{2}\left(\frac{dB}{dt}\right)$$</div>
@@ -771,7 +747,7 @@ $$E(2\pi r)=\mu_0nI_{max}\omega\pi R^2\sin\omega t\ \Rightarrow\ E=\frac{1}{2r}\
 </article>
 </div>
 
-<div class="sec"><h3>33.1 변위 전류와 앙페르 법칙의 일반형 <span class="en">Displacement Current · Ampère–Maxwell Law</span></h3>
+<div class="sec" data-t="33.1 변위 전류와 앙페르 법칙의 일반형 Displacement Current · Ampère–Maxwell Law">
 <article class="fm" data-k="변위전류 displacement current epsilon0 dphi_e/dt 축전기">
 <header><h4>변위 전류 <span class="en">displacement current</span></h4></header>
 <div class="eq">$$I_D=\frac{dq}{dt}=\frac{d}{dt}\left(\varepsilon_0\Phi_E\right)=\varepsilon_0\frac{d\Phi_E}{dt}$$</div>
@@ -792,7 +768,7 @@ $$q=C\Delta v=C(Ed)=\left(\frac{\varepsilon_0A}{d}\right)(Ed)=\varepsilon_0EA=\v
 </article>
 </div>
 
-<div class="sec"><h3>33.2 맥스웰 방정식 <span class="en">Maxwell's Equations</span></h3>
+<div class="sec" data-t="33.2 맥스웰 방정식 Maxwell's Equations">
 <article class="fm" data-k="맥스웰 방정식 maxwell equations 가우스 패러데이 앙페르 로렌츠" data-b="star">
 <header><h4>맥스웰 방정식 + 로렌츠 힘 <span class="en">Maxwell's equations</span></h4></header>
 <div class="eq">$$\oint\vec E\cdot d\vec A=\frac{Q}{\varepsilon_0}\quad(\text{가우스 법칙})$$</div>
@@ -807,10 +783,9 @@ $$q=C\Delta v=C(Ed)=\left(\frac{\varepsilon_0A}{d}\right)(Ed)=\varepsilon_0EA=\v
 
 <!-- ───────────────────────── 31장 ───────────────────────── -->
 <section class="note" id="n31">
-<h2>31장 유도계수 <span class="en">Inductance</span></h2>
-<p class="lead">노트 순서: 31.1 → 31.6 · 31.4 상호 유도와 31.6 RLC 회로는 노트에 공식이 없습니다</p>
-
-<div class="sec"><h3>31.1 자체 유도와 자체 유도계수 <span class="en">Self-Induction and Self-Inductance</span></h3>
+<h2>31장 유도계수 <span class="en">Inductance · 31.1만</span></h2>
+ 
+<div class="sec" data-t="31.1 자체 유도와 자체 유도계수 Self-Induction and Self-Inductance">
 <article class="fm" data-k="자체 유도계수 self inductance 헨리 henry l=nφ/i 역기전력 back emf 자체유도기전력">
 <header><h4>자체 유도계수 <span class="en">self-inductance</span></h4></header>
 <div class="eq">$$N\Phi_B=Li\quad\Rightarrow\quad L=\frac{N\Phi_B}{i}$$</div>
@@ -835,61 +810,11 @@ $$L=\frac{(4\pi\times10^{-7})(300)^2(4\times10^{-4})}{0.25}\approx1.81\times10^{
 </article>
 </div>
 
-<div class="sec"><h3>31.2 RL 회로 <span class="en">RL Circuits</span></h3>
-<article class="fm" data-k="rl 회로 인덕터 inductor 키르히호프 폐회로">
-<header><h4>RL 회로의 폐회로 식 <span class="en">loop equation</span></h4></header>
-<div class="eq">$$\varepsilon-iR-L\frac{di}{dt}=0$$</div>
-<p class="sy">스위치 $S_2$ 를 a 에, $S_1$ 을 닫고 시계 방향으로 키르히호프 제2법칙 · 인덕터(inductor): 유도계수가 큰 회로 요소 · 노트에는 이 식의 해 $i(t)$ 가 없습니다</p>
-</article>
-</div>
-
-<div class="sec"><h3>31.3 자기장 내의 에너지 <span class="en">Energy in a Magnetic Field</span></h3>
-<article class="fm" data-k="인덕터 에너지 energy stored inductor 1/2 li^2 자기에너지" data-b="star">
-<header><h4>인덕터에 저장되는 에너지 <span class="en">energy stored in an inductor</span></h4></header>
-<div class="eq">$$U_B=\frac12LI^2$$</div>
-<button class="dvb" type="button" aria-expanded="false">유도 보기</button>
-<div class="dv" hidden>
-<p>RL 폐회로 식에 $i$ 를 곱함:</p>
-$$i\varepsilon=i^2R+Li\frac{di}{dt}\ \Rightarrow\ \frac{dU_B}{dt}=Li\frac{di}{dt}\ \Rightarrow\ U_B=\int dU_B=\int_0^ILi\,di=\frac12LI^2$$
-</div>
-</article>
-</div>
-
-<div class="sec"><h3>31.4 상호 유도계수 <span class="en">Mutual Inductance</span></h3>
-<article class="fm" data-k="상호유도 mutual inductance 코일">
-<header><h4>상호 유도 <span class="en">mutual induction</span></h4></header>
-<ul><li>한 회로의 전류 변화 → 이웃 회로를 지나는 자기선속 변화 → 이웃 회로에 유도기전력 (노트에 공식 없음)</li></ul>
-</article>
-</div>
-
-<div class="sec"><h3>31.5 LC 회로의 진동 <span class="en">Oscillations in an LC Circuit</span></h3>
-<article class="fm" data-k="lc 회로 진동 oscillation 에너지 축전기 인덕터 q^2/2c 주기" data-b="star">
-<header><h4>LC 회로의 에너지 변환 <span class="en">energy in an LC circuit</span></h4></header>
-<div class="eq">$$U=\frac{q^2}{2C}+\frac12Li^2$$</div>
-<div class="tblw"><table class="tbl">
-<tr><th>시각</th><th>상태</th><th>에너지</th></tr>
-<tr><td>$t=0$</td><td>$q=Q,\ i=0,\ B=0$</td><td>$U=\dfrac{Q^2}{2C}$</td></tr>
-<tr><td>$t=T/8$</td><td>방전 중</td><td>$U=\dfrac{q^2}{2C}+\dfrac12Li^2$</td></tr>
-<tr><td>$t=T/4$</td><td>$q=0,\ i=I,\ B=B_m$</td><td>$U=\dfrac12LI^2$</td></tr>
-<tr><td>$t=T/2$</td><td>$q=Q$ (극 반대), $i=0$</td><td>$U=\dfrac{Q^2}{2C}$</td></tr>
-<tr><td>$t=3T/4$</td><td>$q=0,\ i=I$ (반대 방향)</td><td>$U=\dfrac12LI^2$</td></tr>
-<tr><td>$t=T$</td><td>처음 상태</td><td>$U=\dfrac{Q^2}{2C}$</td></tr>
-</table></div>
-<p class="sy">저항·복사 손실이 없는 이상적 회로 · 소문자 = 변하는 양, 대문자 = 최댓값 · $T$ 전하 왕복운동의 주기</p>
-</article>
-</div>
-
-<div class="sec"><h3>31.6 RLC 회로 <span class="en">The RLC Circuit</span></h3>
-<article class="fm" data-k="rlc 회로 저항 실제 회로">
-<header><h4>RLC 회로 <span class="en">RLC circuit</span></h4></header>
-<ul><li>실제 회로에는 저항이 있으므로 인덕터·축전기·저항기를 함께 생각 (노트에 공식 없음)</li></ul>
-</article>
-</div>
 </section>
 </main>
 
 <footer class="wrap">
-<p>출처: 일반물리(2) 강의노트 26장, 27장, 28~29장 자기장 I·II, 30장, 31장 (사용자 필기 포함). 노트에 없는 공식은 넣지 않았습니다. 노트에 답이 비어 있는 물음은 “직접 계산” 으로 표시했습니다. 북마크는 이 브라우저에만 저장됩니다.</p>
+<p>출처: 일반물리(2) 강의노트 26장, 27장, 28~29장 자기장 I·II, 30장, 31장 (사용자 필기 포함). 노트에 없는 공식은 넣지 않았고, 시험 범위 밖 절과 상수는 뺐습니다. 노트에 답이 비어 있는 물음은 “직접 계산” 으로 표시했습니다. 북마크는 이 브라우저에만 저장됩니다.</p>
 </footer>
 
 <div id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpT"><div class="box">
@@ -925,7 +850,7 @@ notes.forEach(n=>{
     f.id=n.id+'-'+String(i+1).padStart(2,'0');f.tabIndex=-1;
     const tex=$$('.eq',f).map(e=>e.textContent.trim().replace(/^\$\$|\$\$$/g,'').trim()).join('\n');
     f.dataset.tex=tex;
-    const sec=f.closest('.sec').querySelector('h3').textContent;
+    const sec=f.closest('.sec').dataset.t||'';
     hay.set(f,(f.textContent+' '+(f.dataset.k||'')+' '+sec+' '+nt).toLowerCase().replace(/\s+/g,' '));
     const hd=f.querySelector('header');
     (f.dataset.b||'').split(/\s+/).filter(Boolean).forEach(b=>{if(!BADGE[b])return;const s=document.createElement('span');s.className='bd '+BADGE[b][1];s.textContent=BADGE[b][0];hd.append(s);});
@@ -991,8 +916,8 @@ function step(d){
   setCur(list[Math.max(0,Math.min(list.length-1,i+d))],true);
 }
 function stepSec(d){
-  const secs=$$('.sec').filter(s=>s.offsetParent!==null);if(!secs.length)return;
-  let i=cur?secs.indexOf(cur.closest('.sec')):secs.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight*0.25);
+  const secs=$$('.note').filter(s=>s.offsetParent!==null);if(!secs.length)return;
+  let i=cur?secs.indexOf(cur.closest('.note')):secs.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight*0.25);
   i=Math.max(0,Math.min(secs.length-1,i+d));const f=$$('.fm',secs[i]).find(x=>!x.hidden);if(f)setCur(f,true);
 }
 function stepNote(d){
@@ -1016,9 +941,9 @@ if(fs!==16)document.documentElement.style.setProperty('--fs',fs+'px');
 /* 4) 도움말 표 */
 const KEYS=[
  ['/','검색창으로 (⌘K / Ctrl+K 도 됨)'],['Esc','검색 지우기 · 선택 해제 · 창 닫기'],
- ['1 – 6','강의노트 이동 (26 · 27 · 28~29 I · 28~29 II · 30 · 31)'],['0','모든 강의노트 한 번에'],
+ ['1 – 6','강의노트 이동 (26 · 27 · 28~29 I · 28~29 II · 30 · 31.1)'],['0','모든 강의노트 한 번에'],
  [ALT+' + 1–6 / 0','검색창 안에서도 강의노트 이동'],['← → 또는 [ ]','이전 · 다음 강의노트'],
- ['J / K','다음 · 이전 공식 선택'],['⇧J / ⇧K','다음 · 이전 절(소단원)'],['G / ⇧G','첫 공식 · 마지막 공식'],
+ ['J / K','다음 · 이전 공식 선택'],['⇧J / ⇧K','다음 · 이전 강의노트의 첫 공식'],['G / ⇧G','첫 공식 · 마지막 공식'],
  ['Space 또는 Enter','선택한 공식의 유도 펼치기 · 접기'],['E','유도 모두 펼치기 · 접기'],
  ['X','출제 표시만 보기 (다시 누르면 전체)'],['S','★ 중요만 보기'],['B','선택한 공식 북마크'],['M','북마크만 보기'],
  ['C','선택한 공식의 LaTeX 복사'],['T','맨 위로'],['D','어두운 · 밝은 화면'],['= / -','글자 크게 · 작게'],['⇧0','글자 크기 처음대로'],
