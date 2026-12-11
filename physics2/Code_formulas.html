@@ -22,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Noto Sans KR"
 kbd{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;background:var(--card);color:var(--ink);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.top{padding:26px 0 8px}
+.top{padding-top:26px;padding-bottom:8px}
 .top h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
 .top p{margin:0;color:var(--mute);max-width:66ch;font-size:15px}
 .home{display:inline-flex;align-items:center;min-height:44px;color:var(--ac);font-size:14px;font-weight:700;text-decoration:none}
@@ -85,7 +85,7 @@ body.keys .kh{display:block}
 .tbl th{background:var(--fx)}
 .tblw{overflow-x:auto}
 figure{margin:8px 0 2px}
-figure svg{max-width:100%;height:auto;display:block}
+figure svg{width:100%;max-width:440px;height:auto;display:block}
 figcaption{font-size:12.5px;color:var(--mute)}
 svg text{fill:currentColor;font:13px "Noto Sans KR",system-ui,sans-serif}
 svg .ax{stroke:var(--mute);stroke-width:1.3;fill:none}
@@ -111,7 +111,7 @@ svg .t2{fill:var(--red)}
 #help .x{float:right}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:14px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
-footer{color:var(--mute);font-size:13px;padding:10px 0 40px;border-top:1px solid var(--line)}
+footer{color:var(--mute);font-size:13px;padding-top:10px;padding-bottom:40px;border-top:1px solid var(--line)}
 @media(max-width:600px){.fm{padding:9px 11px 11px}.dv{padding:8px 10px}.hints{display:none}}
 @media print{.bar,.tabs,.dvb,.bm,#help,#toast{display:none!important}.dv[hidden]{display:block!important}.note[hidden]{display:block!important}.fm{break-inside:avoid}}
 </style>
@@ -359,7 +359,7 @@ $$I_3=-\tfrac13\ \mathrm A,\quad I_2=-\tfrac13\ \mathrm A,\quad I_1=-\tfrac23\ \
 <line class="dash" x1="40" y1="102.2" x2="92" y2="102.2"/>
 <polyline class="c1" points="40.0,150.0 45.2,137.6 50.4,126.4 55.6,116.3 60.8,107.1 66.0,98.8 71.2,91.3 76.4,84.6 81.6,78.4 86.8,72.9 92.0,67.8 97.2,63.3 102.4,59.2 107.6,55.4 112.8,52.1 118.0,49.0 123.2,46.2 128.4,43.7 133.6,41.5 138.8,39.4 144.0,37.6 149.2,35.9 154.4,34.4 159.6,33.0 164.8,31.8 170.0,30.7 175.2,29.7 180.4,28.7 185.6,27.9 190.8,27.2 196.0,26.5 201.2,25.9 206.4,25.3 211.6,24.8 216.8,24.3 222.0,23.9 227.2,23.6 232.4,23.2 237.6,22.9 242.8,22.6 248.0,22.4 253.2,22.2 258.4,21.9 263.6,21.8 268.8,21.6 274.0,21.4 279.2,21.3 284.4,21.2 289.6,21.1 294.8,21.0 300.0,20.9"/>
 <polyline class="c2" points="40.0,20.0 45.2,32.4 50.4,43.6 55.6,53.7 60.8,62.9 66.0,71.2 71.2,78.7 76.4,85.4 81.6,91.6 86.8,97.1 92.0,102.2 97.2,106.7 102.4,110.8 107.6,114.6 112.8,117.9 118.0,121.0 123.2,123.8 128.4,126.3 133.6,128.5 138.8,130.6 144.0,132.4 149.2,134.1 154.4,135.6 159.6,137.0 164.8,138.2 170.0,139.3 175.2,140.3 180.4,141.3 185.6,142.1 190.8,142.8 196.0,143.5 201.2,144.1 206.4,144.7 211.6,145.2 216.8,145.7 222.0,146.1 227.2,146.4 232.4,146.8 237.6,147.1 242.8,147.4 248.0,147.6 253.2,147.8 258.4,148.1 263.6,148.2 268.8,148.4 274.0,148.6 279.2,148.7 284.4,148.8 289.6,148.9 294.8,149.0 300.0,149.1"/>
-<text x="4" y="24">Q</text><text x="0" y="72" font-size="11">0.632Q</text><text x="0" y="106" font-size="11">0.368Q</text>
+<text x="35" y="24" text-anchor="end">Q</text><text x="36" y="72" font-size="10" text-anchor="end">0.632Q</text><text x="36" y="106" font-size="10" text-anchor="end">0.368Q</text>
 <text x="84" y="168">τ=RC</text><text x="300" y="168">t</text>
 <text class="t1" x="220" y="16">충전</text><text class="t2" x="180" y="128">방전</text>
 </svg>
@@ -413,7 +413,7 @@ $$t=RC:\ q=Q\left(1-e^{-1}\right)=Q(1-0.368)=0.632\,Q$$
 <div class="eq">$$\hat x\times\hat y=\hat z,\quad \hat y\times\hat z=\hat x,\quad \hat z\times\hat x=\hat y,\qquad \hat y\times\hat x=-\hat z,\quad \hat z\times\hat y=-\hat x,\quad \hat x\times\hat z=-\hat y,\qquad \hat x\times\hat x=0$$</div>
 <figure>
 <svg viewBox="0 0 300 120" role="img" aria-label="단위 벡터 순환 x y z">
-<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--ac)"/></marker></defs>
 <g color="var(--ac)"><path class="c1" d="M78,30 A42,42 0 0 1 112,92" marker-end="url(#ar)"/><path class="c1" d="M98,104 A42,42 0 0 1 36,90" marker-end="url(#ar)"/><path class="c1" d="M30,74 A42,42 0 0 1 58,28" marker-end="url(#ar)"/></g>
 <text x="64" y="24" font-size="16">x̂</text><text x="108" y="110" font-size="16">ŷ</text><text x="14" y="94" font-size="16">ẑ</text>
 <text x="150" y="44">x̂ → ŷ → ẑ → x̂ (순서대로) : +</text><text x="150" y="68">거꾸로 : −</text><text x="150" y="92">같은 것끼리 : 0</text>
@@ -460,7 +460,7 @@ $$d\vec F_B=\frac{\mu_0}{4\pi}\frac{dQ_1dQ_2}{r^2}\left[\vec v_2\times(\vec v_1\
 <p class="sy">$a$ 도선에서의 수직 거리 · 방향: 오른손 엄지 = 전류, 네 손가락이 감는 방향 = $\vec B$ (원의 접선) · 노트 필기: 시험에선 과정보다 결과가 중요</p>
 <figure>
 <svg viewBox="0 0 300 130" role="img" aria-label="직선 전류 주위 자기장 방향">
-<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--red)"/></marker></defs>
 <circle cx="65" cy="65" r="9" class="wire"/><circle cx="65" cy="65" r="2.6" class="dot"/>
 <g color="var(--red)"><path class="c2" d="M110,65 A45,45 0 0 0 65,20" marker-end="url(#ar2)"/><path class="c2" d="M20,65 A45,45 0 0 0 65,110" marker-end="url(#ar2)"/></g>
 <text x="78" y="62">I (⊙ 나옴)</text><text class="t2" x="112" y="30">B</text>
@@ -662,14 +662,14 @@ $$\Delta V=-\int_0^L\vec E\cdot d\vec s=EL=vBL$$
 <p class="sy">등속을 유지하려면 막대가 받는 자기력과 크기가 같고 방향이 반대인 외력 $\vec F_{app}=-\vec F_B$ · 유도전류는 반시계 방향 ($\vec B$ 가 지면으로 들어갈 때)</p>
 <figure>
 <svg viewBox="0 0 300 130" role="img" aria-label="ㄷ자 레일 위를 움직이는 막대">
-<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--ink)"/></marker></defs>
 <path class="wire" d="M250,20 H40 V110 H250"/>
 <path class="wire" d="M40,48 l-6,4 12,4 -12,4 12,4 -12,4 6,4" fill="none"/>
 <rect x="160" y="14" width="10" height="102" fill="var(--grn)" opacity=".75"/>
 <g color="var(--ink)"><line class="wire" x1="178" y1="65" x2="215" y2="65" marker-end="url(#ar3)"/></g>
 <text x="190" y="58">v</text><text x="20" y="72">R</text><text x="176" y="40" font-size="12">L</text>
 <g class="mute" font-size="13"><text x="70" y="40">⊗</text><text x="110" y="40">⊗</text><text x="70" y="90">⊗</text><text x="110" y="90">⊗</text><text x="230" y="90">⊗</text><text x="230" y="40">⊗</text></g>
-<g color="var(--red)"><path class="c2" d="M120,62 A16,16 0 1 0 104,78" marker-end="url(#ar3)"/></g><text class="t2" x="134" y="70">I</text>
+<text class="t2" x="92" y="76" font-size="34">↺</text><text class="t2" x="128" y="72">I</text>
 </svg>
 <figcaption>$\vec B$ 지면으로 들어감(⊗) · 막대가 오른쪽으로 → 유도전류 반시계</figcaption>
 </figure>
