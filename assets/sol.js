@@ -60,11 +60,9 @@
     qPane.scrollTop = 0;
     var box = $("memoBox"), t, k = cur; /* k: 이 메모가 속한 문제(저장 대기 중에 문제를 넘겨도 원래 문제에 저장) */
     box.addEventListener("input", function () {
+      if (box.value.trim()) S.memo[k] = box.value; else delete S.memo[k];
       clearTimeout(t);
-      t = setTimeout(function () {
-        if (box.value.trim()) S.memo[k] = box.value; else delete S.memo[k];
-        save("memo", S.memo); renderList();
-      }, 300);
+      t = setTimeout(function () { save("memo", S.memo); renderList(); }, 300);
     });
   }
 
@@ -232,6 +230,9 @@
     else if (k === "h" || k === "H") { if (mqWide.matches) toggleHide(); }
     else if (k === "l" || k === "L") openDrawer(!body.classList.contains("drawer-open"));
   });
+
+  /* 300ms 저장 대기 중에 새로고침·닫기를 해도 마지막 메모가 남도록 */
+  window.addEventListener("pagehide", function () { save("memo", S.memo); });
 
   function onMq() { if (mqDock.matches) { body.classList.remove("drawer-open"); $("scrim").hidden = true; } syncReveal(); }
   if (mqWide.addEventListener) { mqWide.addEventListener("change", onMq); mqDock.addEventListener("change", onMq); }
