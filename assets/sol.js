@@ -13,6 +13,7 @@
     hide: load("hide", false),
     bm: load("bm", {}),
     done: load("done", {}),
+    memo: load("memo", {}),
     filter: "all"
   };
   if (S.ver !== "brief" && S.ver !== "detail") S.ver = "brief";
@@ -51,10 +52,20 @@
       (p.notes || []).map(function (n) { return '<span class="ref">노트 ' + esc(n) + '</span>'; }).join("") + '</div>' +
       (p.tags && p.tags.length ? '<div class="qtags" aria-label="선수개념 바로가기">' + p.tags.map(function (t) {
         return '<a class="tag" href="CLAUDE_final-prereq.html#' + t[1] + '">#' + esc(t[0]) + '</a>';
-      }).join("") + '</div>' : '');
+      }).join("") + '</div>' : '') +
+      '<div class="memo"><label for="memoBox">메모 <small>이 기기에만 저장</small></label>' +
+      '<textarea id="memoBox" rows="3" placeholder="막힌 곳, 실수, 다시 볼 점…">' + esc(S.memo[cur] || "") + '</textarea></div>';
     window.typeset(qPane);
     if (window.FigFit) FigFit.apply(qPane);
     qPane.scrollTop = 0;
+    var box = $("memoBox"), t, k = cur; /* k: 이 메모가 속한 문제(저장 대기 중에 문제를 넘겨도 원래 문제에 저장) */
+    box.addEventListener("input", function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        if (box.value.trim()) S.memo[k] = box.value; else delete S.memo[k];
+        save("memo", S.memo); renderList();
+      }, 300);
+    });
   }
 
   /* ---------- 해설 ---------- */
@@ -119,6 +130,7 @@
         var id = s.id + "-" + n, has = !!EM.problems[id];
         if (S.filter === "bm") return has && S.bm[id];
         if (S.filter === "todo") return has && !S.done[id];
+        if (S.filter === "memo") return has && !!S.memo[id];
         return true;
       });
       if (!items.length) return;
@@ -126,13 +138,13 @@
       html += '<div class="sec" data-sec="' + s.id + '"><h3><span class="no">' + s.id + '</span>' + esc(s.title) + '<span class="hw">' + (s.hw || "") + '</span></h3><div class="nums">';
       items.forEach(function (n) {
         var id = s.id + "-" + n, has = !!EM.problems[id];
-        var cls = [has ? "" : "na", id === cur ? "cur" : "", S.done[id] ? "done" : "", S.bm[id] ? "bm" : ""].join(" ").trim();
+        var cls = [has ? "" : "na", id === cur ? "cur" : "", S.done[id] ? "done" : "", S.bm[id] ? "bm" : "", S.memo[id] ? "hasmemo" : ""].join(" ").trim();
         html += '<button data-go="' + id + '" class="' + cls + '"' + (has ? '' : ' disabled title="아직 준비 중"') +
-          (id === cur ? ' aria-current="true"' : '') + ' aria-label="' + s.id + ' ' + esc(label(s, n)) + (S.bm[id] ? ', 북마크' : '') + (S.done[id] ? ', 풀었음' : '') + '">' + esc(label(s, n)) + '</button>';
+          (id === cur ? ' aria-current="true"' : '') + ' aria-label="' + s.id + ' ' + esc(label(s, n)) + (S.bm[id] ? ', 북마크' : '') + (S.done[id] ? ', 풀었음' : '') + (S.memo[id] ? ', 메모 있음' : '') + '">' + esc(label(s, n)) + '</button>';
       });
       html += '</div></div>';
     });
-    if (!any) html = '<p class="empty">' + (S.filter === "bm" ? "북마크한 문제가 없습니다. 문제 화면 위쪽 별을 누르면 여기에 모입니다." : "남은 문제가 없습니다.") + '</p>';
+    if (!any) html = '<p class="empty">' + ({ bm: "북마크한 문제가 없습니다. 문제 화면 위쪽 별을 누르면 여기에 모입니다.", memo: "메모를 남긴 문제가 없습니다.", todo: "남은 문제가 없습니다." }[S.filter]) + '</p>';
     $("list").innerHTML = html;
     Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === S.filter));
@@ -214,6 +226,7 @@
     }
     else if (k === "1") setVer("brief");
     else if (k === "2") setVer("detail");
+    else if (k === "m" || k === "M") { e.preventDefault(); var m = $("memoBox"); if (m) m.focus(); }
     else if (k === "b" || k === "B") toggleBm();
     else if (k === "d" || k === "D") toggleDone();
     else if (k === "h" || k === "H") { if (mqWide.matches) toggleHide(); }
