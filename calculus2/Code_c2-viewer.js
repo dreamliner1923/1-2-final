@@ -46,6 +46,7 @@
       '<div class="memo"><label for="memoBox">메모 <small>이 기기에만 저장</small></label>' +
       '<textarea id="memoBox" rows="3" placeholder="막힌 곳, 실수, 다시 볼 점…">' + esc(S.memo[cur] || "") + '</textarea></div>';
     window.typeset(qPane);
+    if (window.FigFit) FigFit.apply(qPane);
     qPane.scrollTop = 0;
     var box = $("memoBox"), t;
     box.addEventListener("input", function () {

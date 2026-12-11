@@ -53,6 +53,7 @@
         return '<a class="tag" href="CLAUDE_final-prereq.html#' + t[1] + '">#' + esc(t[0]) + '</a>';
       }).join("") + '</div>' : '');
     window.typeset(qPane);
+    if (window.FigFit) FigFit.apply(qPane);
     qPane.scrollTop = 0;
   }
 

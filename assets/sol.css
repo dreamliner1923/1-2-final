@@ -159,6 +159,14 @@ body.reveal #sPane { display: block; }
   #qPane > .fig-wrap { flex: 0 1 auto; min-height: 150px; display: flex; flex-direction: column; align-items: center; margin: 8px 0; }
   #qPane > .fig-wrap svg.fig { flex: 0 1 auto; min-height: 0; max-height: none; }
   #qPane > .fig-wrap figcaption { flex: none; }
+  /* Code_figfit.js가 배치를 고른 뒤: 그림 크기는 스크립트가 정한다 */
+  #qPane.fig-js { display: block; }
+  #qPane.fig-js > .fig-wrap { display: block; margin: 8px 0; min-height: 0; }
+  #qPane.fig-js > .fig-wrap svg.fig { display: block; margin: 0 auto; max-width: none; max-height: none; }
+  /* 옆 배치: 왼쪽 글(좁게 줄바꿈) + 오른쪽 그림(최대한 크게) */
+  #qPane.fig-side { display: grid; column-gap: 20px; align-content: start; }
+  #qPane.fig-side > * { grid-column: 1; }
+  #qPane.fig-side > .fig-wrap { grid-column: 2; margin: 0; align-self: start; }
 }
 /* 아주 넓은 화면: 목록을 왼쪽에 고정 */
 @media (min-width: 1200px) {
