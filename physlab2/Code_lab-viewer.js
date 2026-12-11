@@ -41,7 +41,7 @@
       '<figcaption>' + f[1] + '</figcaption></figure>';
   }
   function render() {
-    var it = IT[cur], s = secOf[cur], html = "";
+    var it = IT[cur], s = secOf[cur], html = '<div class="col">';
     html += '<div class="qhead"><span class="secno">' + s.id + '</span><span class="sectitle">' + esc(s.t) + '</span><span class="sub">' + esc(s.sub || "") + '</span></div>';
     html += '<h2 class="ititle">' + esc(it.t) + '</h2>';
     html += '<div class="txt">' + (it.h || "");
@@ -52,7 +52,7 @@
       });
       html += '</ol>';
     }
-    html += '</div>';
+    html += '</div></div>';
     if (it.f && it.f.length) html += '<div class="figs">' + it.f.map(figHTML).join("") + '</div>';
     html += '<div class="memo"><label for="memoBox">메모 <small>이 기기에만 저장</small></label><span class="kh">M</span>' +
       '<textarea id="memoBox" rows="3" placeholder="헷갈린 점, 외울 것…">' + esc(S.memo[cur] || "") + '</textarea></div>';

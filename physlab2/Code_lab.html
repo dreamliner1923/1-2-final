@@ -92,8 +92,8 @@ body.keys .kh { display: block; }
   #main { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
   #page { padding: 22px 28px 40px; max-width: 1500px; }
   #page.side { display: grid; grid-template-columns: minmax(330px, 1fr) var(--figw, 50%); column-gap: 28px; align-items: start; }
-  #page.side > .txt, #page.side > .qhead, #page.side > .ititle { grid-column: 1; }
-  #page.side > .figs { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  #page.side > .col { grid-column: 1; grid-row: 1; min-width: 0; }
+  #page.side > .figs { grid-column: 2; grid-row: 1; margin: 0; }
   #page.side > .memo, #page.side > .credit { grid-column: 1 / -1; }
 }
 @media (max-width: 759px) {
@@ -167,6 +167,6 @@ body.keys .kh { display: block; }
 <script src="../assets/math.js?v=7"></script>
 <script src="Code_lab-data.js?v=1"></script>
 <script src="../assets/Code_listnav.js?v=7"></script>
-<script src="Code_lab-viewer.js?v=1"></script>
+<script src="Code_lab-viewer.js?v=2"></script>
 </body>
 </html>
