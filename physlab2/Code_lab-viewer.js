@@ -254,11 +254,17 @@
   $("revealBtn").addEventListener("click", function () { setReveal(!revealed); });
   page.addEventListener("click", function (e) {
     var im = e.target.closest(".ph img"); if (im) { openZoom(im); return; }
-    var a = e.target.closest(".qa"); if (a) { a.classList.toggle("hid"); if (!a.classList.contains("hid") && window.fitMath) window.fitMath(a); }
+    var a = e.target.closest(".qa"); if (a) toggleQa(a);
   });
+  /* 답 칸 하나 열고 닫기 (클릭·Enter·Space 공통). 화면 읽기 프로그램용 이름도 함께 바꾼다 */
+  function toggleQa(a) {
+    var open = a.classList.toggle("hid") === false;
+    a.setAttribute("aria-label", open ? "답" : "답 보기");
+    if (open && window.fitMath) window.fitMath(a);
+  }
   page.addEventListener("keydown", function (e) {
     var a = e.target.closest && e.target.closest(".qa");
-    if (a && e.key === "Enter") { e.preventDefault(); a.classList.toggle("hid"); }
+    if (a && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleQa(a); }
   });
 
   var altT = null;
