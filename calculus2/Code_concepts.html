@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>미적2 기말 개념 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="icon" href="data:,">
+<style>
+/* 미적분학2 기말 개념 정리 (Claude Code 작성). 슬라이드 ch14 · ch15 순서 그대로.
+   카드마다: 개념 → 슬라이드 그림 → 대표 문제 1개(문제모음 우선) → 나머지 문제·해설은 접어 둠.
+   북마크·메모는 이 기기 브라우저(localStorage)에만 저장. 단축키는 e.code 기준(한글 입력 상태에서도 동작). */
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f4,#101216);--card:light-dark(#fff,#171a20);--ink:light-dark(#15171b,#e6e8ed);--mute:light-dark(#5c6370,#9aa1ad);--line:light-dark(#e1e2de,#2a2f38);--ac:light-dark(#2346c8,#90a8ff);--acs:light-dark(#e9eeff,#1d2640);--red:light-dark(#cf3f25,#ff8a72);--grn:light-dark(#23804a,#7fd3a0);--grns:light-dark(#eef8f1,#14261b);--fx:light-dark(#f4f6fb,#1c2029);--memo:light-dark(#fffbe6,#2a2614);--fs:16px;--sans:"Noto Sans KR",system-ui,-apple-system,sans-serif;--serif:"Noto Sans KR",system-ui,sans-serif;--book:var(--ac);--pen-red:var(--red)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--sans);overflow-x:clip}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,14px)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.35em 0}
+kbd{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;background:var(--card);color:var(--ink);white-space:nowrap}
+a{color:var(--ac)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{padding-top:26px;padding-bottom:8px}
+.top h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.top p{margin:0 0 4px;color:var(--mute);max-width:70ch;font-size:15px}
+.home{display:inline-flex;align-items:center;gap:14px;min-height:44px;font-size:14px;font-weight:700}
+.home a{text-decoration:none}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 8px}
+.bar .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#q{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+#q:focus,button:focus-visible,textarea:focus{outline:2px solid var(--ac);outline-offset:2px}
+.btn{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;position:relative}
+.btn[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.chip{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 13px;min-height:36px;cursor:pointer;position:relative}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+#cnt{font-size:13px;color:var(--mute);margin-left:auto}
+.hints{display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--mute)}
+.hints span{display:inline-flex;gap:4px;align-items:center}
+.hints[hidden]{display:none}
+.kh{display:none;position:absolute;top:-8px;right:-6px;z-index:3;font:700 11px/1 ui-monospace,Menlo,monospace;background:var(--red);color:#fff;border-radius:6px;padding:3px 5px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+body.keys .kh{display:block}
+
+/* 절 바로가기 */
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:14px 0 6px}
+.toc a{display:flex;gap:6px;align-items:baseline;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.3}
+.toc a b{color:var(--ac);font-variant-numeric:tabular-nums}
+.toc a.np{border-style:dashed;color:var(--mute)}
+.toc a small{margin-left:auto;color:var(--mute);font-size:11.5px;white-space:nowrap}
+
+/* 절 */
+.sec{margin:20px 0 6px}
+.sh{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;background:none;border:0;border-bottom:2px solid var(--ink);padding:6px 0;color:var(--ink);cursor:pointer}
+.sh h2{margin:0;font-size:22px;line-height:1.3;flex:1}
+.sh h2 b{color:var(--ac);margin-right:6px;font-variant-numeric:tabular-nums}
+.sh .meta{font-size:13px;color:var(--mute);white-space:nowrap}
+.sh .tw{font-size:13px;color:var(--ac);font-weight:700;white-space:nowrap}
+.sec.np .sh{border-bottom-style:dashed;border-bottom-color:var(--mute)}
+.np-note{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
+
+/* 카드 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:10px 0;position:relative;scroll-margin-top:160px}
+.card.cur{outline:2.5px solid var(--ac);outline-offset:1px}
+.card>header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card h3{margin:0;font-size:17px;line-height:1.35;flex:1 1 0}
+.card h3 .cn{color:var(--mute);font-weight:500;font-size:13px;margin-right:6px}
+.ib{font:inherit;font-size:13px;line-height:1;border:1.5px solid var(--line);background:none;color:var(--mute);cursor:pointer;padding:6px 9px;min-height:34px;border-radius:8px;position:relative}
+.ib.star{font-size:17px;border:0;padding:4px 6px;color:var(--line)}
+.ib.star[aria-pressed=true]{color:#e0a800}
+.ib.memo-b.has{border-color:#d9b500;color:light-dark(#8a6d00,#f0d36a)}
+.badge{font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap;border:1.5px solid var(--line);color:var(--mute)}
+.badge.on{border-color:var(--ac);color:var(--ac)}
+.cbody{margin-top:6px}
+.cbody p{margin:6px 0}
+.cbody ul{margin:6px 0;padding-left:1.15em}
+.cbody li{margin:3px 0}
+.key{border:1.5px solid var(--ac);background:var(--acs);border-radius:10px;padding:4px 14px;margin:8px 0}
+.warn{color:var(--red);font-weight:600}
+.say{color:var(--grn);border-left:3px solid var(--grn);padding:1px 0 1px 10px;font-size:14.5px}
+.tblw{overflow-x:auto}
+table.sum{border-collapse:collapse;font-size:14px;margin:8px 0;width:100%}
+table.sum th,table.sum td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:middle}
+table.sum th{background:var(--fx)}
+.cfold{margin-top:8px}
+
+/* 슬라이드 그림 */
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0 4px}
+.imgs figure{margin:0}
+.imgs img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:zoom-in}
+.imgs figcaption{font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.4}
+
+/* 메모 */
+.memo{margin:10px 0 0}
+.memo textarea{width:100%;font:15px/1.5 var(--sans);border:1.5px solid #e5cf6a;background:var(--memo);color:var(--ink);border-radius:8px;padding:8px 10px;resize:vertical;min-height:70px}
+.memo small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+
+/* 문제 */
+.probs{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.pnums{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px;color:var(--mute)}
+.pnums button{font:inherit;font-size:13px;font-variant-numeric:tabular-nums;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:2px 8px;min-height:30px;cursor:pointer;position:relative}
+.pnums button.bm::before{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:#e0a800}
+.pnums button.done{border-color:var(--grn);color:var(--grn)}
+.pnums .sp{flex:1}
+.allb{font:inherit;font-size:13.5px;border:1.5px dashed var(--ac);background:var(--acs);color:var(--ac);border-radius:9px;padding:6px 12px;min-height:36px;cursor:pointer;font-weight:600;position:relative}
+.allb[aria-expanded=true]{border-style:solid}
+.pb{background:var(--fx);border-radius:10px;padding:8px 14px 10px;margin-top:8px;scroll-margin-top:170px}
+.pb.flash{outline:2.5px solid var(--ac)}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
+.ph .pn{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.ph .t{font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 8px;border:1.5px solid var(--ac);color:var(--ac)}
+.ph .t.ex{border-color:var(--grn);color:var(--grn)}
+.ph .t.rep{background:var(--ac);color:#fff}
+.ph a{margin-left:auto;font-size:12.5px}
+.pq{margin:4px 0 0}
+.pq p{margin:4px 0}
+.sb{margin-top:6px;font:inherit;font-size:13.5px;border:1.5px dashed var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;min-height:34px;cursor:pointer}
+.sb[aria-expanded=true]{border-style:solid;border-color:var(--ac);color:var(--ac)}
+.sol{margin-top:6px;font-size:15px}
+.sol .mine{display:inline-block;font-size:12px;font-weight:700;color:var(--grn);border:1px solid var(--grn);background:var(--grns);border-radius:99px;padding:0 8px;margin:2px 0 0}
+.sol .step{margin-top:.7em;padding-top:.45em;border-top:1px dashed var(--line)}
+.sol .slab{margin:0;font-size:13px;font-weight:700;color:var(--ac)}
+.sol .side{color:var(--grn);border-left:3px solid var(--grn);padding:2px 0 2px 10px;font-size:14px;margin:.6em 0 0}
+.answer{margin-top:.7em;border:1.5px solid var(--ac);border-radius:8px;padding:4px 12px;display:flex;gap:10px;align-items:baseline;background:var(--card)}
+.answer .k{font-weight:700;color:var(--ac);font-size:13.5px}
+.more{margin-top:2px}
+
+/* 직접 그린 그림 (assets/fig.js) */
+.fig-wrap{margin:8px 0 2px;text-align:center}
+.fig-wrap figcaption{font-size:12px;color:var(--mute)}
+svg.fig{width:100%;max-width:340px;height:auto;overflow:visible;color:var(--ink)}
+svg.fig .ax line,svg.fig .tick{stroke:currentColor;stroke-width:1.1}
+svg.fig .ax polygon{fill:currentColor}
+svg.fig .cv{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke:currentColor}
+svg.fig .cv.c-book{stroke:var(--ac)}
+svg.fig .cv.c-red{stroke:var(--red)}
+svg.fig .cv.c-blue{stroke:var(--ac)}
+svg.fig .arw{fill:currentColor}svg.fig .arw.c-red{fill:var(--red)}svg.fig .arw.c-book{fill:var(--ac)}
+svg.fig .pt{fill:currentColor}
+svg.fig .lab{font:16px var(--sans);fill:currentColor}
+svg.fig .lab.it{font-style:italic}
+svg.fig .lab.c-red{fill:var(--red);font-size:14px}
+svg.fig .lab.c-book{fill:var(--ac);font-size:14px}
+
+#empty{color:var(--mute);padding:20px 0}
+/* 도움말·그림 확대·알림 */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.modal .box{background:var(--card);color:var(--ink);border-radius:14px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:16px 20px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.modal h2{margin:0 0 8px;font-size:19px}
+.modal table{border-collapse:collapse;width:100%;font-size:14px}
+.modal td{padding:5px 6px;border-top:1px solid var(--line);vertical-align:top}
+.modal td:first-child{white-space:nowrap;width:1%}
+.modal .x{float:right}
+#zoom img{max-width:min(96vw,1100px);max-height:86vh;background:#fff;border-radius:8px}
+#zoom figcaption{color:#fff;text-align:center;font-size:14px;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:14px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+footer{color:var(--mute);font-size:13px;padding-top:10px;padding-bottom:40px;border-top:1px solid var(--line);margin-top:30px}
+footer li{margin:3px 0}
+@media(max-width:600px){.card{padding:10px 11px 12px}.pb{padding:8px 10px}.hints{display:none}.imgs{grid-template-columns:1fr 1fr}.sh h2{font-size:19px}}
+@media print{.bar,.toc,.ib,.allb,.sb,.pnums button,.modal,#toast,.memo:not(.has){display:none!important}
+ [hidden]{display:block!important}.card{break-inside:avoid-page}.sec-body,.cfold{display:block!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+<div class="home"><a href="../index.html">1-2 기말 홈</a><a href="Code_problems.html">문제모음 풀이 화면</a><a href="CLAUDE_final-prereq.html">기말 선수개념</a></div>
+<h1>미적분학(2) 기말 개념 정리</h1>
+<p>슬라이드 14장(다중적분) · 15장(벡터 미적분) 순서 그대로입니다. 개념마다 대표 문제를 하나씩 보이게 두었고(문제모음 문제가 먼저, 없으면 슬라이드 예제), 나머지 문제와 모든 해설은 접어 두었습니다.</p>
+<p>문제모음에 문제가 하나도 없는 절(14.4 · 14.9 · 15.1 · 15.10)은 접혀 있습니다. ★ 북마크와 메모는 이 기기의 브라우저에만 저장됩니다.</p>
+</header>
+
+<div class="bar"><div class="wrap">
+<div class="row">
+<input id="q" type="search" placeholder="검색: 야코비안, 그린, 구면좌표, curl, (57), 발산 …" autocomplete="off" aria-label="개념·문제 검색">
+<button class="btn" id="allBtn" type="button" aria-pressed="false">모든 문제·해설 펼치기<span class="kh">⇧E</span></button>
+<button class="btn" id="npBtn" type="button" aria-pressed="false">접힌 절 펼치기<span class="kh">U</span></button>
+<button class="btn" id="helpBtn" type="button">단축키<span class="kh">?</span></button>
+</div>
+<div class="chips" role="group" aria-label="보기 거르기">
+<button class="chip" data-f="" aria-pressed="true">전체</button>
+<button class="chip" data-f="bm" aria-pressed="false">★ 북마크만<span class="kh">M</span></button>
+<button class="chip" data-f="memo" aria-pressed="false">메모 있는 것만</button>
+<button class="chip" data-f="prob" aria-pressed="false">문제모음 있는 개념만</button>
+<span id="cnt"></span>
+</div>
+<div class="hints" id="hints">
+<span><kbd>/</kbd> 검색</span><span><kbd>J</kbd><kbd>K</kbd> 개념 이동</span><span><kbd>Space</kbd> 대표 문제 해설</span><span><kbd>E</kbd> 이 개념 문제 모두</span><span><kbd>B</kbd> 북마크</span><span><kbd>N</kbd> 메모</span><span><kbd>?</kbd> 전체 단축키</span><span><kbd class="mod">⌥</kbd> 꾹 단축키 표시</span>
+</div>
+</div></div>
+
+<main class="wrap">
+<nav class="toc" id="toc" aria-label="절 바로가기"></nav>
+<p id="empty" hidden>맞는 개념이 없습니다. 다른 말(한글·영어·기호)로 찾아보세요.</p>
+<div id="secs"></div>
+</main>
+
+<footer class="wrap">
+<p><b>출처와 만든 방법</b></p>
+<ul>
+<li>개념·그림: 미분적분학(2) 강의 슬라이드 14장, 15장. 그림은 슬라이드에서 그대로 잘라 넣었습니다(그림을 누르면 크게 보입니다).</li>
+<li>문제: 「05_13 ch.14&amp;15 문제모음 v0.99」의 96문제. 번호는 원본 번호 그대로 붙였습니다. 문제 문장은 옮겨 적으면서 일부 다듬었으니, 시험 직전에는 원본과 한 번 대조하세요.</li>
+<li>해설: 모든 해설(슬라이드 예제 포함)은 Claude Code 가 직접 푼 것입니다. 답은 원본 각주의 답과 대조했고, 일부는 sympy 로 다시 계산했습니다.</li>
+<li>원본 각주와 다른 곳: (5) 각주 답 $\frac{\pi}{3}(2\sqrt2-1)$ → 계산하면 $\frac{2\pi}{3}(2\sqrt2-1)$ (각주의 중간 식도 이 값). (10) 각주 답 $9$ → 계산하면 $18$ ($9$ 는 $\iint y\,dA$ 의 값). 겹치는 문제: (12)=(5), (16)=(28).</li>
+<li>(95) 는 문제의 의도대로 그린 정리를 적용했고, 엄밀한 조건 확인까지는 하지 않았습니다.</li>
+<li>교수님 언급(사용자 전달): 기본적인 부분 위주, 질량중심 관련은 출제 안 함. 그래서 14.4 의 모멘트·질량중심 카드는 접어 두었습니다.</li>
+</ul>
+</footer>
+
+<div class="modal" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpH">
+<div class="box"><button class="btn x" id="helpX" type="button">닫기</button>
+<h2 id="helpH">단축키</h2>
+<table id="helpTbl"></table>
+<p style="font-size:13px;color:var(--mute)">한글 입력 상태에서도 동작합니다. 검색창·메모 입력 중에는 Esc 로 빠져나온 뒤 쓰세요.</p>
+</div></div>
+<div class="modal" id="zoom" hidden role="dialog" aria-modal="true" aria-label="그림 크게 보기"><figure><img alt=""><figcaption></figcaption></figure></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/fig.js"></script>
+<script src="data/Code_c2-data.js"></script>
+<script src="Code_c2-fig.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+const ALT=isMac?'⌥':'Alt';
+$$('kbd.mod').forEach(k=>k.textContent=ALT);
+const C=window.C2;
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const BM=ld('c2c-bm',{}),MEMO=ld('c2c-memo',{});
+const PBM=ld('c2-final:prob:bm',{}),PDONE=ld('c2-final:prob:done',{});
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const strip=h=>String(h).replace(/<[^>]+>/g,' ');
+
+/* 1) 화면 만들기 */
+const npSecs=new Set(C.secs.filter(s=>s.cards.every(c=>!C.cards[c].probs.length)).map(s=>s.id));
+function stepsHTML(p){
+  return '<p class="mine">직접 풀이</p>'+p.s.map(s=>'<div class="step">'+(s[0]?'<p class="slab">'+s[0]+'</p>':'')+'$$'+s[1]+'$$</div>').join('')+
+    (p.n?'<p class="side">'+p.n+'</p>':'')+'<div class="answer"><span class="k">답</span><span>'+p.a+'</span></div>';
+}
+function pbHTML(kind,id,rep){
+  const p=kind==='P'?C.P[id]:C.E[id];
+  const head=kind==='P'
+    ?'<span class="pn">('+id+')</span><span class="t">문제모음</span>'+(rep?'<span class="t rep">대표</span>':'')+'<a href="Code_problems.html#'+id+'">문제 화면에서 풀기</a>'
+    :'<span class="pn">'+esc(p.src)+'</span><span class="t ex">슬라이드 예제</span>'+(rep?'<span class="t rep">대표</span>':'');
+  const fig=p.f&&window.C2F&&C2F[p.f]?'<figure class="fig-wrap">'+C2F[p.f]()+'<figcaption>직접 그린 그림</figcaption></figure>':'';
+  return '<div class="pb" id="'+(kind==='P'?'p'+id:id)+'" data-k="'+kind+'" data-id="'+id+'"><div class="ph">'+head+'</div>'+
+    '<div class="pq"><p>'+p.q+'</p></div>'+fig+
+    '<button class="sb" type="button" aria-expanded="false">해설 보기</button><div class="sol" hidden></div></div>';
+}
+let html='',toc='';
+C.secs.forEach(s=>{
+  const np=npSecs.has(s.id);
+  const nP=s.cards.reduce((a,c)=>a+C.cards[c].probs.length,0);
+  toc+='<a href="#s'+s.id.replace('.','-')+'" class="'+(np?'np':'')+'"><b>'+s.id+'</b>'+esc(s.t)+'<small>'+(nP?nP+'문제':'접힘')+'</small></a>';
+  html+='<section class="sec'+(np?' np':'')+'" id="s'+s.id.replace('.','-')+'" data-sec="'+s.id+'">'+
+    '<button class="sh" type="button" aria-expanded="'+(!np)+'"><h2><b>'+s.id+'</b>'+esc(s.t)+'</h2><span class="meta">'+(nP?'문제모음 '+nP+'문제':'문제모음에 없음')+'</span><span class="tw">'+(np?'펼치기':'접기')+'</span></button>'+
+    (np?'<p class="np-note">문제모음에 이 절의 문제가 없어 접어 두었습니다.</p>':'')+
+    '<div class="sec-body"'+(np?' hidden':'')+'>';
+  s.cards.forEach((cid,ci)=>{
+    const c=C.cards[cid];
+    const probs=c.probs.map(String),exs=c.ex;
+    const repK=probs.length?'P':(exs.length?'E':null);
+    const repId=repK==='P'?probs[0]:repK==='E'?exs[0]:null;
+    const others=[].concat(probs.slice(repK==='P'?1:0).map(n=>['P',n]),exs.slice(repK==='E'?1:0).map(e=>['E',e]));
+    const fold=!repK && cid!=='c15a0';
+    const imgs=c.imgs.length?'<div class="imgs">'+c.imgs.map(i=>'<figure><img src="img/'+i[0]+'.webp" width="'+i[1]+'" height="'+i[2]+'" loading="lazy" decoding="async" alt="'+esc(i[3])+'"><figcaption>'+esc(i[3])+'</figcaption></figure>').join('')+'</div>':'';
+    const inner='<div class="cbody">'+c.body.replace(/<table class="sum">/g,'<div class="tblw"><table class="sum">').replace(/<\/table>/g,'</table></div>')+'</div>'+imgs;
+    html+='<article class="card" id="'+cid+'" tabindex="-1">'+
+      '<header><h3><span class="cn">'+s.id+'.'+(ci+1)+'</span>'+c.t+'</h3>'+
+      (probs.length?'<span class="badge on">문제모음 '+probs.length+'</span>':'<span class="badge">문제모음 없음</span>')+
+      '<button class="ib memo-b'+(MEMO[cid]?' has':'')+'" type="button" title="메모 (N)" aria-expanded="'+(!!MEMO[cid])+'">메모</button>'+
+      '<button class="ib star" type="button" title="북마크 (B)" aria-label="북마크" aria-pressed="'+(!!BM[cid])+'">★</button></header>'+
+      (fold?'<button class="sb cfb" type="button" aria-expanded="false">개념 펼치기</button><div class="cfold" hidden>'+inner+'</div>':inner)+
+      '<div class="memo'+(MEMO[cid]?' has':'')+'"'+(MEMO[cid]?'':' hidden')+'><textarea aria-label="'+esc(strip(c.t))+' 메모" placeholder="내 메모 (자동 저장)">'+esc(MEMO[cid]||'')+'</textarea><small>이 기기 브라우저에만 저장됩니다.</small></div>'+
+      (repK?'<div class="probs">'+
+        '<div class="pnums">'+(probs.length?'문제모음 '+probs.map(n=>'<button type="button" data-go="p'+n+'" class="'+(PBM[n]?'bm ':'')+(PDONE[n]?'done':'')+'" title="'+(PBM[n]?'문제 화면에서 북마크함 · ':'')+(PDONE[n]?'풀었음':'')+'">('+n+')</button>').join(''):'슬라이드 예제')+
+        '<span class="sp"></span>'+('<button class="allb" type="button" aria-expanded="false">'+(others.length?'다른 문제 '+others.length+'개와 해설 모두 펼치기':'해설 펼치기')+'<span class="kh">E</span></button>')+'</div>'+
+        pbHTML(repK,repId,true)+
+        (others.length?'<div class="more" hidden>'+others.map(o=>pbHTML(o[0],o[1],false)).join('')+'</div>':'')+
+      '</div>':'')+
+      '</article>';
+  });
+  html+='</div></section>';
+});
+$('#toc').innerHTML=toc;$('#secs').innerHTML=html;
+
+const cards=$$('.card'),secs=$$('.sec');
+const hay=new Map();
+cards.forEach(cd=>{
+  const c=C.cards[cd.id];
+  const t=[c.t,strip(c.body),c.imgs.map(i=>i[3]).join(' '),c.sec,C.secs.find(s=>s.id===c.sec).t,
+    c.probs.map(n=>'('+n+') '+strip(C.P[n].q)).join(' '),c.ex.map(e=>C.E[e].src+' '+strip(C.E[e].q)).join(' ')].join(' ');
+  hay.set(cd,t.toLowerCase().replace(/\s+/g,' '));
+});
+
+/* 2) 조판: 보이는 부분만 먼저, 접힌 해설은 펼칠 때 */
+function ts(el){if(!el||el.dataset.ts)return;el.dataset.ts='1';window.typeset(el);}
+$$('.cbody,.ph,.pq,.card h3').forEach(el=>{if(!el.closest('.more'))ts(el);});
+ts($('footer'));
+
+/* 3) 동작 */
+let filt='',cur=null,allOpen=false,npOpen=false;
+function openSec(sec,open){
+  const b=sec.querySelector('.sh'),body=sec.querySelector('.sec-body');
+  body.hidden=!open;b.setAttribute('aria-expanded',String(open));b.querySelector('.tw').textContent=open?'접기':'펼치기';
+  if(open)window.fitMath&&window.fitMath(body);
+}
+function openSol(pb,open){
+  const b=pb.querySelector('.sb'),s=pb.querySelector('.sol');
+  if(open===undefined)open=s.hidden;
+  if(open&&!s.dataset.ts){const p=pb.dataset.k==='P'?C.P[pb.dataset.id]:C.E[pb.dataset.id];s.innerHTML=stepsHTML(p);ts(s);}
+  s.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'해설 접기':'해설 보기';
+  if(open)window.fitMath&&window.fitMath(s);
+}
+function openCardAll(cd,open){
+  const b=cd.querySelector('.allb');if(!b)return false;
+  if(open===undefined)open=b.getAttribute('aria-expanded')!=='true';
+  const m=cd.querySelector('.more');
+  if(m){if(open){$$('.ph,.pq',m).forEach(ts);}m.hidden=!open;}
+  $$('.pb',cd).forEach(pb=>openSol(pb,open));
+  b.setAttribute('aria-expanded',String(open));
+  const n=$$('.more .pb',cd).length;
+  b.firstChild.textContent=open?(n?'다른 문제와 해설 모두 접기':'해설 접기'):(n?'다른 문제 '+n+'개와 해설 모두 펼치기':'해설 펼치기');
+  return true;
+}
+function openCardFold(cd,open){
+  const b=cd.querySelector('.cfb');if(!b)return;
+  const f=cd.querySelector('.cfold');if(open===undefined)open=f.hidden;
+  f.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'개념 접기':'개념 펼치기';
+  if(open)window.fitMath&&window.fitMath(f);
+}
+function passF(cd){
+  if(filt==='bm')return !!BM[cd.id];
+  if(filt==='memo')return !!MEMO[cd.id];
+  if(filt==='prob')return C.cards[cd.id].probs.length>0;
+  return true;
+}
+function render(){
+  const v=$('#q').value.trim().toLowerCase(),terms=v?v.split(/\s+/):[];
+  let n=0;
+  secs.forEach(sec=>{
+    let k=0;
+    $$('.card',sec).forEach(cd=>{const h=hay.get(cd)+' '+(MEMO[cd.id]||'').toLowerCase();const ok=passF(cd)&&terms.every(t=>h.includes(t));cd.hidden=!ok;if(ok)k++;});
+    sec.hidden=k===0;n+=k;
+    if(terms.length||filt){if(k)openSec(sec,true);}
+    else openSec(sec,sec.dataset.manual?sec.dataset.manual==='1':(npOpen||!sec.classList.contains('np')));
+  });
+  $('#empty').hidden=n>0;
+  $('#cnt').textContent=(terms.length?'검색 ':'')+n+'개 개념';
+  if(cur&&cur.offsetParent===null)setCur(null);
+}
+function setCur(cd,scroll){
+  if(cur)cur.classList.remove('cur');cur=cd;
+  if(cd){cd.classList.add('cur');if(scroll)cd.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+const visible=()=>cards.filter(c=>c.offsetParent!==null);
+function step(d){
+  const l=visible();if(!l.length)return;
+  let i=cur?l.indexOf(cur):-1;
+  if(i<0){const y=innerHeight*0.25;i=l.findIndex(c=>c.getBoundingClientRect().bottom>y);if(i<0)i=0;if(d<0&&i>0)i--;setCur(l[i],true);return;}
+  setCur(l[Math.max(0,Math.min(l.length-1,i+d))],true);
+}
+function toggleBm(cd){if(!cd){toast('먼저 J/K 로 개념을 고르세요');return;}
+  if(BM[cd.id])delete BM[cd.id];else BM[cd.id]=1;sv('c2c-bm',BM);
+  cd.querySelector('.star').setAttribute('aria-pressed',String(!!BM[cd.id]));toast(BM[cd.id]?'북마크했습니다':'북마크를 뺐습니다');}
+function toggleMemo(cd,focus){if(!cd){toast('먼저 J/K 로 개념을 고르세요');return;}
+  const m=cd.querySelector('.memo'),b=cd.querySelector('.memo-b');
+  if(m.hidden||focus){m.hidden=false;b.setAttribute('aria-expanded','true');m.querySelector('textarea').focus();}
+  else if(!MEMO[cd.id]){m.hidden=true;b.setAttribute('aria-expanded','false');}
+  else m.querySelector('textarea').focus();
+}
+function toggleAll(){allOpen=!allOpen;
+  if(allOpen){npOpen=true;$('#npBtn').setAttribute('aria-pressed','true');render();}
+  cards.forEach(cd=>{openCardAll(cd,allOpen);openCardFold(cd,allOpen);});
+  const b=$('#allBtn');b.setAttribute('aria-pressed',String(allOpen));b.firstChild.textContent=allOpen?'모든 문제·해설 접기':'모든 문제·해설 펼치기';
+  toast(allOpen?'모든 문제와 해설을 펼쳤습니다':'모두 접었습니다');}
+function toggleNp(){npOpen=!npOpen;secs.forEach(s=>delete s.dataset.manual);$('#npBtn').setAttribute('aria-pressed',String(npOpen));
+  $('#npBtn').firstChild.textContent=npOpen?'접힌 절 다시 접기':'접힌 절 펼치기';render();}
+function setFilt(f){filt=filt===f?'':f;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f===filt)));render();}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1400);}
+function theme(){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';sv('c2c-theme',r.dataset.theme);toast(dark?'밝은 화면':'어두운 화면');}
+const th=ld('c2c-theme',null);if(th)document.documentElement.dataset.theme=th;
+let fs=ld('c2c-fs',16);
+function zoom(d){fs=d===0?16:Math.max(13,Math.min(22,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');sv('c2c-fs',fs);window.fitMath&&window.fitMath(document);toast('글자 크기 '+fs+'px');}
+if(fs!==16)document.documentElement.style.setProperty('--fs',fs+'px');
+
+/* 대상(#c1421, #p10, #e1421a, #s14-2)으로 가기 */
+function reveal(id,flash){
+  const el=document.getElementById(id);if(!el)return false;
+  if(el.offsetParent===null&&($('#q').value||filt)){$('#q').value='';filt='';$$('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f==='')));render();}
+  const sec=el.closest('.sec');if(sec&&sec.querySelector('.sec-body').hidden){sec.dataset.manual='1';openSec(sec,true);}
+  const cd=el.closest('.card');
+  if(el.classList.contains('pb')){const m=el.closest('.more');if(m&&m.hidden){$$('.ph,.pq',m).forEach(ts);m.hidden=false;const b=cd.querySelector('.allb');b.setAttribute('aria-expanded','true');b.firstChild.textContent='다른 문제와 해설 모두 접기';}
+    if(flash){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);}}
+  if(cd)setCur(cd,false);
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  return true;
+}
+
+/* 4) 도움말 */
+const KEYS=[['/','검색창으로 (⌘K / Ctrl+K 도 됨)'],['Esc','검색 지우기 · 선택 해제 · 창 닫기'],['J / K','다음 · 이전 개념 카드'],['G / ⇧G','첫 카드 · 마지막 카드'],
+ ['Space 또는 Enter','선택한 카드의 대표 문제 해설 펼치기 · 접기'],['E','선택한 카드의 다른 문제와 해설 모두 펼치기 · 접기'],['⇧E','모든 카드의 문제·해설 펼치기 · 접기'],
+ ['U','문제모음에 없어 접힌 절 펼치기 · 접기'],['B','선택한 카드 북마크'],['M','북마크만 보기'],['N','선택한 카드에 메모'],
+ ['T','맨 위로'],['D','어두운 · 밝은 화면'],['= / -','글자 크게 · 작게'],['⇧0','글자 크기 처음대로'],['P','인쇄 (모두 펼쳐서)'],['H','안내줄 숨기기 · 보이기'],['?','이 도움말'],[ALT+' 꾹 (0.35초)','버튼 위에 단축키 표시']];
+$('#helpTbl').innerHTML=KEYS.map(k=>'<tr><td>'+k[0].split(/ (또는|\/) /).map(s=>s==='또는'||s==='/'?' '+s+' ':'<kbd>'+s+'</kbd>').join('')+'</td><td>'+k[1]+'</td></tr>').join('');
+const help=$('#help'),zm=$('#zoom');let lastFocus=null;
+const openHelp=()=>{lastFocus=document.activeElement;help.hidden=false;$('#helpX').focus();};
+const closeModal=()=>{help.hidden=true;zm.hidden=true;lastFocus&&lastFocus.focus&&lastFocus.focus();};
+
+/* 5) 클릭·입력 */
+$$('.chip').forEach(c=>c.addEventListener('click',()=>{if(!c.dataset.f){filt='';$$('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));render();}else setFilt(c.dataset.f);c.blur();}));
+$('#allBtn').addEventListener('click',e=>{toggleAll();e.currentTarget.blur();});
+$('#npBtn').addEventListener('click',e=>{toggleNp();e.currentTarget.blur();});
+$('#helpBtn').addEventListener('click',openHelp);$('#helpX').addEventListener('click',closeModal);
+help.addEventListener('click',e=>{if(e.target===help)closeModal();});
+zm.addEventListener('click',closeModal);
+$('#q').addEventListener('input',render);
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const cd=t.closest('.card');if(cd)setCur(cd,false);
+  const sh=t.closest('.sh');if(sh){const sec=sh.closest('.sec');const open=sh.getAttribute('aria-expanded')!=='true';sec.dataset.manual=open?'1':'0';openSec(sec,open);return;}
+  if(t.closest('.cfb')){openCardFold(cd);return;}
+  const sb=t.closest('.sb');if(sb&&sb.closest('.pb')){openSol(sb.closest('.pb'));return;}
+  if(t.closest('.allb')){openCardAll(cd);return;}
+  if(t.closest('.star')){toggleBm(cd);t.closest('.star').blur();return;}
+  if(t.closest('.memo-b')){toggleMemo(cd);return;}
+  const g=t.closest('[data-go]');if(g){reveal(g.dataset.go,true);history.replaceState(null,'','#'+g.dataset.go);return;}
+  const im=t.closest('.imgs img');if(im){lastFocus=im;zm.querySelector('img').src=im.src;zm.querySelector('img').alt=im.alt;zm.querySelector('figcaption').textContent=im.alt;zm.hidden=false;return;}
+  const a=t.closest('.toc a');if(a){e.preventDefault();const id=a.getAttribute('href').slice(1);reveal(id);history.replaceState(null,'','#'+id);}
+});
+let mt;
+document.addEventListener('input',e=>{
+  const ta=e.target.closest('.memo textarea');if(!ta)return;
+  const cd=ta.closest('.card');clearTimeout(mt);
+  mt=setTimeout(()=>{const v=ta.value;if(v.trim())MEMO[cd.id]=v;else delete MEMO[cd.id];sv('c2c-memo',MEMO);
+    cd.querySelector('.memo-b').classList.toggle('has',!!MEMO[cd.id]);cd.querySelector('.memo').classList.toggle('has',!!MEMO[cd.id]);},300);
+});
+window.addEventListener('hashchange',()=>reveal(location.hash.slice(1),true));
+
+/* 6) 키보드 (e.code) */
+let altT=null;
+const isField=el=>el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.isContentEditable);
+window.addEventListener('keydown',e=>{
+  if(e.key==='Alt'){if(!altT&&!document.body.classList.contains('keys'))altT=setTimeout(()=>document.body.classList.add('keys'),350);return;}
+  if(!help.hidden||!zm.hidden){if(e.key==='Escape'){e.preventDefault();closeModal();}return;}
+  const mod=e.metaKey||e.ctrlKey,q=$('#q');
+  if(mod&&e.code==='KeyK'){e.preventDefault();q.focus();q.select();return;}
+  if(isField(document.activeElement)){
+    if(e.key==='Escape'){e.preventDefault();if(document.activeElement===q&&q.value){q.value='';render();}else document.activeElement.blur();}
+    else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='Enter')&&!e.isComposing){const c=visible()[0];if(c){e.preventDefault();q.blur();setCur(c,true);}}
+    return;
+  }
+  if(mod||e.altKey)return;
+  const sh=e.shiftKey;let k=true;
+  switch(e.code){
+    case 'Slash': if(sh)openHelp();else{q.focus();q.select();} break;
+    case 'Escape': if(q.value){q.value='';render();}else if(cur)setCur(null);else k=false; break;
+    case 'KeyJ': step(1); break;
+    case 'KeyK': step(-1); break;
+    case 'KeyG': {const l=visible();if(l.length)setCur(sh?l[l.length-1]:l[0],true);} break;
+    case 'Space':case 'Enter': {
+      if(e.target.closest&&e.target.closest('button,a')){k=false;break;}
+      if(!cur){const l=visible(),y=innerHeight*0.25;const c=l.find(x=>x.getBoundingClientRect().bottom>y&&x.querySelector('.pb'));if(c)setCur(c,false);}
+      const pb=cur&&cur.querySelector('.pb');if(pb)openSol(pb);else if(cur&&cur.querySelector('.cfb'))openCardFold(cur);else toast('이 개념에는 문제가 없습니다');
+    } break;
+    case 'KeyE': if(sh)toggleAll();else if(!cur||!openCardAll(cur))toast('먼저 J/K 로 문제가 있는 개념을 고르세요'); break;
+    case 'KeyU': toggleNp(); break;
+    case 'KeyB': toggleBm(cur); break;
+    case 'KeyM': setFilt('bm'); break;
+    case 'KeyN': toggleMemo(cur,true); break;
+    case 'KeyT': scrollTo({top:0,behavior:'smooth'}); break;
+    case 'KeyD': theme(); break;
+    case 'Digit0': if(sh)zoom(0);else k=false; break;
+    case 'Equal':case 'NumpadAdd': zoom(1); break;
+    case 'Minus':case 'NumpadSubtract': zoom(-1); break;
+    case 'KeyP': if(!allOpen)toggleAll();setTimeout(()=>print(),80); break;
+    case 'KeyH': {const h=$('#hints');h.hidden=!h.hidden;toast(h.hidden?'안내줄 숨김 (H 로 다시 보기)':'안내줄 보임');} break;
+    default: k=false;
+  }
+  if(k)e.preventDefault();
+});
+const altUp=()=>{clearTimeout(altT);altT=null;document.body.classList.remove('keys');};
+window.addEventListener('keyup',e=>{if(e.key==='Alt')altUp();});
+window.addEventListener('blur',altUp);
+
+/* 7) 시작 */
+render();
+if(location.hash.length>1)setTimeout(()=>reveal(location.hash.slice(1),true),60);
+}
+</script>
+</body>
+</html>

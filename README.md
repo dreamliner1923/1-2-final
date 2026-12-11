@@ -13,6 +13,8 @@
 
 ## 미적분2
 
+- [기말 개념 정리](https://dreamliner1923.github.io/1-2-final/calculus2/Code_concepts.html) (ch14·15 슬라이드 순서, 슬라이드 그림, 개념별 대표 문제 1개 + 나머지 문제·해설 접기, 북마크·메모)
+- [문제모음 풀이](https://dreamliner1923.github.io/1-2-final/calculus2/Code_problems.html) (05_13 ch.14&15 문제모음 96문제, 직접 풀이 1가지, 북마크·풀었음·메모)
 - [기말 선수개념](https://dreamliner1923.github.io/1-2-final/calculus2/CLAUDE_final-prereq.html) (중간 ch9·11·12·13 중 ch14·15에 필요한 것)
 
 ## 앙트레프레너십 시대의 회계
