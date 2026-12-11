@@ -18,12 +18,13 @@ body{margin:0;font:12px/1.4 system-ui,sans-serif;background:#888}
 </style>
 </head>
 <body>
-<button id="re">다시 점검</button>
+<button id="re">다시 점검</button> <span id="st"></span>
 <div id="row"></div>
 <script>
 (function(){
   var P = new URLSearchParams(location.search);
-  var u = P.get("u") || "index.html";
+  var list = (P.get("list") || P.get("u") || "index.html").split("|"), li = 0;
+  var u = list[0];
   var fs = (P.get("f") || "1440x900,820x1180,390x844").split(",").map(function(s){var a=s.split("x");return {w:+a[0],h:+a[1]};});
   var row = document.getElementById("row");
   var availH = innerHeight - 150, availW = innerWidth - 12 - 10*fs.length;
@@ -36,10 +37,28 @@ body{margin:0;font:12px/1.4 system-ui,sans-serif;background:#888}
     row.appendChild(d);
     var ifr = d.querySelector("iframe"), rep = d.querySelector(".rep");
     frames.push({ifr: ifr, rep: rep, f: f});
-    ifr.addEventListener("load", function(){ setTimeout(function(){ diag(frames[i]); if (String(i) === P.get("focus")) { try { ifr.contentWindow.focus(); } catch(e){} } }, 2500); });
+    ifr.addEventListener("load", function(){ setTimeout(function(){ diag(frames[i]); }, 2500); });
     ifr.src = "../" + u;
   });
-  document.getElementById("re").addEventListener("click", function(){ frames.forEach(diag); var fi = P.get("focus"); if (fi && frames[fi]) frames[fi].ifr.contentWindow.focus(); });
+  function stamp(){ fetch("stamp.txt?t=" + Date.now()).then(function(r){return r.text();}).then(function(t){ document.getElementById("st").textContent = "배포 " + t.trim() + " | 목록 " + (li+1) + "/" + list.length + " " + list[li]; }); }
+  function load(){ u = list[li]; var sep = u.indexOf("?") < 0 ? "?" : "&", h = u.indexOf("#"); var url = h < 0 ? u + sep + "t=" + Date.now() : u.slice(0,h) + sep + "t=" + Date.now() + u.slice(h); frames.forEach(function(fr){ fr.rep.textContent = "점검 중…"; fr.rep.className = "rep"; fr.ifr.src = "../" + url; }); stamp(); }
+  stamp();
+  /* 이 페이지에서 누른 키: ] [ 다음/이전 페이지, = 다시 불러오기, \ 다시 점검, 나머지는 모든 틀에 그대로 보낸다 */
+  document.addEventListener("keydown", function(e){
+    if (e.key === "]") { li = (li+1) % list.length; load(); return; }
+    if (e.key === "[") { li = (li-1+list.length) % list.length; load(); return; }
+    if (e.key === "=") { load(); return; }
+    if (e.key === "\\") { frames.forEach(diag); return; }
+    e.preventDefault();
+    frames.forEach(function(fr){
+      var w = fr.ifr.contentWindow, d = w.document, t = d.activeElement || d.body;
+      var ev = new w.KeyboardEvent("keydown", { key: e.key, code: e.code, shiftKey: e.shiftKey, bubbles: true, cancelable: true });
+      t.dispatchEvent(ev);
+      t.dispatchEvent(new w.KeyboardEvent("keyup", { key: e.key, code: e.code, shiftKey: e.shiftKey, bubbles: true }));
+    });
+    setTimeout(function(){ frames.forEach(diag); }, 700);
+  });
+  document.getElementById("re").addEventListener("click", function(){ frames.forEach(diag); });
 
   function txt(el){ return (el.textContent || "").replace(/\s+/g," ").trim().slice(0,30); }
   function vis(el, w){ var cs = w.getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden") return false; var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
