@@ -420,7 +420,7 @@
     else if (e.key === "/") { e.preventDefault(); if (!window.matchMedia("(min-width: 1100px)").matches) { body.classList.add("drawer"); menuBtn.setAttribute("aria-expanded", "true"); } qi.focus(); }
     else if (e.key === "p" || e.key === "P") toggleAll();
   });
-  mqWide.addEventListener && mqWide.addEventListener("change", function () { fit(mid); fit(exBody); });
+  mqWide.addEventListener && mqWide.addEventListener("change", function (e) { if (e.matches) window.scrollTo(0, 0); fit(mid); fit(exBody); });
 
   route();
 })();
