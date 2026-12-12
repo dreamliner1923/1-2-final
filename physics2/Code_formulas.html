@@ -1108,7 +1108,7 @@ function npRender(){
   if(m==='n')npB.innerHTML=figHTML(items[npI],alt);
   else{
     const it=items[npI],s=solNodes(npF,it.l);
-    npB.innerHTML='<p class="np-lb">'+esc(it.l)+'</p>'+it.pg.map(g=>figHTML(g,it.l)).join('')+(s?'<button class="dvb np-sb" type="button" aria-expanded="false">'+(s.all?'유도 · 풀이 보기':'풀이 보기')+'</button><div class="np-sol" hidden></div>':'<p class="np-none">노트 답란을 직접 채워 보세요</p>');
+    npB.innerHTML='<p class="np-lb">'+esc(it.l)+'</p>'+it.pg.map(g=>figHTML(g,it.l)).join('')+(s?'<button class="dvb np-sb" type="button" aria-expanded="false">'+(s.all?'유도 · 풀이 보기':'풀이 보기')+'</button><div class="np-sol" hidden></div>':(/^물음/.test(it.l)?'<p class="np-none">노트 답란을 직접 채워 보세요</p>':''));
     if(s){const box=npB.querySelector('.np-sol');s.nodes.forEach(n=>box.append(n.cloneNode(true)));if(npSolOpen)npSol(true);}
   }
   npC.textContent=(m==='n'?'노트 ':'물음 ')+(npI+1)+' / '+items.length;
