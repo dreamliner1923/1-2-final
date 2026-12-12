@@ -818,12 +818,13 @@ Claude Code가 작성. 근거: 드라이브 「12.09_앙트레프레너십_9주�
   function rebalance(c) {
     if (!c.classList.contains("split")) return;
     var l = c.querySelector(":scope > .pg-l"), r = c.querySelector(":scope > .pg-r"), mark = l.children.length;
+    function hgt(el) { var k = el.lastElementChild; return k ? k.getBoundingClientRect().bottom - el.getBoundingClientRect().top : 0; }   /* 칸 높이는 격자라 같으니 내용 높이로 */
     for (var i = 0; i < 6 && r.children.length > 1; i++) {
       var last = r.lastElementChild, g = [last];
       if (last.classList.contains("cap") && last.previousElementSibling) g.unshift(last.previousElementSibling);
       if (g.length >= r.children.length) break;
       var gh = g.reduce(function (s, k) { return s + k.offsetHeight + 12; }, 0);
-      if (l.offsetHeight + gh > r.offsetHeight - gh + 40) break;
+      if (hgt(l) + gh > hgt(r) - gh + 40) break;
       var at = l.children[mark] || null;
       g.forEach(function (k) { l.insertBefore(k, at); });
     }
