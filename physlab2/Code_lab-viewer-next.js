@@ -116,10 +116,17 @@
     function setK(k) { col.style.setProperty("--k", k); }
     if (!figs) {
       /* 한 단 → 두 단 → 두 단 + 글자 조금 작게. 그래도 넘치면 원래(한 단, 글 칸 스크롤) */
+      /* 메모까지 → 메모는 아래로 밀려도 글만이라도, 순서로 시도 */
       page.classList.add("solo");
-      if (!over() || W < 880) return;
-      page.classList.add("two");
-      for (var a = 0; a < KS.length; a++) { setK(KS[a]); if (!over()) return; }
+      var memoH = memo.offsetHeight + px(getComputedStyle(memo).marginTop);
+      var tries = [over, function () { return col.scrollHeight - memoH > col.clientHeight + 1; }];
+      for (var t = 0; t < tries.length; t++) {
+        page.classList.remove("two"); setK(1);
+        if (!tries[t]()) return;
+        if (W < 880) continue;
+        page.classList.add("two");
+        for (var a = 0; a < KS.length; a++) { setK(KS[a]); if (!tries[t]()) return; }
+      }
       setK(1); page.classList.remove("two");
       return;
     }
