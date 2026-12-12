@@ -808,10 +808,32 @@ Claude Code가 작성. 근거: 드라이브 「12.09_앙트레프레너십_9주�
   cards.forEach(function (c, i) { if (!c.id) c.id = "card" + (i + 1); });
   function vis() { return cards.filter(function (c) { return !c.classList.contains("hide"); }); }
   function paged() { return document.body.classList.contains("book"); }
+  /* 그림 쪽만 길어서 넘치면, 뒤쪽 그림을 글 아래 빈 곳으로 옮겨 양쪽 높이를 맞춤 (줄이기 전에 먼저) */
+  function unbalance(c) {
+    if (!c.classList.contains("split")) return;
+    var l = c.querySelector(":scope > .pg-l"), r = c.querySelector(":scope > .pg-r");
+    c._L.forEach(function (k) { l.appendChild(k); });
+    c._R.forEach(function (k) { r.appendChild(k); });
+  }
+  function rebalance(c) {
+    if (!c.classList.contains("split")) return;
+    var l = c.querySelector(":scope > .pg-l"), r = c.querySelector(":scope > .pg-r"), mark = l.children.length;
+    for (var i = 0; i < 6 && r.children.length > 1; i++) {
+      var last = r.lastElementChild, g = [last];
+      if (last.classList.contains("cap") && last.previousElementSibling) g.unshift(last.previousElementSibling);
+      if (g.length >= r.children.length) break;
+      var gh = g.reduce(function (s, k) { return s + k.offsetHeight + 12; }, 0);
+      if (l.offsetHeight + gh > r.offsetHeight - gh + 40) break;
+      var at = l.children[mark] || null;
+      g.forEach(function (k) { l.insertBefore(k, at); });
+    }
+  }
   function fit() {
     var sec = document.querySelector("section.ch.on"), c = sec && sec.querySelector(".card.on");
     if (!c) return;
     c.style.zoom = "";
+    unbalance(c);
+    if (sec.scrollHeight > sec.clientHeight + 1) rebalance(c);
     var room = sec.clientHeight, need = sec.scrollHeight, h = c.offsetHeight;
     if (need > room + 1) c.style.zoom = Math.max(0.72, Math.floor((room - (need - h) - 2) / h * 100) / 100);
   }
@@ -928,7 +950,7 @@ setTimeout(function(){var o=[],cs=[].slice.call(document.querySelectorAll(".card
 var book=document.body.classList.contains("book");
 if(book){var nx=document.querySelector(".pnav .nx");document.querySelector('[data-go="c5"]').click();
  for(var i=0;i<cs.length;i++){var c=document.querySelector(".card.on");if(!c)break;var sec=c.closest("section");
-  o.push((c.style.zoom?"Z"+c.style.zoom:"ok")+" room"+sec.clientHeight+" need"+sec.scrollHeight+" "+((c.querySelector("h3")||{}).textContent||c.id).slice(0,14));nx.click();}
+  o.push((c.style.zoom?"Z"+c.style.zoom:"ok")+(c.querySelector(".pg-l .chart,.pg-l svg,.pg-l .grid2,.pg-l .flow,.pg-l .box,.pg-l .tw,.pg-l .tl,.pg-l .vs,.pg-l .tree,.pg-l .grid3")?"R":"")+" room"+sec.clientHeight+" need"+sec.scrollHeight+" "+((c.querySelector("h3")||{}).textContent||c.id).slice(0,14));nx.click();}
  history.replaceState(null,"","#top");}
 var d=document.createElement("pre");d.id="qa";d.textContent="vw "+innerWidth+"x"+innerHeight+" book "+book+"\n"+o.join("\n");document.body.appendChild(d);d.style.cssText="position:fixed;z-index:99;right:0;bottom:60px;max-width:260px;max-height:40vh;font-size:9px;background:#ffe;max-height:100vh;overflow:auto;opacity:.92";
 },500);
