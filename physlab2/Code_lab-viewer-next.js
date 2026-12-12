@@ -164,9 +164,10 @@
       /* 사진 크기가 거의 같으면 글 칸을 넓게(읽기 편하게) */
       pool.forEach(function (r) { if (r.fl.area >= top * 0.95 && (!best || r.tw > best.tw)) best = r; });
     } else {
-      /* 글이 어느 폭에도 안 들어감: 원래 글자 크기로 반반 두고 글 칸만 스크롤 */
-      var mid = W * 0.5;
-      res.forEach(function (r) { if (!best || Math.abs(r.tw - mid) < Math.abs(best.tw - mid)) best = r; });
+      /* 글이 어느 폭에도 안 들어감: 원래 글자 크기로, 사진이 크게 줄지 않는 한 글 칸을 넓게(스크롤 줄이기) */
+      var mid = W * 0.5, m0;
+      res.forEach(function (r) { if (!m0 || Math.abs(r.tw - mid) < Math.abs(m0.tw - mid)) m0 = r; });
+      res.forEach(function (r) { if (r.fl.area >= m0.fl.area * 0.85 && (!best || r.tw > best.tw)) best = r; });
     }
     page.style.setProperty("--tw", best.tw + "px");
     applyFigs(figs, ph, best.fl);
