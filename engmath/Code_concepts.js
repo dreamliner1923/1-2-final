@@ -102,6 +102,18 @@
 
   /* ---------- 상태 ---------- */
   var seen = load("seen", {}), bm = load("bm", {});
+  /* 증명 항목(옛 1-2, 7-2, 12-3)을 빼면서 바뀐 번호로 옮김 (한 번만) */
+  if (!load("v2", 0)) {
+    var MV = { "1-3": "1-2", "1-4": "1-3", "1-5": "1-4", "7-3": "7-2", "7-4": "7-3", "12-4": "12-3", "12-5": "12-4", "12-6": "12-5" };
+    var GONE = { "1-2": 1, "7-2": 1, "12-3": 1 };
+    var remap = function (o) {
+      var n = {};
+      Object.keys(o).forEach(function (k) { if (!GONE[k]) n[MV[k] || k] = o[k]; });
+      return n;
+    };
+    seen = remap(seen); bm = remap(bm);
+    save("seen", seen); save("bm", bm); save("v2", 1);
+  }
   var S = { mode: load("mode", "t"), topic: 1, sec: "18.4", view: "t", flt: "", q: "", exList: [], exI: 0 };
   var mid = $("#mid"), toc = $("#toc"), exBody = $("#exBody"), exCount = $("#exCount"), exDots = $("#exDots");
   var mqWide = window.matchMedia("(min-width: 760px)");
@@ -208,13 +220,24 @@
     $$("[data-all]", mid).forEach(function (b) { b.addEventListener("click", toggleAll); });
     $("#crumb").textContent = crumb;
     document.title = crumb + " · 공업수학 기말 개념정리";
-    syncAllBtn();
+    syncAllBtn(); syncEgBtn();
+    $$("details.eg", mid).forEach(function (d) { d.addEventListener("toggle", function () { syncEgBtn(); if (d.open) fit(d); }); });
     fit(mid);
   }
   function toggleAll() {
     var ds = $$("details.pq", mid), open = ds.some(function (d) { return !d.open; });
     ds.forEach(function (d) { d.open = open; });
     syncAllBtn();
+  }
+  function toggleEg() {
+    var ds = $$("details.eg", mid), open = ds.some(function (d) { return !d.open; });
+    ds.forEach(function (d) { d.open = open; });
+    syncEgBtn();
+  }
+  function syncEgBtn() {
+    var ds = $$("details.eg", mid), anyClosed = ds.some(function (d) { return !d.open; });
+    var hb = $("#egBtn"); hb.textContent = anyClosed ? "예 모두 펼치기" : "예 모두 접기";
+    hb.setAttribute("aria-pressed", String(ds.length > 0 && !anyClosed)); hb.disabled = !ds.length;
   }
   function syncAllBtn() {
     var ds = $$("details.pq", mid), anyClosed = ds.some(function (d) { return !d.open; });
@@ -399,6 +422,7 @@
     if (a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
   });
   $("#allBtn").addEventListener("click", toggleAll);
+  $("#egBtn").addEventListener("click", toggleEg);
   $("#exPrev").addEventListener("click", function () { exGo(-1); });
   $("#exNext").addEventListener("click", function () { exGo(1); });
   exDots.addEventListener("click", function (e) { var b = e.target.closest("button[data-k]"); if (b) { S.exI = +b.dataset.k; renderEx(); } });
@@ -419,6 +443,7 @@
     }
     else if (e.key === "/") { e.preventDefault(); if (!window.matchMedia("(min-width: 1100px)").matches) { body.classList.add("drawer"); menuBtn.setAttribute("aria-expanded", "true"); } qi.focus(); }
     else if (e.key === "p" || e.key === "P") toggleAll();
+    else if (e.key === "e" || e.key === "E") toggleEg();
   });
   mqWide.addEventListener && mqWide.addEventListener("change", function (e) { if (e.matches) window.scrollTo(0, 0); fit(mid); fit(exBody); });
 

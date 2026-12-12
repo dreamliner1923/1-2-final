@@ -123,6 +123,13 @@ button{font:inherit;color:inherit}
 .presh h3 small{font-size:12px;font-weight:500;color:var(--mute);margin-left:4px}
 .presh .tog{border:1.5px solid var(--line);background:var(--card);border-radius:99px;min-height:34px;padding:2px 12px;font-size:12px;font-weight:700;cursor:pointer}
 .presn{font-size:13px;color:var(--mute);margin:2px 0 8px}
+details.eg{margin:6px 0 2px;border-left:3px solid var(--line);padding:0 0 0 10px}
+details.eg>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:13px;font-weight:600;color:var(--mute)}
+details.eg>summary::-webkit-details-marker{display:none}
+details.eg>summary::before{content:"";width:6px;height:6px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s}
+details.eg[open]>summary::before{transform:rotate(45deg)}
+details.eg>summary::after{content:"펼치기";font-weight:400;font-size:12px}
+details.eg[open]>summary::after{content:"접기"}
 details.pq{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
 details.pq>summary{list-style:none;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:9px 14px 9px 36px;cursor:pointer;position:relative;min-height:44px}
 details.pq>summary::-webkit-details-marker{display:none}
@@ -204,13 +211,13 @@ button.ht{cursor:pointer;color:var(--ac);background:var(--acs);border-color:tran
   #jumpEx{display:inline-flex;align-items:center;text-decoration:none}
   .hd .home,#crumb{display:none}
   .hd h1{flex:1;font-size:15px}
-  #allBtn{padding:4px 8px;font-size:12px}
+  #allBtn,#egBtn{padding:4px 8px;font-size:12px}
   .midin{padding:12px 12px 28px}
   .it{padding:10px 12px 12px}
   #exBody{padding:12px 10px 40px}
   .f{grid-template-columns:minmax(0,1fr);gap:0}
 }
-@media print{.hd,#side,#exp{display:none}.app{display:block;height:auto}#mid{overflow:visible}details.pq{break-inside:avoid}}
+@media print{.hd,#side,#exp{display:none}.app{display:block;height:auto}#mid{overflow:visible}details.pq{break-inside:avoid}details.eg>summary::after{content:""}}
 </style>
 </head>
 <body>
@@ -220,6 +227,7 @@ button.ht{cursor:pointer;color:var(--ac);background:var(--acs);border-color:tran
   <h1>공업수학 기말 개념정리</h1>
   <span id="crumb"></span>
   <a id="jumpEx" class="ib" href="#exp">예제 ↓</a>
+  <button id="egBtn" class="ib" type="button" aria-pressed="false" title="단축키 E">예 모두 펼치기</button>
   <button id="allBtn" class="ib" type="button" aria-pressed="false" title="단축키 P">선수개념 모두 펼치기</button>
 </header>
 <div class="app">
@@ -266,42 +274,40 @@ button.ht{cursor:pointer;color:var(--ac);background:var(--acs);border-color:tran
 <p>조건: (i) $f$ is analytic in a simply connected domain $D$. (ii) $C$ is a simple closed contour entirely within $D$. $z_0$는 $C$ 안(within $C$)의 아무 점.</p>
 $$f(z_0)=\frac{1}{2\pi i}\oint_C\frac{f(z)}{z-z_0}\,dz$$
 <p>적분 계산에는 거꾸로 쓴다: $\displaystyle\oint_C\frac{f(z)}{z-z_0}\,dz=2\pi i\,f(z_0)$.</p></div>
-<div class="it" data-n="1-2" data-sec="18.4" data-p="#61–#62"><h3>증명 흐름 (deformation → ML)</h3>
-<ol><li>principle of deformation of contours: $C$를 $z_0$ 둘레의 아주 작은 원 $C_1$로 바꾼다.</li>
-<li>$\displaystyle\oint_{C_1}\frac{f(z)}{z-z_0}dz=f(z_0)\oint_{C_1}\frac{dz}{z-z_0}+\oint_{C_1}\frac{f(z)-f(z_0)}{z-z_0}dz$, 앞 항 $=2\pi i f(z_0)$ (ex4 in Sec 18.2).</li>
-<li>$f$가 $z_0$에서 연속 → $|f(z)-f(z_0)|&lt;\varepsilon$. $C_1: |z-z_0|=\delta/2$로 잡고 ML inequality (Thm 18.1.3): $\left|\oint_{C_1}\cdots\right|\le\frac{\varepsilon}{\delta/2}\cdot2\pi\frac{\delta}{2}=2\pi\varepsilon\to0$.</li></ol></div>
-<div class="it" data-n="1-3" data-sec="18.4" data-p="#63"><h3>쓰는 법: "modified $f(z)$"</h3>
+<div class="it" data-n="1-2" data-sec="18.4" data-p="#63"><h3>쓰는 법: "modified $f(z)$"</h3>
 <p>분모 인수 중 $C$ 안에 있는 것 하나만 $z-z_0$로 남기고, 나머지 전부를 $f(z)$로 묶는다. 확인할 것 두 가지: $z_0$ inside $C$, $f$ analytic within and on $C$.</p>
+<details class="eg"><summary>예</summary>
 $$\oint_{|z-2i|=4}\frac{z}{z^2+9}dz=\oint_C\frac{\frac{z}{z+3i}}{z-3i}dz=2\pi i\cdot\frac{3i}{6i}=\pi i$$
-<p class="sub">$z^2+9=(z+3i)(z-3i)$ 중 $3i$만 $C$ 안. 같은 적분을 residue theorem으로 푼 것은 7-4.</p></div>
-<div class="it" data-n="1-4" data-sec="18.4" data-p="#64–#65"><h3>Thm 18.4.2 Cauchy's Integral Formula for Derivatives</h3>
+<p class="sub">$z^2+9=(z+3i)(z-3i)$ 중 $3i$만 $C$ 안. 같은 적분을 residue theorem으로 푼 것은 7-3.</p></details></div>
+<div class="it" data-n="1-3" data-sec="18.4" data-p="#64–#65"><h3>Thm 18.4.2 Cauchy's Integral Formula for Derivatives</h3>
 <p>조건은 Thm 18.4.1과 같고 $z_0$는 $C$ 내부 (interior to $C$). $n=0$이면 Thm 18.4.1.</p>
 $$f^{(n)}(z_0)=\frac{n!}{2\pi i}\oint_C\frac{f(z)}{(z-z_0)^{n+1}}\,dz$$
-<p>계산용: $\displaystyle\oint_C\frac{f(z)}{(z-z_0)^{n+1}}dz=\frac{2\pi i}{n!}f^{(n)}(z_0)$. 증명은 $n=1$만: 차분몫에 Thm 18.4.1을 넣고 ML로 $\Delta z\to0$.</p></div>
-<div class="it" data-n="1-5" data-sec="18.4" data-p="#66"><h3>$C$가 simple closed가 아닐 때 (8자 경로)</h3>
+<p>계산용: $\displaystyle\oint_C\frac{f(z)}{(z-z_0)^{n+1}}dz=\frac{2\pi i}{n!}f^{(n)}(z_0)$.</p></div>
+<div class="it" data-n="1-4" data-sec="18.4" data-p="#66"><h3>$C$가 simple closed가 아닐 때 (8자 경로)</h3>
 <p>$C$를 simple closed contour $C_1$, $C_2$로 나눠 각각 공식을 쓴다. 시계 방향으로 도는 고리는 부호가 바뀐다.</p>
+<details class="eg"><summary>예</summary>
 $$\begin{aligned}\oint_C\frac{z^3+3}{z(z-i)^2}dz&=-\oint_{C_1}\frac{\frac{z^3+3}{(z-i)^2}}{z}dz+\oint_{C_2}\frac{\frac{z^3+3}{z}}{(z-i)^2}dz\\ &=-I_1+I_2\end{aligned}$$
-<p class="sub">$I_1$은 Thm 18.4.1 ($z_0=0$), $I_2$는 Thm 18.4.2 ($z_0=i$, $n=1$).</p></div>
+<p class="sub">$I_1$은 Thm 18.4.1 ($z_0=0$), $I_2$는 Thm 18.4.2 ($z_0=i$, $n=1$).</p></details></div>
 <div class="pre-list">
 <p class="pu" data-c="c-domain">Thm 18.4.1·18.4.2 조건 (i): $f$ is analytic in a <b>simply connected</b> domain $D$ (#61, #64).</p>
-<p class="pu" data-c="c-def">CIF 증명 첫 줄: 경로 $C$를 $z_0$ 둘레 작은 원 $C_1$로 바꾼다(교재 18.4 식 (2)).</p>
 <p class="pu" data-c="c-key">$f(z)=f(z_0)+[f(z)-f(z_0)]$로 쪼개면 앞 항이 $f(z_0)\oint_{C_1}\frac{dz}{z-z_0}=2\pi i f(z_0)$ (교재 식 (3)–(4)).</p>
 <p class="pu" data-c="c-lim">$f$가 $z_0$에서 연속 → 임의의 $\varepsilon&gt;0$에 대해 $\delta&gt;0$가 있어 $|z-z_0|&lt;\delta$이면 $|f(z)-f(z_0)|&lt;\varepsilon$.</p>
 <p class="pu" data-c="c-ml">남은 적분 $\oint_{C_1}\frac{f(z)-f(z_0)}{z-z_0}dz$를 반지름 $\delta/2$ 원에서 ML로 $\le\frac{\varepsilon}{\delta/2}\cdot2\pi\frac{\delta}{2}=2\pi\varepsilon$. $\varepsilon$이 임의이므로 이 적분 $=0$.</p>
 <p class="pu" data-c="c-multi">경로 안에 분모 근이 여럿이면 각 점 둘레 원으로 나눠 따로 CIF 적용.</p>
 <p class="pu" data-c="c-param">#66 ex4: 아래 고리 $C_1$은 시계 방향이라 $-\oint_{C_1}$로 들어간다.</p>
 <p class="pu" data-c="c-ana">결론 "analytic function은 무한 번 미분가능"의 전제가 analytic성.</p>
-<p class="pu" data-c="c-tri">대수학 기본정리 증명: $|z|\to\infty$에서 $|1/P(z)|\to0$을 보일 때 $|P(z)|$의 하계를 역삼각부등식으로 잡는다(교재 18.4).</p>
 </div></article>
 
 <article class="tp" data-t="2" data-title="Sequences and Series" data-ko="수열·급수 수렴 판정" data-pages="#67–#73" data-ex="19.1-ex0 19.1-ex1 19.1-ex2 19.1-ex3 19.1-ex4 19.1-ex5">
 <div class="it" data-n="2-1" data-sec="19.1" data-p="#67"><h3>Sequence의 수렴</h3>
 <p>$\{z_n\}$ is convergent if $\lim_{n\to\infty}z_n=L$. Formal definition:</p>
 $$\forall\varepsilon&gt;0,\ \exists N\ \text{s.t.}\ |z_n-L|&lt;\varepsilon\ \text{whenever}\ n&gt;N$$
-<p>그림으로는 "$L$의 어떤 $\varepsilon$-neighborhood에도 유한 개를 뺀 모든 항이 들어간다". 예: $\{1+i^n\}=1+i,\,0,\,1-i,\,2,\,1+i,\dots$ → divergent.</p></div>
+<p>그림으로는 "$L$의 어떤 $\varepsilon$-neighborhood에도 유한 개를 뺀 모든 항이 들어간다".</p>
+<details class="eg"><summary>예</summary><p>$\{1+i^n\}=1+i,\,0,\,1-i,\,2,\,1+i,\dots$ → divergent.</p></details></div>
 <div class="it" data-n="2-2" data-sec="19.1" data-p="#68"><h3>Thm 19.1.1 Criterion for Convergence</h3>
 <p>$\{z_n\}$ converges to $L$ iff $\mathrm{Re}(z_n)\to\mathrm{Re}(L)$ and $\mathrm{Im}(z_n)\to\mathrm{Im}(L)$.</p>
-$$\frac{ni}{n+2i}=\frac{ni(n-2i)}{n^2+4}=\frac{2n}{n^2+4}+i\frac{n^2}{n^2+4}\ \to\ 0+i\cdot1=i$$</div>
+<details class="eg"><summary>예</summary>
+$$\frac{ni}{n+2i}=\frac{ni(n-2i)}{n^2+4}=\frac{2n}{n^2+4}+i\frac{n^2}{n^2+4}\ \to\ 0+i\cdot1=i$$</details></div>
 <div class="it" data-n="2-3" data-sec="19.1" data-p="#68–#69"><h3>Series와 Geometric Series</h3>
 <p>$\sum_{k=1}^\infty z_k$ is convergent if the partial sums $S_n=z_1+\cdots+z_n$ converge. $S_n\to L$이면 합은 $L$.</p>
 $$\sum_{k=1}^{\infty}az^{k-1}=a+az+az^2+\cdots,\qquad S_n=\frac{a(1-z^n)}{1-z}$$
@@ -311,7 +317,8 @@ $$|z|&lt;1\ \Rightarrow\ \sum_{k=1}^{\infty}az^{k-1}=\frac{a}{1-z}$$
 <ul><li>Thm 19.1.2 Necessary condition: $\sum z_k$ converges $\Rightarrow\lim_{n\to\infty}z_n=0$.</li>
 <li>Thm 19.1.3 The $n$th Term Test (대우): $\lim z_n\ne0\Rightarrow\sum z_k$ diverges.</li>
 <li>Def 19.1.1 Absolute Convergence: $\sum|z_k|$가 수렴하면 absolutely convergent. Absolute convergence $\Rightarrow$ convergence.</li></ul>
-<p class="sub">ex4: $\left|\frac{i^k}{k^2}\right|=\frac{1}{k^2}$, $\sum\frac1{k^p}$는 $p&gt;1$이면 수렴 → absolutely convergent.</p></div>
+
+<details class="eg"><summary>예</summary><p>ex4: $\left|\frac{i^k}{k^2}\right|=\frac{1}{k^2}$, $\sum\frac1{k^p}$는 $p&gt;1$이면 수렴 → absolutely convergent.</p></details></div>
 <div class="it" data-n="2-5" data-sec="19.1" data-p="#71"><h3>Thm 19.1.4 Ratio Test · Thm 19.1.5 Root Test</h3>
 $$L=\lim_{n\to\infty}\left|\frac{z_{n+1}}{z_n}\right|\quad\text{또는}\quad L=\lim_{n\to\infty}\sqrt[n]{|z_n|}$$
 <p>$L&lt;1$: converges absolutely. $L&gt;1$ or $L=\infty$: diverges. $L=1$: inconclusive.</p></div>
@@ -340,9 +347,10 @@ $$f(z)=\sum_{k=0}^{\infty}\frac{f^{(k)}(z_0)}{k!}(z-z_0)^k\qquad(z_0=0:\ \text{M
 $$\begin{gathered}e^z=\sum_{k=0}^\infty\frac{z^k}{k!},\\ \sin z=\sum_{k=0}^\infty\frac{(-1)^kz^{2k+1}}{(2k+1)!},\\ \cos z=\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!}\end{gathered}$$
 <p>셋 다 entire라서 모든 $z$에서 성립 ($R=\infty$).</p></div>
 <div class="it" data-n="3-5" data-sec="19.2" data-p="#77–#78"><h3>아는 급수로 만들기</h3>
-<p>ex1: $\dfrac{1}{(1-z)^2}=\dfrac{d}{dz}\dfrac{1}{1-z}=\sum_{k=1}^\infty kz^{k-1}$ ($|z|&lt;1$), 항별 미분 (Thm 19.2.3).</p>
+<p>geometric series·Maclaurin series를 항별 미분·적분하거나, 중심 $z_0$가 보이게 $z-z_0$로 고쳐 쓴다.</p>
+<details class="eg"><summary>예</summary><p>ex1: $\dfrac{1}{(1-z)^2}=\dfrac{d}{dz}\dfrac{1}{1-z}=\sum_{k=1}^\infty kz^{k-1}$ ($|z|&lt;1$), 항별 미분 (Thm 19.2.3).</p>
 <p>ex2: 중심을 $2i$로 옮기려면 $z-2i$가 보이게 고쳐 쓴다.</p>
-$$\frac{1}{1-z}=\frac{1}{(1-2i)-(z-2i)}=\frac{1}{1-2i}\cdot\frac{1}{1-\frac{z-2i}{1-2i}},\qquad R=|1-2i|=\sqrt5$$</div>
+$$\frac{1}{1-z}=\frac{1}{(1-2i)-(z-2i)}=\frac{1}{1-2i}\cdot\frac{1}{1-\frac{z-2i}{1-2i}},\qquad R=|1-2i|=\sqrt5$$</details></div>
 <div class="pre-list">
 <p class="pu" data-c="c-ana">analytic인 점에서만 Taylor전개가 된다. analytic이 깨지는 점이 수렴반경을 정한다.</p>
 <p class="pu" data-c="c-disk">수렴영역 = 원판 $|z-z_0|&lt;R$.</p>
@@ -354,7 +362,8 @@ $$\frac{1}{1-z}=\frac{1}{(1-2i)-(z-2i)}=\frac{1}{1-2i}\cdot\frac{1}{1-\frac{z-2i
 <div class="it" data-n="4-1" data-sec="19.3" data-p="#79"><h3>Singularity와 Isolated Singularity</h3>
 <ul><li>Singularity: $f$가 analytic이 아닌 점.</li>
 <li>Isolated singularity: 그 점 둘레의 deleted neighborhood (punctured open disk) $0&lt;|z-z_0|&lt;R$에서는 $f$가 analytic.</li></ul>
-<p class="sub">예: $\frac{z}{z^2+4}$의 $z=\pm2i$는 $0&lt;|z\mp2i|&lt;1$에서 analytic이므로 isolated singularities.</p></div>
+
+<details class="eg"><summary>예</summary><p>$\frac{z}{z^2+4}$의 $z=\pm2i$는 $0&lt;|z\mp2i|&lt;1$에서 analytic이므로 isolated singularities.</p></details></div>
 <div class="it" data-n="4-2" data-sec="19.3" data-p="#80"><h3>Principal Part와 Analytic Part</h3>
 $$\begin{aligned}f(z)&=\underbrace{\cdots+\frac{a_{-2}}{(z-z_0)^2}+\frac{a_{-1}}{z-z_0}}_{\text{principal part}}+\underbrace{a_0+a_1(z-z_0)+\cdots}_{\text{analytic part}}\\ &=\sum_{k=-\infty}^{\infty}a_k(z-z_0)^k\end{aligned}$$
 <p>Principal part는 $|z-z_0|&gt;r$에서, analytic part는 $|z-z_0|&lt;R$에서 수렴 → 둘 다 수렴하는 곳이 annular domain $r&lt;|z-z_0|&lt;R$.</p></div>
@@ -370,11 +379,15 @@ $$f(z)=\sum_{k=-\infty}^{\infty}a_k(z-z_0)^k,\qquad a_k=\frac{1}{2\pi i}\oint_C\
 <table class="t"><tr><th>영역</th><th>$w$</th></tr>
 <tr><td>$0&lt;|z|&lt;1$</td><td>powers of $z$</td></tr><tr><td>$1&lt;|z|$</td><td>powers of $\frac1z$ ($\frac{1}{|z|}&lt;1$)</td></tr>
 <tr><td>$0&lt;|z-1|&lt;1$</td><td>powers of $(z-1)$</td></tr><tr><td>$1&lt;|z-1|$</td><td>powers of $\frac{1}{z-1}$</td></tr></table>
-$$0&lt;|z|&lt;1:\quad\frac{1}{z(z-1)}=-\frac1z\cdot\frac{1}{1-z}=-\frac1z-1-z-z^2-\cdots$$</div>
+<details class="eg"><summary>예</summary>
+$$0&lt;|z|&lt;1:\quad\frac{1}{z(z-1)}=-\frac1z\cdot\frac{1}{1-z}=-\frac1z-1-z-z^2-\cdots$$</details></div>
 <div class="it" data-n="4-6" data-sec="19.3" data-p="#81, #85–#87"><h3>나눠서 전개 · 대입해서 전개</h3>
-<ul><li>부분분수로 나눈 뒤 항마다 맞는 비로 따로 전개 (ex5, $1&lt;|z-2|&lt;2$: geometric series 두 개).</li>
-<li>Maclaurin series를 나눈다: $\frac{\sin z}{z^3}=\frac{1}{z^2}-\frac{1}{3!}+\frac{z^2}{5!}-\cdots$ ($0&lt;|z|$, ex1).</li>
-<li>$e^w$ 급수에 $w=\frac3z$ 대입: $e^{3/z}=1+\frac3z+\frac{3^2}{2!z^2}+\cdots$ ($0&lt;|z|$, ex6).</li></ul></div>
+<ul><li>부분분수로 나눈 뒤 항마다 맞는 비로 따로 전개.</li>
+<li>Maclaurin series를 $(z-z_0)^n$으로 나눈다.</li>
+<li>$e^w$ 같은 Maclaurin series에 $w$ 자리에 식을 대입.</li></ul>
+<details class="eg"><summary>예</summary><ul><li>ex5, $1&lt;|z-2|&lt;2$: geometric series 두 개.</li>
+<li>ex1: $\frac{\sin z}{z^3}=\frac{1}{z^2}-\frac{1}{3!}+\frac{z^2}{5!}-\cdots$ ($0&lt;|z|$).</li>
+<li>ex6: $e^{3/z}=1+\frac3z+\frac{3^2}{2!z^2}+\cdots$ ($0&lt;|z|$).</li></ul></details></div>
 <div class="pre-list">
 <p class="pu" data-c="c-ann">수렴영역이 고리. 같은 함수도 고리마다 전개가 다르다.</p>
 <p class="pu" data-c="c-key">계수 공식에서 $k=-1$이면 $a_{-1}=\frac{1}{2\pi i}\oint_C f(s)\,ds$ — 다음 단원 residue의 정의.</p>
@@ -390,20 +403,24 @@ $$0&lt;|z|&lt;1:\quad\frac{1}{z(z-1)}=-\frac1z\cdot\frac{1}{1-z}=-\frac1z-1-z-z^
 <li>nonzero 항이 유한 개: <b>pole</b>. 마지막 nonzero 계수가 $a_{-n}$이면 <b>pole of order $n$</b>, $n=1$이면 <b>simple pole</b> (only $a_{-1}$) — $\frac{a_{-n}}{(z-z_0)^n}+\cdots+\frac{a_{-1}}{z-z_0}+a_0+\cdots$</li>
 <li>nonzero 항이 무한 개: <b>essential singularity</b> — $\cdots+\frac{a_{-2}}{(z-z_0)^2}+\frac{a_{-1}}{z-z_0}+a_0+\cdots$</li></ol></div>
 <div class="it" data-n="5-2" data-sec="19.4" data-p="#89–#91"><h3>전개로 판정한 예</h3>
+<p>$z_0$ 둘레로 전개해 principal part를 보고 5-1 기준으로 판정한다.</p>
+<details class="eg"><summary>예</summary>
 <table class="t"><tr><th>$f$</th><th>전개 ($z_0$ 둘레)</th><th>판정</th></tr>
 <tr><td>$\frac{\sin z}{z}$</td><td>$1-\frac{z^2}{3!}+\frac{z^4}{5!}-\cdots$</td><td>removable</td></tr>
 <tr><td>$\frac{\sin z}{z^2}$</td><td>$\frac1z-\frac{z}{3!}+\cdots$</td><td>simple pole</td></tr>
 <tr><td>$\frac{\sin z}{z^3}$</td><td>$\frac{1}{z^2}-\frac{1}{3!}+\cdots$</td><td>pole of order 2</td></tr>
 <tr><td>$\frac{1}{(z-1)^2(z-3)}$, $z_0=1$</td><td>$-\frac{1}{2(z-1)^2}-\frac{1}{4(z-1)}-\cdots$</td><td>pole of order 2</td></tr>
-<tr><td>$e^{3/z}$</td><td>$1+\frac3z+\frac{3^2}{2!z^2}+\cdots$</td><td>essential</td></tr></table></div>
+<tr><td>$e^{3/z}$</td><td>$1+\frac3z+\frac{3^2}{2!z^2}+\cdots$</td><td>essential</td></tr></table></details></div>
 <div class="it" data-n="5-3" data-sec="19.4" data-p="#91–#92"><h3>Zeros와 Zero of Order $n$</h3>
 <p>$f(z_0)=0$이면 zero. Analytic $f$가 $z_0$에서 zero of order $n$:</p>
 $$f(z_0)=f'(z_0)=\cdots=f^{(n-1)}(z_0)=0,\quad f^{(n)}(z_0)\ne0$$
-<p>Taylor series로 보면 $f(z)=(z-z_0)^n\left[a_n+a_{n+1}(z-z_0)+\cdots\right]$, $a_n\ne0$. 예: $(z-5)^3$은 $f'''(5)=6\ne0$ → order 3. $z\sin z^2=z^3\left[1-\frac{z^4}{3!}+\cdots\right]$ → order 3.</p></div>
+<p>Taylor series로 보면 $f(z)=(z-z_0)^n\left[a_n+a_{n+1}(z-z_0)+\cdots\right]$, $a_n\ne0$.</p>
+<details class="eg"><summary>예</summary><p>$(z-5)^3$은 $f'''(5)=6\ne0$ → order 3. $z\sin z^2=z^3\left[1-\frac{z^4}{3!}+\cdots\right]$ → order 3.</p></details></div>
 <div class="it" data-n="5-4" data-sec="19.4" data-p="#92–#93"><h3>Thm 19.4.1 Pole of Order $n$</h3>
 <p>$f$, $g$ analytic at $z_0$, $f$ has a zero of order $n$ at $z_0$, $g(z_0)\ne0$ 이면</p>
 $$F(z)=\frac{g(z)}{f(z)}\ \text{has a pole of order }n\text{ at }z_0$$
-<p>ex4: $\frac{2z+5}{(z-1)(z+5)(z-2)^4}$ → simple poles $1,-5$, pole of order 4 at $2$. $\frac{1}{z\sin z^2}$ → pole of order 3 at $0$. Note: pole에 다가가면 $|f(z)|\to\infty$.</p></div>
+<p>Note: pole에 다가가면 $|f(z)|\to\infty$.</p>
+<details class="eg"><summary>예</summary><p>ex4: $\frac{2z+5}{(z-1)(z+5)(z-2)^4}$ → simple poles $1,-5$, pole of order 4 at $2$. $\frac{1}{z\sin z^2}$ → pole of order 3 at $0$.</p></details></div>
 <div class="pre-list">
 <p class="pu" data-c="c-ana">isolated singularity = 그 점에서는 analytic이 아니지만 둘레 punctured disk에서는 analytic인 점.</p>
 <p class="pu" data-c="c-ann">분류는 punctured disk $0&lt;|z-z_0|&lt;R$에서의 Laurent 전개로 한다.</p>
@@ -420,20 +437,22 @@ $$F(z)=\frac{g(z)}{f(z)}\ \text{has a pole of order }n\text{ at }z_0$$
 $$\mathrm{Res}(f(z),z_0)=a_{-1}$$
 <p class="sub">강의노트 #94 이 쪽에 "기말고사 출제" 표시가 있다.</p></div>
 <div class="it" data-n="6-2" data-sec="19.5" data-p="#95, #100"><h3>방법 1: Laurent series에서 바로 읽기</h3>
-<ul><li>ex1 (b) $e^{3/z}=1+\frac3z+\cdots$ → $\mathrm{Res}(e^{3/z},0)=3$. Essential singularity는 공식이 없어서 이 방법만 된다.</li>
+<p>$z_0$ 둘레로 전개해 $\frac{1}{z-z_0}$의 계수를 읽는다. Essential singularity는 공식이 없어서 이 방법만 된다.</p>
+<details class="eg"><summary>예</summary><ul><li>ex1 (b) $e^{3/z}=1+\frac3z+\cdots$ → $\mathrm{Res}(e^{3/z},0)=3$.</li>
 <li>Extra① $ze^{1/z}=z+1+\frac{1}{2!\,z}+\cdots$ → $\mathrm{Res}=\frac12$.</li>
-<li>Extra③ $\frac{1}{(2-z)^3}=-\frac{1}{(z-2)^3}$ → $\frac{1}{z-2}$ 항이 없으니 $\mathrm{Res}=0$.</li></ul></div>
+<li>Extra③ $\frac{1}{(2-z)^3}=-\frac{1}{(z-2)^3}$ → $\frac{1}{z-2}$ 항이 없으니 $\mathrm{Res}=0$.</li></ul></details></div>
 <div class="it" data-n="6-3" data-sec="19.5" data-p="#96"><h3>Thm 19.5.1 Residue at a Simple Pole</h3>
 $$\mathrm{Res}(f(z),z_0)=\lim_{z\to z_0}(z-z_0)f(z)$$</div>
 <div class="it" data-n="6-4" data-sec="19.5" data-p="#96–#97"><h3>Thm 19.5.2 Residue at a Pole of Order $n$</h3>
 $$\mathrm{Res}(f(z),z_0)=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}\left[(z-z_0)^nf(z)\right]$$
-<p>증명: $(z-z_0)^nf(z)$를 $n-1$번 미분하면 $a_{-1}$ 항만 상수 $(n-1)!\,a_{-1}$로 남는다. ex2 $\frac{1}{(z-1)^2(z-3)}$: $z=3$ simple pole → $\frac14$, $z=1$ order 2 → $\frac{d}{dz}\frac{1}{z-3}\big|_{1}=-\frac14$.</p></div>
+
+<details class="eg"><summary>예</summary><p>ex2 $\frac{1}{(z-1)^2(z-3)}$: $z=3$ simple pole → $\frac14$, $z=1$ order 2 → $\frac{d}{dz}\frac{1}{z-3}\big|_{1}=-\frac14$.</p></details></div>
 <div class="it" data-n="6-5" data-sec="19.5" data-p="#98–#101"><h3>Alternative Form (simple pole, $f=g/h$)</h3>
 <p>$g$, $h$ analytic at $z_0$, $g(z_0)\ne0$, $h$ has a zero of order 1 at $z_0$ 이면</p>
 $$\mathrm{Res}(f(z),z_0)=\frac{g(z_0)}{h'(z_0)}$$
-<ul><li>ex3 $\frac{1}{z^4+1}$: 극 $e^{i\pi/4},e^{3i\pi/4},e^{5i\pi/4},e^{7i\pi/4}$, $\mathrm{Res}=\frac{1}{4z_k^3}$.</li>
+<details class="eg"><summary>예</summary><ul><li>ex3 $\frac{1}{z^4+1}$: 극 $e^{i\pi/4},e^{3i\pi/4},e^{5i\pi/4},e^{7i\pi/4}$, $\mathrm{Res}=\frac{1}{4z_k^3}$.</li>
 <li>Extra② $\frac{z^2}{1+z}$ at $-1$: $\frac{(-1)^2}{1}=1$.</li>
-<li>Extra④ $\cot\pi z=\frac{\cos\pi z}{\sin\pi z}$ at $z=n$: $\frac{\cos n\pi}{\pi\cos n\pi}=\frac1\pi$.</li></ul></div>
+<li>Extra④ $\cot\pi z=\frac{\cos\pi z}{\sin\pi z}$ at $z=n$: $\frac{\cos n\pi}{\pi\cos n\pi}=\frac1\pi$.</li></ul></details></div>
 <div class="it" data-n="6-6" data-sec="19.5" data-p="#94–#101"><h3>어느 방법을 쓸까 (정리)</h3>
 <ol><li>먼저 극의 종류를 정한다 (5번 주제).</li>
 <li>simple pole → Thm 19.5.1, 또는 분모 미분이 쉬우면 alternative form.</li>
@@ -453,23 +472,20 @@ $$\mathrm{Res}(f(z),z_0)=\frac{g(z_0)}{h'(z_0)}$$
 <div class="it" data-n="7-1" data-sec="19.5" data-p="#102"><h3>Thm 19.5.3 Cauchy's Residue Theorem</h3>
 <p>$D$: simply connected domain, $C$: $D$ 안의 simple closed contour. $f$가 $C$ 안의 유한 개 점 $z_1,\dots,z_n$을 빼고 within and on $C$에서 analytic 이면</p>
 $$\oint_C f(z)\,dz=2\pi i\sum_{k=1}^{n}\mathrm{Res}(f(z),z_k)$$</div>
-<div class="it" data-n="7-2" data-sec="19.5" data-p="#102–#103"><h3>증명 흐름</h3>
-<ol><li>각 $z_k$ 둘레에 서로 겹치지 않는 (mutually disjoint) 작은 원 $C_k$.</li>
-<li>Laurent's Thm의 $a_k$ 공식에서 $k=-1$: $\oint_{C_k}f\,dz=2\pi i\,a_{-1}=2\pi i\,\mathrm{Res}(f(z),z_k)$.</li>
-<li>Thm 18.2.2 (Cauchy–Goursat Thm for multiply connected domain): $\oint_C f\,dz=\sum_k\oint_{C_k}f\,dz$.</li></ol></div>
-<div class="it" data-n="7-3" data-sec="19.5" data-p="#104–#108"><h3>푸는 순서</h3>
+<div class="it" data-n="7-2" data-sec="19.5" data-p="#104–#108"><h3>푸는 순서</h3>
 <ol><li>분모를 인수분해해 singularity 위치를 찾는다.</li>
 <li>$C$ 안에 드는 것만 고른다 (원 $|z-a|=\rho$면 $|z_k-a|&lt;\rho$).</li>
 <li>각각 차수를 정하고 residue를 구한다 (6번 주제).</li>
 <li>$2\pi i\times$(합).</li></ol>
-<ul><li>ex4 $\frac{1}{(z-1)^2(z-3)}$: 1, 3 둘 다 안이면 $2\pi i(-\frac14+\frac14)=0$, 1만 안이면 $-\frac{\pi}{2}i$.</li>
+<details class="eg"><summary>예</summary><ul><li>ex4 $\frac{1}{(z-1)^2(z-3)}$: 1, 3 둘 다 안이면 $2\pi i(-\frac14+\frac14)=0$, 1만 안이면 $-\frac{\pi}{2}i$.</li>
 <li>ex5 $\frac{2z+6}{z^2+4}$, $|z-i|=2$: $2i$만 안 → $\pi(3+2i)$.</li>
 <li>ex7 $\tan z$, $|z|=2$: $\pm\frac{\pi}{2}$, 각 residue $-1$ → $-4\pi i$.</li>
-<li>ex8 $e^{3/z}$, $|z|=1$: $2\pi i\cdot3=6\pi i$.</li></ul></div>
-<div class="it" data-n="7-4" data-sec="19.5" data-p="#109"><h3>CIF와 같은 답 (Ex2 in Ch 18.4)</h3>
-$$\begin{gathered}\oint_{|z-2i|=4}\frac{z}{z^2+9}dz:\quad \text{(M1) CIF: }2\pi i\cdot\frac{3i}{6i}=\pi i,\\ \text{(M2) Res}(f,3i)=\frac{3i}{2\cdot3i}=\frac12\Rightarrow2\pi i\cdot\frac12=\pi i\end{gathered}$$</div>
+<li>ex8 $e^{3/z}$, $|z|=1$: $2\pi i\cdot3=6\pi i$.</li></ul></details></div>
+<div class="it" data-n="7-3" data-sec="19.5" data-p="#109"><h3>CIF와 같은 답 (Ex2 in Ch 18.4)</h3>
+<p>CIF로 풀리는 적분은 residue theorem으로도 같은 답이 나온다.</p>
+<details class="eg"><summary>예</summary>
+$$\begin{gathered}\oint_{|z-2i|=4}\frac{z}{z^2+9}dz:\quad \text{(M1) CIF: }2\pi i\cdot\frac{3i}{6i}=\pi i,\\ \text{(M2) Res}(f,3i)=\frac{3i}{2\cdot3i}=\frac12\Rightarrow2\pi i\cdot\frac12=\pi i\end{gathered}$$</details></div>
 <div class="pre-list">
-<p class="pu" data-c="c-multi">residue theorem 증명이 Thm 18.2.2를 그대로 인용(#103): 큰 경로 = 극마다 작은 원의 합.</p>
 <p class="pu" data-c="c-cg">#103의 Thm 18.2.2 = Cauchy–Goursat Thm for multiply connected domain.</p>
 <p class="pu" data-c="c-key">각 작은 원에서 $\oint_{C_k}f\,dz=2\pi i\,\mathrm{Res}(f,z_k)$ ($z_k$ 기준 Laurent 전개의 $a_{-1}$, #103 ①).</p>
 <p class="pu" data-c="c-zero">$\oint_{|z|=2}\tan z\,dz$: 내부 극은 $\pm\pi/2$뿐($3\pi/2&gt;2$), 각 residue $\frac{\sin z}{-\sin z}=-1$ → $2\pi i(-1-1)=-4\pi i$ (교재 19.5 Ex7).</p>
@@ -496,11 +512,14 @@ $$\begin{gathered}\int_0^{2\pi}F(\cos\theta,\sin\theta)\,d\theta=\oint_C F\!\lef
 <text x="20" y="40" class="b">|z| = 1</text>
 </svg><figcaption>$z=e^{i\theta}$: $\theta$가 $0\to2\pi$이면 $z$는 $|z|=1$을 반시계로 한 바퀴, $d\theta=\frac{dz}{iz}$</figcaption></figure></div></div>
 <div class="it" data-n="8-3" data-sec="19.6" data-p="#111"><h3>ex1 흐름: $|z|&lt;1$ 안의 극만</h3>
+<p>치환한 뒤에는 unit circle 안($|z|&lt;1$)의 극의 residue만 더한다.</p>
+<details class="eg"><summary>예</summary>
 $$\begin{aligned}\int_0^{2\pi}\frac{d\theta}{(2+\cos\theta)^2}&=\frac4i\oint_C\frac{z}{(z^2+4z+1)^2}dz\\ &=\frac4i\oint_C\frac{z}{(z-z_0)^2(z-z_1)^2}dz\end{aligned}$$
-<p>$z_0=-2-\sqrt3$ (밖), $z_1=-2+\sqrt3$ (안, pole of order 2). Thm 19.5.2로 $\mathrm{Res}(f,z_1)=\frac{1}{6\sqrt3}$ → $\frac4i\cdot2\pi i\cdot\frac{1}{6\sqrt3}$.</p></div>
+<p>$z_0=-2-\sqrt3$ (밖), $z_1=-2+\sqrt3$ (안, pole of order 2). Thm 19.5.2로 $\mathrm{Res}(f,z_1)=\frac{1}{6\sqrt3}$ → $\frac4i\cdot2\pi i\cdot\frac{1}{6\sqrt3}$.</p></details></div>
 <div class="it" data-n="8-4" data-sec="19.6" data-p="#112"><h3>$\int_0^{\pi}$이면 (Extra Problem)</h3>
 <p>피적분함수가 even이면 $\int_0^\pi=\frac12\int_{-\pi}^{\pi}$로 한 바퀴를 만든 뒤 같은 치환.</p>
-$$\begin{aligned}\int_0^\pi\frac{d\theta}{5+4\cos\theta}&=\frac12\oint_C\frac{1}{iz}\cdot\frac{dz}{5+2z+\frac2z}\\ &=\frac{1}{4i}\oint_C\frac{dz}{(z+\frac12)(z+2)}\\ &=\frac{\pi}{3}\end{aligned}$$</div>
+<details class="eg"><summary>예</summary>
+$$\begin{aligned}\int_0^\pi\frac{d\theta}{5+4\cos\theta}&=\frac12\oint_C\frac{1}{iz}\cdot\frac{dz}{5+2z+\frac2z}\\ &=\frac{1}{4i}\oint_C\frac{dz}{(z+\frac12)(z+2)}\\ &=\frac{\pi}{3}\end{aligned}$$</details></div>
 <div class="pre-list">
 <p class="pu" data-c="c-trig">삼각적분 치환 $\cos\theta=\frac{z+z^{-1}}{2}$, $d\theta=\frac{dz}{iz}$, 경로 $|z|=1$ (#111 ex1).</p>
 <p class="pu" data-c="c-exp">$z=e^{i\theta}$이면 $dz=ie^{i\theta}d\theta=iz\,d\theta$ (#110).</p>
@@ -508,7 +527,8 @@ $$\begin{aligned}\int_0^\pi\frac{d\theta}{5+4\cos\theta}&=\frac12\oint_C\frac{1}
 <article class="tp" data-t="9" data-title="Integrals of ∫f(x)dx on (−∞, ∞)" data-ko="improper integral과 Cauchy principal value" data-pages="#113–#116" data-ex="19.6-ex2 19.6-ex3">
 <div class="it" data-n="9-1" data-sec="19.6" data-p="#113"><h3>Improper Integral과 Cauchy Principal Value (CPV)</h3>
 $$\begin{gathered}\int_{-\infty}^{\infty}f(x)\,dx=\lim_{r\to\infty}\int_{-r}^{0}f\,dx+\lim_{R\to\infty}\int_{0}^{R}f\,dx\\ \mathrm{P.V.}\int_{-\infty}^{\infty}f(x)\,dx=\lim_{R\to\infty}\int_{-R}^{R}f\,dx\end{gathered}$$
-<p>두 극한이 모두 있어야 improper integral이 converge. Improper integral exist $\Rightarrow$ CPV exist, 역은 아니다: $\int x\,dx$는 CPV $=\lim\left[\frac{R^2}{2}-\frac{(-R)^2}{2}\right]=0$이지만 improper integral은 없다.</p></div>
+<p>두 극한이 모두 있어야 improper integral이 converge. Improper integral exist $\Rightarrow$ CPV exist, 역은 아니다.</p>
+<details class="eg"><summary>예</summary><p>$\int x\,dx$는 CPV $=\lim\left[\frac{R^2}{2}-\frac{(-R)^2}{2}\right]=0$이지만 improper integral은 없다.</p></details></div>
 <div class="it" data-n="9-2" data-sec="19.6" data-p="#114"><h3>Method for evaluating P.V.$\int_{-\infty}^{\infty}f(x)dx$, $f=\frac{P}{Q}$</h3>
 <ol class="i"><li>$x\to z$.</li><li>닫힌 경로 $C=C_R\cup[-R,R]$: semicircle $C_R$이 upper half plane의 모든 pole을 감싸게.</li>
 <li>Residue Thm: $\int_{C_R}f\,dz+\int_{-R}^{R}f\,dx=2\pi i\sum\mathrm{Res}(f(z),z_k)$.</li><li>$\lim_{R\to\infty}\int_{C_R}f\,dz=0$을 보인다.</li></ol>
@@ -526,15 +546,16 @@ $$\Rightarrow\ \mathrm{P.V.}\int_{-\infty}^{\infty}f(x)\,dx=2\pi i\sum_{\text{up
 </svg><figcaption>$C=C_R\cup[-R,R]$: $R$을 키워 상반평면의 극을 모두 감싼다. $R\to\infty$이면 $\int_{C_R}f\,dz\to0$ (Thm 19.6.1)</figcaption></figure></div></div>
 <div class="it" data-n="9-3" data-sec="19.6" data-p="#116"><h3>Thm 19.6.1 Behavior of Integral as $R\to\infty$</h3>
 <p>$f=\frac{P}{Q}$, $\deg P=n$, $\deg Q=m\ge n+2$, $C_R: z=Re^{i\theta}$, $0\le\theta\le\pi$ 이면 $\displaystyle\int_{C_R}f(z)\,dz\to0$ as $R\to\infty$. 조건이 맞으면 step (iv)를 건너뛴다.</p>
-<p class="sub">Ex3 $\frac{1}{x^4+1}$: $\deg P=0$, $\deg Q=4$. upper half plane의 $e^{i\pi/4}$, $e^{3i\pi/4}$만 넣어 $\frac{\pi}{\sqrt2}$.</p></div>
+
+<details class="eg"><summary>예</summary><p>Ex3 $\frac{1}{x^4+1}$: $\deg P=0$, $\deg Q=4$. upper half plane의 $e^{i\pi/4}$, $e^{3i\pi/4}$만 넣어 $\frac{\pi}{\sqrt2}$.</p></details></div>
 <div class="it" data-n="9-4" data-sec="19.6" data-p="#115"><h3>Step (iv)를 직접 보이기 (ML)</h3>
-<p>ex2 $\frac{1}{(x^2+1)(x^2+9)}$: $|z|=R$에서 역삼각부등식으로 분모의 하계를 잡는다.</p>
+<p>$|z|=R$에서 역삼각부등식으로 분모의 하계를 잡고 ML inequality로 $\int_{C_R}\to0$을 보인다.</p>
+<details class="eg"><summary>예</summary><p>ex2 $\frac{1}{(x^2+1)(x^2+9)}$:</p>
 $$|(z^2+1)(z^2+9)|\ge(R^2-1)(R^2-9)\ \Rightarrow\ \left|\int_{C_R}\right|\le\frac{\pi R}{(R^2-1)(R^2-9)}\to0$$
-<p>답: $2\pi i\left[\frac{1}{16i}-\frac{1}{48i}\right]=\frac{\pi}{12}$.</p></div>
+<p>답: $2\pi i\left[\frac{1}{16i}-\frac{1}{48i}\right]=\frac{\pi}{12}$.</p></details></div>
 <div class="pre-list">
 <p class="pu" data-c="c-root">분모 근 중 upper half-plane($\mathrm{Im}\,z_k&gt;0$)에 있는 극만 residue에 넣는다.</p>
 <p class="pu" data-c="c-polar">큰 반원 $z=Re^{i\theta}$, 작은 반원 $z=c+re^{i\theta}$, $0\le\theta\le\pi$ (Thm 19.6.3).</p>
-<p class="pu" data-c="c-ml">큰 반원 적분 → 0 ($R\to\infty$). 작은 반원 정리 증명에서 나머지 항 $|I_2|\le\pi rM\to0$ ($r\to0$).</p>
 <p class="pu" data-c="c-tri">반원 위 분모의 하계를 역삼각부등식으로 잡아 $M$을 만든다.</p>
 </div></article>
 
@@ -547,12 +568,12 @@ $$\int_{-\infty}^{\infty}f(x)e^{i\alpha x}dx=\int_{-\infty}^{\infty}f(x)\cos\alp
 $$\int_{C_R}\frac{P(z)}{Q(z)}e^{i\alpha z}dz\to0\quad\text{as }R\to\infty$$
 <p class="sub">Thm 19.6.1보다 조건이 한 차수 약하다 ($n+1$).</p></div>
 <div class="it" data-n="10-3" data-sec="19.6" data-p="#118"><h3>ex4 흐름: $\int_0^{\infty}\frac{x\sin x}{x^2+9}dx$</h3>
-<p>even function이라 $\frac12\int_{-\infty}^{\infty}$. $\oint_C\frac{z}{z^2+9}e^{iz}dz$ ($\alpha=1$), upper half plane pole $3i$, alternative form으로 $\mathrm{Res}=\frac{ze^{iz}}{2z}\Big|_{3i}=\frac{e^{-3}}{2}$.</p>
-$$\begin{aligned}\mathrm{P.V.}\int_{-\infty}^{\infty}\frac{xe^{ix}}{x^2+9}dx&=2\pi i\cdot\frac{e^{-3}}{2}\\ &=\frac{\pi i}{e^3}\ \Rightarrow\ \int_0^\infty\frac{x\sin x}{x^2+9}dx\\ &=\frac{\pi}{2e^3}\end{aligned}$$</div>
+<p>$\int_0^\infty$는 even function이면 $\frac12\int_{-\infty}^{\infty}$로 바꾸고, $e^{i\alpha z}$로 푼 뒤 허수부(sin)를 고른다.</p>
+<details class="eg"><summary>예</summary><p>even function이라 $\frac12\int_{-\infty}^{\infty}$. $\oint_C\frac{z}{z^2+9}e^{iz}dz$ ($\alpha=1$), upper half plane pole $3i$, alternative form으로 $\mathrm{Res}=\frac{ze^{iz}}{2z}\Big|_{3i}=\frac{e^{-3}}{2}$.</p>
+$$\begin{aligned}\mathrm{P.V.}\int_{-\infty}^{\infty}\frac{xe^{ix}}{x^2+9}dx&=2\pi i\cdot\frac{e^{-3}}{2}\\ &=\frac{\pi i}{e^3}\ \Rightarrow\ \int_0^\infty\frac{x\sin x}{x^2+9}dx\\ &=\frac{\pi}{2e^3}\end{aligned}$$</details></div>
 <div class="it" data-n="10-4" data-sec="19.6" data-p="#119–#120"><h3>Indented Contours · Thm 19.6.3 Behavior of Integral as $r\to0$</h3>
 <p>$f$가 실축 위 $z=c$에 simple pole을 가지면 작은 반원으로 피해 간다. $C_r: z=c+re^{i\theta}$, $0\le\theta\le\pi$ 이면</p>
 $$\lim_{r\to0}\int_{C_r}f(z)\,dz=\pi i\,\mathrm{Res}(f(z),c)$$
-<p>증명: $f=\frac{a_{-1}}{z-c}+g(z)$ → $I_1=a_{-1}\int_0^\pi i\,d\theta=\pi i\,a_{-1}$, $|I_2|\le\pi rM\to0$.</p>
 <div class="fig"><figure><svg viewBox="0 0 260 200" role="img" aria-label="실축 위 단순극 c를 작은 반원 -C_r로 피해 가는 경로">
 <line class="ax" x1="12" y1="140" x2="250" y2="140"/><line class="ax" x1="130" y1="195" x2="130" y2="18"/>
 <path class="c1" d="M225,140 A95,95 0 0 0 35,140"/>
@@ -570,11 +591,11 @@ $$\lim_{r\to0}\int_{C_r}f(z)\,dz=\pi i\,\mathrm{Res}(f(z),c)$$
 <div class="it" data-n="10-5" data-sec="19.6" data-p="#121–#122"><h3>합쳐서 쓰기 (ex5, Extra)</h3>
 <p>$C=C_R\cup[-R,-r]\cup(-C_r)\cup[r,R]$, $R\to\infty$, $r\to0$. 경로에서는 $-C_r$ 방향이라 $\pi i\,\mathrm{Res}$를 뺀다.</p>
 $$\mathrm{P.V.}\int_{-\infty}^{\infty}f(x)e^{ix}dx-\pi i\,\mathrm{Res}(f(z)e^{iz},c)=2\pi i\sum_{\text{upper}}\mathrm{Res}(f(z)e^{iz},z_k)$$
-<p class="sub">Extra: $\mathrm{P.V.}\int_0^{\infty}\frac{\sin x}{x(x^2+1)}dx=\frac{\pi}{2}(1-e^{-1})$.</p></div>
+
+<details class="eg"><summary>예</summary><p>Extra: $\mathrm{P.V.}\int_0^{\infty}\frac{\sin x}{x(x^2+1)}dx=\frac{\pi}{2}(1-e^{-1})$.</p></details></div>
 <div class="pre-list">
 <p class="pu" data-c="c-exp">$\cos x,\sin x$ 대신 $e^{iz}$를 쓰는 이유: upper half-plane($y\ge0$)에서 $|e^{iz}|=e^{-y}\le1$인 반면 $|\cos z|^2=\cos^2x+\sinh^2y$는 $y\to\infty$에서 무한히 커진다.</p>
 <p class="pu" data-c="c-polar">작은 반원 $C_r: z=c+re^{i\theta}$, $dz=ire^{i\theta}d\theta$ (#120).</p>
-<p class="pu" data-c="c-ml">Thm 19.6.3 증명: $g$가 $c$에서 analytic이라 $|g|\le M$, $|I_2|\le\pi rM\to0$ (#120).</p>
 </div></article>
 
 <article class="tp" data-t="11" data-title="Mappings and Conformal Mappings" data-ko="mapping·conformal mapping" data-pages="#123–#126" data-ex="">
@@ -592,8 +613,7 @@ $$\mathrm{P.V.}\int_{-\infty}^{\infty}f(x)e^{ix}dx-\pi i\,\mathrm{Res}(f(z)e^{iz
 <p>$w=f(z)$ is called <b>conformal at $z_0$</b> when $f$가 $z_0$에서 만나는 $D$ 안의 임의의 두 곡선 사이 각을 보존할 때.</p>
 $$\begin{gathered}\theta=\cos^{-1}\left(\frac{|z_1'|^2+|z_2'|^2-|z_1'-z_2'|^2}{2|z_1'||z_2'|}\right),\\ \phi=\cos^{-1}\left(\frac{|w_1'|^2+|w_2'|^2-|w_1'-w_2'|^2}{2|w_1'||w_2'|}\right)\end{gathered}$$</div>
 <div class="it" data-n="11-5" data-sec="20.2" data-p="#126"><h3>Thm 20.2.1 Conformal Mapping</h3>
-<p>If $f(z)$ is analytic in $D$ and $f'(z_0)\ne0$, then $f$ is conformal at $z=z_0$.</p>
-<p>증명: chain rule $w'=f'(z(t))z'(t)$ → $w_1'=f'(z_0)z_1'$, $w_2'=f'(z_0)z_2'$. $\phi$ 식에서 $|f'(z_0)|^2$가 약분되어 $\phi=\theta$.</p></div>
+<p>If $f(z)$ is analytic in $D$ and $f'(z_0)\ne0$, then $f$ is conformal at $z=z_0$.</p></div>
 <div class="it" data-n="11-6" data-sec="20.2" data-p="교재"><h3>교재 20.2: Dirichlet problem (참고)</h3>
 <p>① conformal mapping $w=f(z)$로 $R\to R'$ ② 경계조건 옮기기 ③ $R'$에서 harmonic function $U$ ④ $u(x,y)=U(f(z))$.</p>
 <p class="sub">강의노트는 #126 Thm 20.2.1까지만 확인. 이 항목은 이전 페이지에 있던 교재 내용.</p></div>
@@ -602,10 +622,7 @@ $$\begin{gathered}\theta=\cos^{-1}\left(\frac{|z_1'|^2+|z_2'|^2-|z_1'-z_2'|^2}{2
 <p class="pu" data-c="c-polar">$a=|a|e^{i\alpha}$를 곱하면 $\alpha$ 회전·$|a|$배 확대, $+b$는 평행이동.</p>
 <p class="pu" data-c="c-disk">원·원판·반평면 같은 영역의 상을 구하는 것이 기본 문제.</p>
 <p class="pu" data-c="c-cr">conformal의 충분조건 = analytic성 + $f'(z_0)\ne0$ (역은 아님). 예: $e^z$는 어디서나, $z^2$는 $0$ 제외(교재 Ex1).</p>
-<p class="pu" data-c="c-param">증명: $z(t_0)=z_0$인 곡선의 접선벡터가 $w'(t_0)=f'(z_0)\,z'(t_0)$로 변함(연쇄법칙) → 모든 접선이 같은 각 $\mathrm{Arg}\,f'(z_0)$만큼 회전.</p>
 <p class="pu" data-c="c-conj">두 접선 사이 각을 $|z_1'-z_2'|^2=|z_1'|^2+|z_2'|^2-2|z_1'||z_2'|\cos\theta$로 구함(#125).</p>
-<p class="pu" data-c="c-harm">Thm 20.2.2 증명이 "analytic function의 실수부는 harmonic function"(교재 Thm 17.5.3)를 쓴다.</p>
-<p class="pu" data-c="c-anti">같은 증명에서 harmonicconjugate 존재를 Thm 18.3.3(antiderivative 존재)으로 보인다.</p>
 <p class="pu" data-c="c-ln">$U=\frac1\pi\mathrm{Arg}\,w$는 $\frac1\pi\mathrm{Ln}\,w$의 허수부라 harmonic function(교재 Ex6).</p>
 <p class="pu" data-c="c-trig">교재 20.2 Ex6: $f(z)=\sin z$가 반무한 띠 $-\frac{\pi}{2}&lt;x&lt;\frac{\pi}{2},\ y&gt;0$를 upper half-plane으로 보낸다.</p>
 </div></article>
@@ -617,17 +634,14 @@ $$T(z)=\frac{az+b}{cz+d},\qquad a,b,c,d\ \text{complex constants},\ ad-bc\ne0$$
 <div class="it" data-n="12-2" data-sec="20.3" data-p="#127"><h3>Pole과 $\infty$</h3>
 <p>$c\ne0$이면 $z_0=-\frac dc$가 simple pole.</p>
 $$\begin{gathered}\lim_{z\to z_0}|T(z)|=\infty\Rightarrow T(z_0)=\infty,\\ \lim_{|z|\to\infty}\frac{a+\frac bz}{c+\frac dz}=\frac ac\Rightarrow T(\infty)=\frac ac\end{gathered}$$</div>
-<div class="it" data-n="12-3" data-sec="20.3" data-p="#128"><h3>Circle-Preserving Property: 쪼개서 보기</h3>
-<p>$c=0$: $T(z)=Az+B$ (rotation, magnification, translation) → circle은 circle로.</p>
-$$\begin{gathered}c\ne0:\quad w=\frac{bc-ad}{c}\cdot\frac{1}{cz+d}+\frac ac,\\ z_1=cz+d,\ \ z_2=\frac{1}{z_1}\ (\text{one inversion}),\ \ w=Az_2+B\end{gathered}$$
-<p>반전 $w=\frac1z$는 $|z-z_1|=r$을 $|w-w_1|=r|w_1||w-0|$로 보낸다. $|w-w_1|=\lambda|w-w_2|$ 꼴에서 $\lambda=1$이면 line, $\lambda\ne1$이면 circle. $\lambda=1$ ⇔ $r=|z_1|$ ⇔ 원래 원이 원점(반전의 pole)을 지남 → image는 line.</p></div>
-<div class="it" data-n="12-4" data-sec="20.3" data-p="#129–#130"><h3>Thm 20.3.1 Circle-Preserving Property</h3>
+<div class="it" data-n="12-3" data-sec="20.3" data-p="#129–#130"><h3>Thm 20.3.1 Circle-Preserving Property</h3>
 <ol><li>A LFT maps a circle in the z-plane to either a line or a circle in the w-plane.</li>
 <li>The image is a line iff the original circle passes through a pole of the LFT.</li></ol>
-<p>ex2 $T=\frac{z+2}{z-1}$ (pole 1): $|z|=1$은 1을 지나 line $u=-\frac12$, $|z|=2$는 circle $|w-2|=2$. 내부의 image는 한 점 $T(0)=-2$로 어느 쪽인지 정한다. 계수가 실수면 $\overline{T(z)}=T(\bar z)$라 image가 u-axis 대칭.</p></div>
-<div class="it" data-n="12-5" data-sec="20.3" data-p="#131"><h3>Matrix Method</h3>
+<p>원 내부의 image는 한 점의 image로 어느 쪽인지 정한다. 계수가 실수면 $\overline{T(z)}=T(\bar z)$라 image가 u-axis 대칭.</p>
+<details class="eg"><summary>예</summary><p>ex2 $T=\frac{z+2}{z-1}$ (pole 1): $|z|=1$은 1을 지나 line $u=-\frac12$, $|z|=2$는 circle $|w-2|=2$. 내부는 $T(0)=-2$로 판정.</p></details></div>
+<div class="it" data-n="12-4" data-sec="20.3" data-p="#131"><h3>Matrix Method</h3>
 $$T(z)=\frac{az+b}{cz+d}\ \leftrightarrow\ A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix},\qquad T_2(T_1(z))\ \leftrightarrow\ A_2A_1,\qquad T^{-1}(w)=\frac{dw-b}{-cw+a}\ \leftrightarrow\ \mathrm{adj}\,A=\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}$$</div>
-<div class="it" data-n="12-6" data-sec="20.3" data-p="#132–#134"><h3>Triples to Triples (cross-ratio)</h3>
+<div class="it" data-n="12-5" data-sec="20.3" data-p="#132–#134"><h3>Triples to Triples (cross-ratio)</h3>
 <p>$T(z)=\frac{z-z_1}{z-z_3}\cdot\frac{z_2-z_3}{z_2-z_1}$: zero at $z_1$, pole at $z_3$, $T(z_2)=1$, 즉 $(z_1,z_2,z_3)\mapsto(0,1,\infty)$. $S(w)$도 같은 꼴이면 $w=S^{-1}(T(z))$ ⇔ $S(w)=T(z)$:</p>
 $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{z_2-z_3}{z_2-z_1}$$
 <p>두 방법: ① matrix method로 $S^{-1}(T(z))$ (adjoint matrix) ② 위 식을 $w$에 대해 푼다. Note: $z_k=\infty$이면 $z_k$가 든 인수를 1로 바꾼다 (#134).</p></div>
@@ -642,15 +656,15 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 
 </div>
 <div id="src-secs">
-<div class="sx" data-sec="18.4"><p class="pu" data-c="c-def">CIF 증명 첫 줄: 경로 $C$를 $z_0$ 둘레 작은 원 $C_1$로 바꾼다(교재 18.4 식 (2)).</p><p class="pu" data-c="c-key">$f(z)=f(z_0)+[f(z)-f(z_0)]$로 쪼개면 앞 항이 $f(z_0)\oint_{C_1}\frac{dz}{z-z_0}=2\pi i f(z_0)$ (교재 식 (3)–(4)).</p><p class="pu" data-c="c-lim">$f$가 $z_0$에서 연속 → 임의의 $\varepsilon&gt;0$에 대해 $\delta&gt;0$가 있어 $|z-z_0|&lt;\delta$이면 $|f(z)-f(z_0)|&lt;\varepsilon$.</p><p class="pu" data-c="c-ml">남은 적분 $\oint_{C_1}\frac{f(z)-f(z_0)}{z-z_0}dz$를 반지름 $\delta/2$ 원에서 ML로 $\le\frac{\varepsilon}{\delta/2}\cdot2\pi\frac{\delta}{2}=2\pi\varepsilon$. $\varepsilon$이 임의이므로 이 적분 $=0$.</p><p class="pu" data-c="c-multi">경로 안에 분모 근이 여럿이면 각 점 둘레 원으로 나눠 따로 CIF 적용.</p><p class="pu" data-c="c-ana">결론 "analytic function은 무한 번 미분가능"의 전제가 analytic성.</p><p class="pu" data-c="c-tri">대수학 기본정리 증명: $|z|\to\infty$에서 $|1/P(z)|\to0$을 보일 때 $|P(z)|$의 하계를 역삼각부등식으로 잡는다(교재 18.4).</p></div>
+<div class="sx" data-sec="18.4"><p class="pu" data-c="c-key">$f(z)=f(z_0)+[f(z)-f(z_0)]$로 쪼개면 앞 항이 $f(z_0)\oint_{C_1}\frac{dz}{z-z_0}=2\pi i f(z_0)$ (교재 식 (3)–(4)).</p><p class="pu" data-c="c-lim">$f$가 $z_0$에서 연속 → 임의의 $\varepsilon&gt;0$에 대해 $\delta&gt;0$가 있어 $|z-z_0|&lt;\delta$이면 $|f(z)-f(z_0)|&lt;\varepsilon$.</p><p class="pu" data-c="c-ml">남은 적분 $\oint_{C_1}\frac{f(z)-f(z_0)}{z-z_0}dz$를 반지름 $\delta/2$ 원에서 ML로 $\le\frac{\varepsilon}{\delta/2}\cdot2\pi\frac{\delta}{2}=2\pi\varepsilon$. $\varepsilon$이 임의이므로 이 적분 $=0$.</p><p class="pu" data-c="c-multi">경로 안에 분모 근이 여럿이면 각 점 둘레 원으로 나눠 따로 CIF 적용.</p><p class="pu" data-c="c-ana">결론 "analytic function은 무한 번 미분가능"의 전제가 analytic성.</p></div>
 <div class="sx" data-sec="19.1"><p class="pu" data-c="c-lim">수열 극한의 정의가 함수 극한과 같은 꼴: $\forall\varepsilon&gt;0\ \exists N:\ n&gt;N\Rightarrow|z_n-L|&lt;\varepsilon$.</p><p class="pu" data-c="c-disk">멱급수는 원판 $|z-z_0|&lt;R$ 안에서 수렴(경계 원 위는 따로 판정).</p><p class="pu" data-c="c-tri">등비급수 수렴 조건 $|z|&lt;1$ 등, 수렴은 크기로 판정.</p></div>
 <div class="sx" data-sec="19.2"><p class="pu" data-c="c-ana">analytic인 점에서만 Taylor전개가 된다. analytic이 깨지는 점이 수렴반경을 정한다.</p><p class="pu" data-c="c-disk">수렴영역 = 원판 $|z-z_0|&lt;R$.</p><p class="pu" data-c="c-exp">$e^z$는 entire → 매클로린 반경 $\infty$.</p><p class="pu" data-c="c-trig">$\sin z,\cos z$ 매클로린도 entire라 반경 $\infty$. 지수 정의에 $e^{iz}$ 급수를 넣어 얻을 수 있다.</p></div>
 <div class="sx" data-sec="19.3"><p class="pu" data-c="c-ann">수렴영역이 고리. 같은 함수도 고리마다 전개가 다르다.</p><p class="pu" data-c="c-key">계수 공식에서 $k=-1$이면 $a_{-1}=\frac{1}{2\pi i}\oint_C f(s)\,ds$ — 다음 단원 residue의 정의.</p><p class="pu" data-c="c-anti">항별 적분하면 $k\ne-1$ 항은 antiderivative $\frac{(z-z_0)^{k+1}}{k+1}$이 있어 $\oint=0$, $k=-1$ 항만 $2\pi i\,a_{-1}$로 남는 이유.</p><p class="pu" data-c="c-exp">$e^{3/z}=\sum_{k=0}^{\infty}\frac{3^k}{k!\,z^k}$ ($0&lt;|z|$): $e^w$ 급수에 $w=3/z$ 대입 → 음의 거듭제곱이 무한히 이어지는 전개.</p><p class="pu" data-c="c-multi">유리함수는 partial fraction 후 각 항을 등비급수로 전개하는 것이 기본 루트.</p></div>
 <div class="sx" data-sec="19.4"><p class="pu" data-c="c-ana">isolated singularity = 그 점에서는 analytic이 아니지만 둘레 punctured disk에서는 analytic인 점.</p><p class="pu" data-c="c-ann">분류는 punctured disk $0&lt;|z-z_0|&lt;R$에서의 Laurent 전개로 한다.</p><p class="pu" data-c="c-zero">$\tan z,\sec z$의 극 = $\cos z$의 zero, $\cot z,\csc z$의 극 = $\sin z$의 zero.</p><p class="pu" data-c="c-hyp">분모가 $\sinh z$면 극 후보는 $z=n\pi i$, $\cosh z$면 $z=\frac{(2n+1)\pi}{2}i$ (허수축 위, 분자가 0이 아닐 때 극).</p><p class="pu" data-c="c-root">$z^4-16=0\Rightarrow z=\pm2,\pm2i$ (교재 19.4 연습 4): 반지름 2 원 위 $\pi/2$ 간격.</p></div>
-<div class="sx" data-sec="19.5"><p class="pu" data-c="c-multi">residue theorem 증명이 Thm 18.2.2를 그대로 인용(#103): 큰 경로 = 극마다 작은 원의 합.</p><p class="pu" data-c="c-key">각 작은 원에서 $\oint_{C_k}f\,dz=2\pi i\,\mathrm{Res}(f,z_k)$ ($z_k$ 기준 Laurent 전개의 $a_{-1}$, #103 ①).</p><p class="pu" data-c="c-ann">residue는 punctured disk에서의 Laurent 전개 계수(교재 19.5 도입).</p><p class="pu" data-c="c-zero">$\oint_{|z|=2}\tan z\,dz$: 내부 극은 $\pm\pi/2$뿐($3\pi/2&gt;2$), 각 residue $\frac{\sin z}{-\sin z}=-1$ → $2\pi i(-1-1)=-4\pi i$ (교재 19.5 Ex7).</p><p class="pu" data-c="c-disk">경로 $|z-z_0|=\rho$ 안에 어떤 극 $z_k$가 드는지($|z_k-z_0|&lt;\rho$)부터 판정.</p></div>
-<div class="sx" data-sec="19.6"><p class="pu" data-c="c-trig">삼각적분 치환 $\cos\theta=\frac{z+z^{-1}}{2}$, $d\theta=\frac{dz}{iz}$, 경로 $|z|=1$ (#111 ex1).</p><p class="pu" data-c="c-polar">큰 반원 $z=Re^{i\theta}$, 작은 반원 $z=c+re^{i\theta}$, $0\le\theta\le\pi$ (Thm 19.6.3).</p><p class="pu" data-c="c-ml">큰 반원 적분 → 0 ($R\to\infty$). 작은 반원 정리 증명에서 나머지 항 $|I_2|\le\pi rM\to0$ ($r\to0$).</p><p class="pu" data-c="c-tri">반원 위 분모의 하계를 역삼각부등식으로 잡아 $M$을 만든다.</p><p class="pu" data-c="c-exp">$\cos x,\sin x$ 대신 $e^{iz}$를 쓰는 이유: upper half-plane($y\ge0$)에서 $|e^{iz}|=e^{-y}\le1$인 반면 $|\cos z|^2=\cos^2x+\sinh^2y$는 $y\to\infty$에서 무한히 커진다.</p><p class="pu" data-c="c-root">분모 근 중 upper half-plane($\mathrm{Im}\,z_k&gt;0$)에 있는 극만 residue에 넣는다.</p></div>
+<div class="sx" data-sec="19.5"><p class="pu" data-c="c-key">각 작은 원에서 $\oint_{C_k}f\,dz=2\pi i\,\mathrm{Res}(f,z_k)$ ($z_k$ 기준 Laurent 전개의 $a_{-1}$, #103 ①).</p><p class="pu" data-c="c-ann">residue는 punctured disk에서의 Laurent 전개 계수(교재 19.5 도입).</p><p class="pu" data-c="c-zero">$\oint_{|z|=2}\tan z\,dz$: 내부 극은 $\pm\pi/2$뿐($3\pi/2&gt;2$), 각 residue $\frac{\sin z}{-\sin z}=-1$ → $2\pi i(-1-1)=-4\pi i$ (교재 19.5 Ex7).</p><p class="pu" data-c="c-disk">경로 $|z-z_0|=\rho$ 안에 어떤 극 $z_k$가 드는지($|z_k-z_0|&lt;\rho$)부터 판정.</p></div>
+<div class="sx" data-sec="19.6"><p class="pu" data-c="c-trig">삼각적분 치환 $\cos\theta=\frac{z+z^{-1}}{2}$, $d\theta=\frac{dz}{iz}$, 경로 $|z|=1$ (#111 ex1).</p><p class="pu" data-c="c-polar">큰 반원 $z=Re^{i\theta}$, 작은 반원 $z=c+re^{i\theta}$, $0\le\theta\le\pi$ (Thm 19.6.3).</p><p class="pu" data-c="c-tri">반원 위 분모의 하계를 역삼각부등식으로 잡아 $M$을 만든다.</p><p class="pu" data-c="c-exp">$\cos x,\sin x$ 대신 $e^{iz}$를 쓰는 이유: upper half-plane($y\ge0$)에서 $|e^{iz}|=e^{-y}\le1$인 반면 $|\cos z|^2=\cos^2x+\sinh^2y$는 $y\to\infty$에서 무한히 커진다.</p><p class="pu" data-c="c-root">분모 근 중 upper half-plane($\mathrm{Im}\,z_k&gt;0$)에 있는 극만 residue에 넣는다.</p></div>
 <div class="sx" data-sec="20.1"><p class="pu" data-c="c-map">#123 첫 그림이 중간 #18의 z평면→w평면 그림 그대로.</p><p class="pu" data-c="c-polar">$a=|a|e^{i\alpha}$를 곱하면 $\alpha$ 회전·$|a|$배 확대, $+b$는 평행이동.</p><p class="pu" data-c="c-disk">원·원판·반평면 같은 영역의 상을 구하는 것이 기본 문제.</p></div>
-<div class="sx" data-sec="20.2"><p class="pu" data-c="c-cr">conformal의 충분조건 = analytic성 + $f'(z_0)\ne0$ (역은 아님). 예: $e^z$는 어디서나, $z^2$는 $0$ 제외(교재 Ex1).</p><p class="pu" data-c="c-param">증명: $z(t_0)=z_0$인 곡선의 접선벡터가 $w'(t_0)=f'(z_0)\,z'(t_0)$로 변함(연쇄법칙) → 모든 접선이 같은 각 $\mathrm{Arg}\,f'(z_0)$만큼 회전.</p><p class="pu" data-c="c-conj">두 접선 사이 각을 $|z_1'-z_2'|^2=|z_1'|^2+|z_2'|^2-2|z_1'||z_2'|\cos\theta$로 구함(#125).</p><p class="pu" data-c="c-harm">Thm 20.2.2 증명이 "analytic function의 실수부는 harmonic function"(교재 Thm 17.5.3)를 쓴다.</p><p class="pu" data-c="c-anti">같은 증명에서 harmonicconjugate 존재를 Thm 18.3.3(antiderivative 존재)으로 보인다.</p><p class="pu" data-c="c-ln">$U=\frac1\pi\mathrm{Arg}\,w$는 $\frac1\pi\mathrm{Ln}\,w$의 허수부라 harmonic function(교재 Ex6).</p><p class="pu" data-c="c-trig">교재 20.2 Ex6: $f(z)=\sin z$가 반무한 띠 $-\frac{\pi}{2}&lt;x&lt;\frac{\pi}{2},\ y&gt;0$를 upper half-plane으로 보낸다.</p></div>
+<div class="sx" data-sec="20.2"><p class="pu" data-c="c-cr">conformal의 충분조건 = analytic성 + $f'(z_0)\ne0$ (역은 아님). 예: $e^z$는 어디서나, $z^2$는 $0$ 제외(교재 Ex1).</p><p class="pu" data-c="c-conj">두 접선 사이 각을 $|z_1'-z_2'|^2=|z_1'|^2+|z_2'|^2-2|z_1'||z_2'|\cos\theta$로 구함(#125).</p><p class="pu" data-c="c-ln">$U=\frac1\pi\mathrm{Arg}\,w$는 $\frac1\pi\mathrm{Ln}\,w$의 허수부라 harmonic function(교재 Ex6).</p><p class="pu" data-c="c-trig">교재 20.2 Ex6: $f(z)=\sin z$가 반무한 띠 $-\frac{\pi}{2}&lt;x&lt;\frac{\pi}{2},\ y&gt;0$를 upper half-plane으로 보낸다.</p></div>
 <div class="sx" data-sec="20.3"><p class="pu" data-c="c-disk">원 $|z-z_1|=r$의 상이 원인지 직선인지 판정(#128). 극을 지나는 원 → 직선.</p><p class="pu" data-c="c-conj">반전 $w=1/z$: $\left|\frac1w-\frac1{w_1}\right|=\frac{|w-w_1|}{|w||w_1|}$ (#128). 계수가 실수면 $\overline{T(z)}=T(\bar z)$ → 상이 실축 대칭이라 중심을 실축 위에서 찾는다(교재 20.3 Ex2).</p><p class="pu" data-c="c-polar">$c=0$이면 $T(z)=\frac adz+\frac bd=Az+B$ = 회전·확대·평행이동(#128 i).</p><p class="pu" data-c="c-lim">$T(\infty)=\lim_{|z|\to\infty}\frac{a+b/z}{c+d/z}=\frac ac$ (#127).</p><p class="pu" data-c="c-cr">$T'(z)=\frac{ad-bc}{(cz+d)^2}\ne0$ → 극 $-d/c$ 밖에서 conformal(교재 20.3).</p><p class="pu" data-c="c-harm">원 경계 영역을 upper half-plane으로 보낸 뒤 harmonic function $U(u,v)=v$로 Dirichlet 해를 얻는다(교재 20.3 Ex6).</p></div>
 
 </div>
@@ -935,7 +949,7 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <header><span class="no">18.1</span><h3>ML-inequality (Thm 18.1.3) <small class="ko">ML 부등식 (Thm 18.1.3)</small></h3><span class="rf">#46</span><span class="lv must">필수</span></header>
 <ul>
 <li>경로 위 $|f|\le M$, 경로 길이 $L$ → 적분 크기 $\le ML$.</li>
-<li>"이 적분은 0으로 간다"를 보이는 표준 도구 (CIF 증명, 반원 적분).</li>
+<li>"이 적분은 0으로 간다"를 보이는 표준 도구 (반원 적분).</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">ML</span>$$\left|\int_C f(z)\,dz\right|\le ML$$</div>
@@ -951,7 +965,6 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">Thm 18.2.1</span>$$\begin{gathered}\oint_C f(z)\,dz=0\\ (f\text{ analytic within and on }C)\end{gathered}$$</div>
-<div class="f"><span class="lb">증명 (Green+CR)</span>$$\begin{gathered}\oint_C f\,dz=\iint_D(\underbrace{-v_x-u_y}_{0})dA\\+i\iint_D(\underbrace{u_x-v_y}_{0})dA=0\end{gathered}$$</div>
 </div>
 </article>
 
@@ -1067,6 +1080,6 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <script defer src="data/Code_examples-2.js"></script>
 <script defer src="data/Code_examples-3.js"></script>
 <script defer src="data/Code_examples-4.js"></script>
-<script defer src="Code_concepts.js?v=2"></script>
+<script defer src="Code_concepts.js?v=3"></script>
 </body>
 </html>
