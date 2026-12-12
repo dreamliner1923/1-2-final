@@ -137,7 +137,7 @@ body.book.cover main > h1 { margin-top: 10px; }
 body.book section.ch.on { display: block; flex: 1 1 auto; min-height: 0; overflow: hidden; margin-top: 10px; }
 body.book section.ch.on .card.on { display: block; }
 body.book section.ch.on .card.on.split { display: grid; }
-body.book .card.hide { display: none !important; }
+body.book .card:not(.on), body.book .card.hide { display: none !important; }
 body.book section.ch:not(.first) > q.say { display: none; }
 body.book .pnav { display: flex; order: 99; align-items: center; gap: 10px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--rule); }
 body.book .pnav .pi { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 13px; color: var(--muted); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
@@ -823,7 +823,7 @@ Claude Code가 작성. 근거: 드라이브 「12.09_앙트레프레너십_9주�
     document.body.classList.toggle("cover", !c);
     secs.forEach(function (s) { s.classList.toggle("on", s === sec); s.classList.toggle("first", !!c && s === sec && s.querySelector(".card:not(.hide)") === c); });
     cards.forEach(function (k) { k.classList.toggle("on", k === c); k.style.zoom = ""; });
-    var label = c ? (sec.querySelector("h2").firstChild.textContent.trim() + " · " + (c.querySelector("h3") ? c.querySelector("h3").textContent.replace(/교수강조|함정/g, "").trim() : "")) : "표지 · TOP";
+    var h3 = c && c.querySelector("h3"), label = c ? sec.querySelector("h2").firstChild.textContent.trim() + (h3 ? " · " + h3.textContent.replace(/교수강조|함정/g, "").trim() : "") : "표지 · TOP";
     pInfo.textContent = label + "   " + n + " / " + l.length;
     nav.querySelector(".pv").disabled = n === 0;
     nav.querySelector(".nx").disabled = n === l.length;
