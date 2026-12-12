@@ -989,7 +989,7 @@ window.C2 = {
 "sec": "14.9",
 "t": "삼중적분 변수변환",
 "imgs": [],
-"body": "<div class=\"key\">$$\\iiint_R f\\,dV=\\iiint_S f\\big(x(u,v,w),y(u,v,w),z(u,v,w)\\big)\\Big|\\frac{\\partial(x,y,z)}{\\partial(u,v,w)}\\Big|\\,du\\,dv\\,dw$$</div>\n<p>원기둥좌표 야코비안 $r$, 구면좌표 야코비안 $\\rho^2\\sin\\phi$ 가 여기서 나온다.</p>",
+"body": "<div class=\"key\">$$\\iiint_R f\\,dV=\\iiint_S f\\big(x(u,v,w),y(u,v,w),z(u,v,w)\\big)\\Big|\\frac{\\partial(x,y,z)}{\\partial(u,v,w)}\\Big|\\,du\\,dv\\,dw$$</div>\n<ul><li>조건: 정리 9 를 3차원으로 옮긴 것. $T$ 는 야코비안이 0이 아닌 $C^1$ 변환으로 $uvw$공간의 영역 $S$ 를 $xyz$공간의 영역 $R$ 로 보내고, $f$ 는 $R$ 에서 연속, $T$ 는 $S$ 의 경계를 제외하면 일대일.</li></ul>\n<p>원기둥좌표 야코비안 $r$, 구면좌표 야코비안 $\\rho^2\\sin\\phi$ 가 여기서 나온다.</p>",
 "rep": "e1493a",
 "probs": [],
 "ex": [
@@ -1336,7 +1336,7 @@ window.C2 = {
 "curl 은 회전축 방향"
 ]
 ],
-"body": "<div class=\"key\">$$\\nabla\\times\\mathbf F=\\begin{vmatrix}\\mathbf i&\\mathbf j&\\mathbf k\\\\ \\partial_x&\\partial_y&\\partial_z\\\\ P&Q&R\\end{vmatrix}=\\Big\\langle R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y\\Big\\rangle$$</div>\n<ul><li>$\\nabla\\times(\\nabla f)=\\mathbf 0$ (항상). 역으로 $\\mathbf F$ 가 $\\mathbb R^3$ 전체에서 정의되고 성분함수가 연속인 편도함수를 가지며 $\\nabla\\times\\mathbf F=\\mathbf 0$ 이면 $\\mathbf F$ 는 보존적.</li>\n<li>물리: 그 점에서 작은 바퀴가 도는 축 방향, 크기는 회전 세기. $\\nabla\\times\\mathbf F=\\mathbf 0$ 이면 비회전적(irrotational).</li></ul>",
+"body": "<div class=\"key\">$$\\nabla\\times\\mathbf F=\\begin{vmatrix}\\mathbf i&\\mathbf j&\\mathbf k\\\\ \\partial_x&\\partial_y&\\partial_z\\\\ P&Q&R\\end{vmatrix}=\\Big\\langle R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y\\Big\\rangle$$</div>\n<ul><li>$\\nabla\\times(\\nabla f)=\\mathbf 0$ ($f$ 의 2계 편도함수가 연속이면 항상). 역으로 $\\mathbf F$ 가 $\\mathbb R^3$ 전체에서 정의되고 성분함수가 연속인 편도함수를 가지며 $\\nabla\\times\\mathbf F=\\mathbf 0$ 이면 $\\mathbf F$ 는 보존적.</li>\n<li>물리: 그 점에서 작은 바퀴가 도는 축 방향, 크기는 회전 세기. $\\nabla\\times\\mathbf F=\\mathbf 0$ 이면 비회전적(irrotational).</li></ul>",
 "rep": "66",
 "probs": [
 66,
@@ -1464,7 +1464,7 @@ window.C2 = {
 "곡면 조각 위 함수값 × 넓이"
 ]
 ],
-"body": "<div class=\"key\">$$\\iint_S f\\,dS=\\iint_D f\\big(\\mathbf r(u,v)\\big)\\,|\\mathbf r_u\\times\\mathbf r_v|\\,dA,\\qquad z=g(x,y):\\ \\iint_D f\\,\\sqrt{1+g_x^2+g_y^2}\\,dA$$</div>\n<ul><li>성분이 연속이고 $\\mathbf r_u,\\ \\mathbf r_v$ 가 $D$ 의 내부에서 0이 아니고 평행하지 않을 때 성립. 조각적으로 매끄러운 곡면이면 조각마다 더한다.</li>\n<li>$f=1$ 이면 곡면넓이, $f=$면밀도이면 질량.</li>\n<li>구면 대칭: $\\iint x^2dS=\\iint y^2dS=\\iint z^2dS=\\frac13\\iint\\rho^2dS$.</li></ul>",
+"body": "<div class=\"key\">$$\\iint_S f\\,dS=\\iint_D f\\big(\\mathbf r(u,v)\\big)\\,|\\mathbf r_u\\times\\mathbf r_v|\\,dA,\\qquad z=g(x,y):\\ \\iint_D f\\big(x,y,g(x,y)\\big)\\,\\sqrt{1+g_x^2+g_y^2}\\,dA$$</div>\n<ul><li>$f$ 가 $S$ 에서 연속이고, $\\mathbf r_u,\\ \\mathbf r_v$ 의 성분이 연속이며 $\\mathbf r_u,\\ \\mathbf r_v$ 가 $D$ 의 내부에서 0이 아니고 평행하지 않을 때 성립. 조각적으로 매끄러운 곡면이면 조각마다 더한다.</li>\n<li>$f=1$ 이면 곡면넓이, $f=$면밀도이면 질량.</li>\n<li>구면 대칭: $\\iint x^2dS=\\iint y^2dS=\\iint z^2dS=\\frac13\\iint\\rho^2dS$.</li></ul>",
 "rep": "88",
 "probs": [
 88,
