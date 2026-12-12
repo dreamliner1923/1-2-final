@@ -124,6 +124,10 @@ body.keys .kh { display: block; }
   #page.book.two .txt li, #page.book.two .tblw, #page.book.two .qtools { break-inside: avoid; }
   #page.book.two .txt h4 { break-after: avoid; }
   #page.book.two .txt > :first-child { margin-top: 0; }
+  /* 두 단 퀴즈: 문제 상자를 조금 촘촘하게 */
+  #page.book.two ol.quiz > li { margin-bottom: 8px !important; padding: 8px 10px; }
+  #page.book.two ol.quiz .qa { margin-top: 4px; padding: 4px 10px; min-height: 1.9em; }
+  #page.book.two .qtools { column-span: all; margin-bottom: 8px; }
 }
 @media (max-width: 759px) {
   .ph img { max-height: 72vh; max-height: 72dvh; width: auto; }
