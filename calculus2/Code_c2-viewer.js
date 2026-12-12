@@ -57,10 +57,19 @@
   }
 
   /* ---------- 해설 ---------- */
+  /* 해설 그림: p.g = [["svg", C2F 이름, 설명] 또는 [이미지 이름, 너비, 높이, 설명]] */
+  function solFigs(p) {
+    if (!p.g || !p.g.length) return "";
+    return '<div class="sfigs">' + p.g.map(function (g) {
+      var body = g[0] === "svg" ? (window.C2F && C2F[g[1]] ? C2F[g[1]]() : "") :
+        '<img src="img/' + g[0] + '.webp" width="' + g[1] + '" height="' + g[2] + '" loading="lazy" decoding="async" alt="">';
+      return body ? '<figure class="sfig">' + body + '<figcaption>' + (g[0] === "svg" ? g[2] : g[3]) + '</figcaption></figure>' : "";
+    }).join("") + '</div>';
+  }
   function covered() { return mqWide.matches && S.hide && !revealed; }
   function renderS() {
     var p = C2.P[cur];
-    sBody.innerHTML = '<p class="mine">직접 풀이</p>' + stepsHTML(p) +
+    sBody.innerHTML = solFigs(p) + '<p class="mine">직접 풀이</p>' + stepsHTML(p) +
       (p.n ? '<p class="side">' + p.n + '</p>' : '') +
       '<div class="answer"><span class="k">답</span><span>' + p.a + '</span></div>';
     window.typeset(sBody);

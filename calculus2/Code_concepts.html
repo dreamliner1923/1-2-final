@@ -221,6 +221,12 @@ body.sbopen #sbOpen{display:none}
 @media print{.bar,.toc,.ib,.sb,.pnums button,.modal,#toast,.memo:not(.has){display:none!important}
  [hidden]{display:block!important}.card{break-inside:avoid-page}.sec-body,.cfold{display:block!important}}
 /* 슬라이드 예제의 그림: 문제 바로 아래, 너무 크지 않게 (클릭하면 크게 보기) */
+/* 해설 그림 */
+.sfigs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:4px 0 10px}
+.sfig{margin:0;text-align:center;max-width:100%}
+.sfig img{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:280px;border-radius:6px}
+.sfig svg.fig{max-width:300px}
+.sfig figcaption{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
 .pb .imgs.pimg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
 .pb .imgs.pimg figure{flex:0 1 auto;min-width:0;max-width:100%}
 .pb .imgs.pimg img{width:auto;height:auto;max-width:100%;max-height:260px}
@@ -307,8 +313,16 @@ const strip=h=>String(h).replace(/<[^>]+>/g,' ');
 
 /* 1) 화면 만들기 */
 const npSecs=new Set(C.secs.filter(s=>s.cards.every(c=>!C.cards[c].probs.length)).map(s=>s.id));
+/* 해설 그림: p.g = [["svg", C2F 이름, 설명] 또는 [이미지 이름, 너비, 높이, 설명]] */
+function solFigs(p){
+  if(!p.g||!p.g.length)return '';
+  return '<div class="sfigs">'+p.g.map(g=>{
+    const body=g[0]==='svg'?(window.C2F&&C2F[g[1]]?C2F[g[1]]():''):'<img src="img/'+g[0]+'.webp" width="'+g[1]+'" height="'+g[2]+'" loading="lazy" decoding="async" alt="">';
+    return body?'<figure class="sfig">'+body+'<figcaption>'+(g[0]==='svg'?g[2]:g[3])+'</figcaption></figure>':'';
+  }).join('')+'</div>';
+}
 function stepsHTML(p){
-  return '<p class="mine">직접 풀이</p>'+p.s.map(s=>'<div class="step">'+(s[0]?'<p class="slab">'+s[0]+'</p>':'')+'$$'+s[1]+'$$</div>').join('')+
+  return solFigs(p)+'<p class="mine">직접 풀이</p>'+p.s.map(s=>'<div class="step">'+(s[0]?'<p class="slab">'+s[0]+'</p>':'')+'$$'+s[1]+'$$</div>').join('')+
     (p.n?'<p class="side">'+p.n+'</p>':'')+'<div class="answer"><span class="k">답</span><span>'+p.a+'</span></div>';
 }
 function pbHTML(kind,id,rep,i){
