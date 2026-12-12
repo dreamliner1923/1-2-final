@@ -215,7 +215,7 @@
     if (syncLoaded || !LS) return;
     syncLoaded = true;
     var sc = document.createElement("script");
-    sc.src = new URL("assets/Code_sync.js?v=1", ROOT).href; sc.async = true;
+    sc.src = new URL("assets/Code_sync.js?v=2", ROOT).href; sc.async = true;
     (document.head || document.documentElement).appendChild(sc);
   }
   if (LS && (oGet.call(LS, "site12-sync:token") || isHome(new URL(location.href)))) loadSync();

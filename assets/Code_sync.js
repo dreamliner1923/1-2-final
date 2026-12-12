@@ -31,10 +31,20 @@
     if (body) h["Content-Type"] = "application/json";
     return fetch(API + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: "no-store" })
       .then(function (r) {
-        if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+        if (!r.ok) {
+          var e = new Error("HTTP " + r.status); e.status = r.status;
+          /* 요청 한도: GitHub가 알려 준 시각까지 쉰다 (Retry-After 초, 또는 X-RateLimit-Reset 유닉스 초) */
+          var ra = +r.headers.get("Retry-After"), left = r.headers.get("X-RateLimit-Remaining"), reset = +r.headers.get("X-RateLimit-Reset");
+          if (r.status === 429 || ra || left === "0") {
+            e.limit = true;
+            e.until = ra ? Date.now() + ra * 1000 : left === "0" && reset ? reset * 1000 : Date.now() + 60000;
+          }
+          throw e;
+        }
         return r.json();
       });
   }
+  function rev(g) { return g && g.history && g.history[0] && g.history[0].version || ""; }
   function findGist() {
     var id = get(GIST);
     if (id) return api("GET", "/gists/" + id).catch(function (e) { if (e.status === 404) { set(GIST, null); return findGist(); } throw e; });
@@ -42,18 +52,32 @@
     function next() {
       return api("GET", "/gists?per_page=100&page=" + page).then(function (list) {
         for (var i = 0; i < list.length; i++) if (list[i].files && list[i].files[FILE]) { set(GIST, list[i].id); return api("GET", "/gists/" + list[i].id); }
-        if (list.length === 100 && page < 10) { page++; return next(); }
+        if (list.length === 100) {
+          if (page < 30) { page++; return next(); }
+          var e = new Error("too many gists"); e.many = true; throw e;   /* 다 못 훑었으면 새로 만들지 않는다(중복 방지) */
+        }
         var files = {}; files[FILE] = { content: JSON.stringify({ v: 1, updated: 0, data: {}, meta: {} }) };
         return api("POST", "/gists", { description: DESC, public: false, files: files }).then(function (g) { set(GIST, g.id); return g; });
       });
     }
     return next();
   }
+  /* ok:false = Gist 안 파일이 없거나 깨짐. 이때는 "원격이 다 지웠다"로 보지 않고, 이 기기 값을 지키며 파일을 다시 쓴다. */
+  function plain(o) { return !!o && typeof o === "object" && !Array.isArray(o); }
   function readDoc(g) {
-    var f = g.files && g.files[FILE];
-    if (!f) return Promise.resolve({ data: {}, meta: {} });
-    var p = f.truncated ? fetch(f.raw_url, { cache: "no-store" }).then(function (r) { return r.text(); }) : Promise.resolve(f.content);
-    return p.then(function (t) { var d; try { d = JSON.parse(t || "{}"); } catch (e) { d = {}; } return { data: d.data || {}, meta: d.meta || {} }; });
+    var f = g.files && g.files[FILE], ver = rev(g);
+    if (!f) return Promise.resolve({ data: {}, meta: {}, ok: false, ver: ver });
+    var p = f.truncated
+      ? fetch(f.raw_url, { cache: "no-store" }).then(function (r) {
+          if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }   /* 못 받았으면 빈 문서로 치지 않는다 */
+          return r.text();
+        })
+      : Promise.resolve(f.content);
+    return p.then(function (t) {
+      var d = null; try { d = JSON.parse(t); } catch (e) { }
+      if (!plain(d) || !plain(d.data)) return { data: {}, meta: {}, ok: false, ver: ver };
+      return { data: d.data, meta: plain(d.meta) ? d.meta : {}, ok: true, ver: ver };
+    });
   }
 
   /* ---------- 합치기 ---------- */
@@ -105,57 +129,91 @@
 
   /* ---------- 한 번 맞추기 ---------- */
   var first = true, lastRun = 0, dirty = false, running = null, again = false;
-  function locked() {
+  var LOCK_MS = 30000;
+  function lockOwner() {
     var v = (get(LOCK) || "").split(":");
-    return v[0] && v[0] !== ME && Date.now() - (+v[1] || 0) < 15000;
+    return v[0] && Date.now() - (+v[1] || 0) < LOCK_MS ? v[0] : "";
   }
+  function locked() { var o = lockOwner(); return !!o && o !== ME; }
+  function takeLock() { set(LOCK, ME + ":" + Date.now()); }                       /* 긴 동기화 중에는 단계마다 다시 찍어 만료를 미룬다 */
+  function dropLock() { if (lockOwner() === ME) set(LOCK, null); }                /* 남의 잠금은 지우지 않는다 */
+  var pauseUntil = 0;                                                             /* 요청 한도에 걸렸을 때 쉬는 끝 시각 */
+
+  /* 이 기기 값(L)과 원격(R)을 공통 조상(B) 기준으로 합쳐 이 기기에 반영하고, 올릴 문서를 돌려준다 */
+  function mergeIn(R, RM, B, changedAll) {
+    var L = localAll(), LM = S.meta();
+    var keys = {}, M = {}, MM = {}, changed = [], remoteDiff = false;
+    [L, R, B].forEach(function (o) { Object.keys(o).forEach(function (k) { if (S.synced(k)) keys[k] = 1; }); });
+    Object.keys(keys).forEach(function (k) {
+      var l = k in L ? L[k] : null, r = k in R ? R[k] : null, b = k in B ? B[k] : null;
+      var tl = LM[k] || 0, tr = RM[k] || 0;
+      var v = merge(k, l, r, b, tl, tr);
+      var t = v === l && v !== r ? tl : v === r && v !== l ? tr : Math.max(tl, tr);
+      if (v != null) { M[k] = v; MM[k] = t || 1; }
+      if (v !== l) { S.rawSet(k, v); LM[k] = t; changed.push(k); if (changedAll.indexOf(k) < 0) changedAll.push(k); }
+      if (v !== r) remoteDiff = true;
+    });
+    if (changed.length) S.setMeta(LM);
+    return { M: M, MM: MM, remoteDiff: remoteDiff };
+  }
+
   function sync() {
     if (!token()) return Promise.resolve();
     if (running) { again = true; return running; }
+    if (Date.now() < pauseUntil) { plan(pauseUntil - Date.now() + 1000); return Promise.resolve(); }
     if (locked()) { plan(3000); return Promise.resolve(); }
-    set(LOCK, ME + ":" + Date.now());
+    takeLock();
     lastRun = Date.now(); dirty = false;
     state.busy = true; state.err = ""; state.status = 0; emit();
-    var gist;
-    running = findGist().then(function (g) { gist = g; return readDoc(g); }).then(function (doc) {
-      var R = doc.data, RM = doc.meta, L = localAll(), LM = S.meta();
-      var B; try { B = JSON.parse(get(BASE) || "{}") || {}; } catch (e) { B = {}; }
-      var keys = {}, M = {}, MM = {}, changed = [], remoteDiff = false;
-      [L, R, B].forEach(function (o) { Object.keys(o).forEach(function (k) { if (S.synced(k)) keys[k] = 1; }); });
-      Object.keys(keys).forEach(function (k) {
-        var l = k in L ? L[k] : null, r = k in R ? R[k] : null, b = k in B ? B[k] : null;
-        var tl = LM[k] || 0, tr = RM[k] || 0;
-        var v = merge(k, l, r, b, tl, tr);
-        var t = v === l && v !== r ? tl : v === r && v !== l ? tr : Math.max(tl, tr);
-        if (v != null) { M[k] = v; MM[k] = t || 1; }
-        if (v !== l) { S.rawSet(k, v); LM[k] = t; changed.push(k); }
-        if (v !== r) remoteDiff = true;
+    var gist, changedAll = [];
+    function finish(M) {
+      set(BASE, JSON.stringify(M));
+      state.last = Date.now(); set(LAST, String(state.last));
+      state.n = Object.keys(M).length;
+      react(changedAll);
+    }
+    /* doc = 원격 문서, B = 공통 조상. 올린 뒤 바로 앞 리비전이 읽은 것과 다르면
+       그 사이 다른 기기가 올린 것을 덮은 것이므로, 그 리비전을 받아 (조상 = 처음 읽은 원격) 다시 합쳐 올린다. */
+    function round(doc, B, tries) {
+      takeLock();
+      var res = mergeIn(doc.data, doc.meta, B, changedAll);
+      if (!res.remoteDiff && doc.ok && !doc.force) return finish(res.M);   /* force: 지금 Gist엔 내 이전 업로드가 있으니 꼭 다시 올린다 */
+      var files = {}; files[FILE] = { content: JSON.stringify({ v: 1, updated: Date.now(), data: res.M, meta: res.MM }) };
+      return api("PATCH", "/gists/" + gist.id, { files: files }).then(function (g) {
+        var prev = g && g.history && g.history[1] && g.history[1].version;
+        if (!doc.ver || !prev || prev === doc.ver) return finish(res.M);
+        if (tries >= 4) { dirty = true; plan(5000); return finish(res.M); }
+        var mine = rev(g);
+        return api("GET", "/gists/" + gist.id + "/" + prev).then(readDoc).then(function (other) {
+          if (!other.ok) return finish(res.M);
+          other.ver = mine; other.force = true;   /* 다음 확인 기준: 방금 올린 내 리비전 */
+          return round(other, doc.data, tries + 1);
+        });
       });
-      if (changed.length) S.setMeta(LM);
-      var done = function () {
-        set(BASE, JSON.stringify(M));
-        state.last = Date.now(); set(LAST, String(state.last));
-        state.n = Object.keys(M).length;
-        react(changed);
-      };
-      if (!remoteDiff) return done();
-      var files = {}; files[FILE] = { content: JSON.stringify({ v: 1, updated: Date.now(), data: M, meta: MM }) };
-      return api("PATCH", "/gists/" + gist.id, { files: files }).then(done);
+    }
+    running = findGist().then(function (g) { gist = g; return readDoc(g); }).then(function (doc) {
+      var B; try { B = JSON.parse(get(BASE) || "{}") || {}; } catch (e) { B = {}; }
+      if (!plain(B)) B = {};
+      if (!doc.ok) B = {};                      /* 원격 파일이 없거나 깨짐: 조상 없이 합쳐 이 기기 값을 지키고 파일을 고쳐 쓴다 */
+      return round(doc, B, 0);
     }).catch(function (e) {
       dirty = true;
+      if (e && e.limit) { pauseUntil = e.until; plan(pauseUntil - Date.now() + 1000); }
       state.err = e && e.status === 401 ? "토큰이 맞지 않거나 만료됐어요. 첫 화면에서 새 토큰을 넣어 주세요."
-        : e && (e.status === 403 || e.status === 429) ? "GitHub 요청 한도에 걸렸어요. 잠시 뒤 다시 맞춥니다."
+        : e && e.limit ? "GitHub 요청 한도에 걸렸어요. " + hmOf(e.until) + " 이후에 다시 맞춥니다."
         : e && e.status === 404 ? "토큰에 Gist 권한이 없어요. gist 권한으로 새 토큰을 만들어 주세요."
+        : e && e.many ? "Gist가 너무 많아 동기화 파일을 찾지 못했어요. 새로 만들지 않고 멈춥니다."
         : navigator.onLine === false ? "오프라인이에요. 연결되면 다시 맞춥니다."
         : "동기화하지 못했어요" + (e && e.status ? " (" + e.status + ")" : "") + ". 잠시 뒤 다시 맞춥니다.";
       state.status = e && e.status;
     }).then(function () {
-      set(LOCK, null);
+      dropLock();
       state.busy = false; first = false; running = null; emit();
       if (again) { again = false; plan(1500); }
     });
     return running;
   }
+  function hmOf(t) { var d = new Date(t); return d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
 
   /* 다른 기기 값이 들어와 이 페이지가 쓰는 값이 바뀌면 다시 불러와 반영 */
   function react(changed) {
