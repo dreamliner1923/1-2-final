@@ -110,6 +110,12 @@ body.keys .kh { display: block; }
   #page.book .col .memo { margin-top: 16px; }
   #page.book .figs .credit { margin: 0; text-align: right; }
   #page.book h2.ititle { margin-bottom: 10px; }
+  /* 글이 한 화면에 안 들어갈 때 스크립트가 --k(글자 배율)를 0.94, 0.88로 줄여 본다 */
+  #page.book > .col { font-size: calc(16px * var(--k, 1)); }
+  #page.book .col h2.ititle { font-size: calc(24px * var(--k, 1)); }
+  #page.book .col h4 { font-size: calc(15.5px * var(--k, 1)); }
+  #page.book .col .lead { font-size: calc(16.5px * var(--k, 1)); }
+  #page.book .col table.sum { font-size: calc(14.5px * var(--k, 1)); }
   /* 사진 없는 항목: 한 단(줄이 너무 길지 않게). 넘치면 두 단으로 나눠 책 양쪽처럼 */
   #page.book.solo { grid-template-columns: minmax(0, 1fr); }
   #page.book.solo > .col { max-width: 860px; }
@@ -190,6 +196,6 @@ body.keys .kh { display: block; }
 <script src="../assets/math.js?v=7"></script>
 <script src="Code_lab-data.js?v=1"></script>
 <script src="../assets/Code_listnav.js?v=7"></script>
-<script src="Code_lab-viewer-next.js?v=1"></script>
+<script src="Code_lab-viewer-next.js?v=2"></script>
 </body>
 </html>
