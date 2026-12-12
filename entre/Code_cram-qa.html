@@ -823,5 +823,11 @@ Claude Code가 작성. 근거: 드라이브 「12.09_앙트레프레너십_9주�
   });
 })();
 </script>
+<script>
+setTimeout(function(){var bar=document.querySelector(".bar"),av=innerHeight-bar.offsetHeight-16,o=[];
+document.querySelectorAll(".card").forEach(function(c,i){var h=c.offsetHeight,t=(c.querySelector("h3")||{}).textContent||("#"+i);
+var l=c.querySelector(".pg-l"),r=c.querySelector(".pg-r");o.push((h>av?"OVER ":"ok ")+h+" L"+(l?l.offsetHeight:"-")+" R"+(r?r.offsetHeight:"-")+" "+t.slice(0,14));});
+var d=document.createElement("pre");d.id="qa";d.textContent="vw "+innerWidth+"x"+innerHeight+" bar "+bar.offsetHeight+" avail "+av+" book "+document.body.classList.contains("book")+"\n"+o.join("\n");document.body.insertBefore(d,document.body.firstChild);},400);
+</script>
 </body>
 </html>
