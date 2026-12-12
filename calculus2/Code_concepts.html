@@ -101,13 +101,18 @@ table.sum th{background:var(--fx)}
 
 /* 문제 */
 .probs{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
-.pnums{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px;color:var(--mute)}
+.pnums{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px;color:var(--mute);flex:1 1 200px}
 .pnums button{font:inherit;font-size:13px;font-variant-numeric:tabular-nums;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:2px 8px;min-height:30px;cursor:pointer;position:relative}
 .pnums button.bm::before{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:#e0a800}
 .pnums button.done{border-color:var(--grn);color:var(--grn)}
 .pnums .sp{flex:1}
-.allb{font:inherit;font-size:13.5px;border:1.5px dashed var(--ac);background:var(--acs);color:var(--ac);border-radius:9px;padding:6px 12px;min-height:36px;cursor:pointer;font-weight:600;position:relative}
-.allb[aria-expanded=true]{border-style:solid}
+/* 문제 넘기기: 한 번에 한 문제, ‹ › 또는 번호로 */
+.pnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pnav .pg{font:700 18px/1 var(--sans);width:40px;height:36px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;cursor:pointer;flex:none}
+.pnav .pg:disabled{opacity:.35;cursor:default}
+.pnav .pc{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:3.6em;text-align:center;flex:none}
+.pnums button.ex{color:var(--grn)}
+.pnums button[aria-current=true]{background:var(--ac);border-color:var(--ac);color:#fff}
 .pb{background:var(--fx);border-radius:10px;padding:8px 14px 10px;margin-top:8px;scroll-margin-top:calc(var(--barh,150px) + 20px)}
 .grp{margin:14px 0 0;font-size:12.5px;font-weight:700;color:var(--mute)}
 .pb.flash{outline:2.5px solid var(--ac)}
@@ -128,7 +133,6 @@ table.sum th{background:var(--fx)}
 .sol .side{color:var(--grn);border-left:3px solid var(--grn);padding:2px 0 2px 10px;font-size:14px;margin:.6em 0 0}
 .answer{margin-top:.7em;border:1.5px solid var(--ac);border-radius:8px;padding:4px 12px;display:flex;gap:10px;align-items:baseline;background:var(--card)}
 .answer .k{font-weight:700;color:var(--ac);font-size:13.5px}
-.more{margin-top:2px}
 
 /* 직접 그린 그림 (assets/fig.js) */
 .fig-wrap{margin:8px 0 2px;text-align:center}
@@ -185,7 +189,35 @@ footer li{margin:3px 0}
  .solo-g:not(.hasimg)>.cbody{max-width:86ch}
  .card:not(.two) .memo{max-width:86ch}
 }
-@media print{.bar,.toc,.ib,.allb,.sb,.pnums button,.modal,#toast,.memo:not(.has){display:none!important}
+/* 목차 사이드바: 넓은 화면에선 본문을 밀고, 좁은 화면에선 위에 덮음 */
+#side{position:fixed;top:0;left:0;bottom:0;width:290px;z-index:15;background:var(--card);border-right:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;transform:translateX(-102%);transition:transform .2s;visibility:hidden}
+body.sbopen #side{transform:none;visibility:visible}
+.sdh{position:sticky;top:0;z-index:1;background:var(--card);display:flex;align-items:center;gap:8px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.sdh b{flex:1;font-size:16px}
+.sdh a{font-size:13px;font-weight:700;text-decoration:none}
+#slist{padding:6px 10px 30px}
+.ss{margin:12px 0 2px}
+.ss[hidden]{display:none}
+.sst{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;line-height:1.3;padding:4px 4px}
+.sst b{flex:none;background:var(--ac);color:#fff;border-radius:6px;padding:3px 7px;font-size:13px;font-variant-numeric:tabular-nums}
+.ss.np .sst b{background:var(--mute)}
+.si{display:flex;gap:6px;align-items:baseline;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.35;padding:6px 8px;border-radius:8px;border:1.5px solid transparent;margin:1px 0}
+.si:hover{background:var(--fx)}
+.si .n{flex:none;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.si .tt{flex:1}
+.si .q{flex:none;font-size:11.5px;color:var(--ac);font-weight:700}
+.si .st{flex:none;color:#e0a800;font-size:12px}
+.si.on{border-color:var(--ac);background:var(--acs)}
+.si[hidden]{display:none}
+#sbOpen{position:fixed;left:6px;top:calc(var(--barh,150px) + 10px);z-index:14;width:38px;min-height:58px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 12px/1.2 var(--sans);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 0}
+#sbOpen svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+body.sbopen #sbOpen{display:none}
+#sbScrim{position:fixed;inset:0;z-index:14;background:rgba(0,0,0,.35)}
+#sbScrim[hidden]{display:none}
+@media screen and (min-width:1000px){body.sbopen{padding-left:290px}body.sbopen .toc{display:none}#sbScrim{display:none}}
+@media (max-width:640px){#sbOpen{top:auto;bottom:16px;left:10px;width:auto;min-height:44px;flex-direction:row;padding:0 12px}}
+@media print{#side,#sbOpen,#sbScrim,.pnav .pg,.pnav .pc{display:none!important}body.sbopen{padding-left:0}}
+@media print{.bar,.toc,.ib,.sb,.pnums button,.modal,#toast,.memo:not(.has){display:none!important}
  [hidden]{display:block!important}.card{break-inside:avoid-page}.sec-body,.cfold{display:block!important}}
 </style>
 </head>
@@ -194,14 +226,14 @@ footer li{margin:3px 0}
 <header class="wrap top">
 <div class="home"><a href="../index.html">1-2 기말 홈</a><a href="Code_problems.html">문제모음 풀이 화면</a><a href="CLAUDE_final-prereq.html">기말 선수개념</a></div>
 <h1>미적분학(2) 기말 개념 정리</h1>
-<p>슬라이드 14장(다중적분) · 15장(벡터 미적분) 순서 그대로입니다. 개념마다 대표 문제를 하나씩 보이게 두었고(문제모음 문제가 먼저, 없으면 슬라이드 예제), 나머지 문제와 모든 해설은 접어 두었습니다.</p>
+<p>슬라이드 14장(다중적분) · 15장(벡터 미적분) 순서 그대로입니다. 개념마다 딸린 문제를 한 번에 하나씩 보여 주고(문제모음 문제가 먼저, 그다음 슬라이드 예제) ‹ › 로 넘깁니다. 해설은 처음부터 펼쳐 둡니다.</p>
 <p>문제모음에 문제가 하나도 없는 절(14.4 · 14.9 · 15.1 · 15.10)은 접혀 있습니다. ★ 북마크와 메모는 이 기기의 브라우저에만 저장됩니다.</p>
 </header>
 
 <div class="bar"><div class="wrap">
 <div class="row">
 <input id="q" type="search" placeholder="검색: 야코비안, 그린, 구면좌표, curl, (57), 발산 …" autocomplete="off" aria-label="개념·문제 검색">
-<button class="btn" id="allBtn" type="button" aria-pressed="false">모든 문제·해설 펼치기<span class="kh">⇧E</span></button>
+<button class="btn" id="allBtn" type="button" aria-pressed="false">해설 모두 접기<span class="kh">⇧E</span></button>
 <button class="btn" id="npBtn" type="button" aria-pressed="false">접힌 절 펼치기<span class="kh">U</span></button>
 <button class="btn" id="helpBtn" type="button">단축키<span class="kh">?</span></button>
 </div>
@@ -213,10 +245,13 @@ footer li{margin:3px 0}
 <span id="cnt"></span>
 </div>
 <div class="hints" id="hints">
-<span><kbd>/</kbd> 검색</span><span><kbd>J</kbd><kbd>K</kbd> 개념 이동</span><span><kbd>Space</kbd> 대표 문제 해설</span><span><kbd>E</kbd> 이 개념 문제 모두</span><span><kbd>B</kbd> 북마크</span><span><kbd>N</kbd> 메모</span><span><kbd>?</kbd> 전체 단축키</span><span><kbd class="mod">⌥</kbd> 꾹 단축키 표시</span>
+<span><kbd>/</kbd> 검색</span><span><kbd>J</kbd><kbd>K</kbd> 개념 이동</span><span><kbd>←</kbd><kbd>→</kbd> 문제 넘기기</span><span><kbd>Space</kbd> 해설 접기·펼치기</span><span><kbd>L</kbd> 목차</span><span><kbd>B</kbd> 북마크</span><span><kbd>N</kbd> 메모</span><span><kbd>?</kbd> 전체 단축키</span><span><kbd class="mod">⌥</kbd> 꾹 단축키 표시</span>
 </div>
 </div></div>
 
+<aside id="side" aria-label="목차"><div class="sdh"><b>목차</b><a href="../index.html">홈</a><button class="ib" id="sbClose" type="button" aria-label="목차 닫기" title="목차 닫기 (L)">닫기</button></div><div id="slist"></div></aside>
+<button id="sbOpen" type="button" aria-label="목차 열기" title="목차 열기 (L)" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>목차</span></button>
+<div id="sbScrim" hidden></div>
 <main class="wrap">
 <nav class="toc" id="toc" aria-label="절 바로가기"></nav>
 <p id="empty" hidden>맞는 개념이 없습니다. 다른 말(한글·영어·기호)로 찾아보세요.</p>
@@ -270,15 +305,15 @@ function stepsHTML(p){
   return '<p class="mine">직접 풀이</p>'+p.s.map(s=>'<div class="step">'+(s[0]?'<p class="slab">'+s[0]+'</p>':'')+'$$'+s[1]+'$$</div>').join('')+
     (p.n?'<p class="side">'+p.n+'</p>':'')+'<div class="answer"><span class="k">답</span><span>'+p.a+'</span></div>';
 }
-function pbHTML(kind,id,rep){
+function pbHTML(kind,id,rep,i){
   const p=kind==='P'?C.P[id]:C.E[id];
   const head=kind==='P'
     ?'<span class="pn">('+id+')</span><span class="t">문제모음</span>'+(rep?'<span class="t rep">대표</span>':'')+'<a href="Code_problems.html#'+id+'">문제 화면에서 풀기</a>'
     :'<span class="pn">'+esc(p.src)+'</span><span class="t ex">슬라이드 예제</span>'+(rep?'<span class="t rep">대표</span>':'');
   const fig=p.f&&window.C2F&&C2F[p.f]?'<figure class="fig-wrap">'+C2F[p.f]()+'<figcaption>직접 그린 그림</figcaption></figure>':'';
-  return '<div class="pb" id="'+(kind==='P'?'p'+id:id)+'" data-k="'+kind+'" data-id="'+id+'"><div class="ph">'+head+'</div>'+
+  return '<div class="pb" id="'+(kind==='P'?'p'+id:id)+'" data-k="'+kind+'" data-id="'+id+'" data-i="'+i+'"'+(i?' hidden':'')+'><div class="ph">'+head+'</div>'+
     '<div class="pq"><p>'+p.q+'</p></div>'+fig+
-    '<button class="sb" type="button" aria-expanded="false">해설 보기</button><div class="sol" hidden></div></div>';
+    '<button class="sb" type="button" aria-expanded="true">해설 접기</button><div class="sol"></div></div>';
 }
 let html='',toc='';
 C.secs.forEach(s=>{
@@ -294,7 +329,6 @@ C.secs.forEach(s=>{
     const probs=c.probs.map(String),exs=c.ex;
     const repK=probs.length?'P':(exs.length?'E':null);
     const repId=repK==='P'?probs[0]:repK==='E'?exs[0]:null;
-    const others=[].concat(probs.slice(repK==='P'?1:0).map(n=>['P',n]),exs.slice(repK==='E'?1:0).map(e=>['E',e]));
     const fold=!repK && cid!=='c15a0';
     const imgs=c.imgs.length?'<div class="imgs">'+c.imgs.map(i=>'<figure><img src="img/'+i[0]+'.webp" width="'+i[1]+'" height="'+i[2]+'" loading="lazy" decoding="async" alt="'+esc(i[3])+'"><figcaption>'+esc(i[3])+'</figcaption></figure>').join('')+'</div>':'';
     const body='<div class="cbody">'+c.body.replace(/<table class="sum">/g,'<div class="tblw"><table class="sum">').replace(/<\/table>/g,'</table></div>')+'</div>';
@@ -302,25 +336,29 @@ C.secs.forEach(s=>{
     const inner=repK?body+imgs:'<div class="solo-g'+(imgs?' hasimg':'')+'">'+body+(imgs?'<div class="simgs">'+imgs+'</div>':'')+'</div>';
     const memo='<div class="memo'+(MEMO[cid]?' has':'')+'"'+(MEMO[cid]?'':' hidden')+'><textarea aria-label="'+esc(strip(c.t))+' 메모" placeholder="내 메모 (자동 저장)">'+esc(MEMO[cid]||'')+'</textarea><small>이 기기 브라우저에만 저장됩니다.</small></div>';
     const restP=probs.slice(repK==='P'?1:0),restE=exs.slice(repK==='E'?1:0);
-    const moreHTML=restP.map(n=>pbHTML('P',n,false)).join('')+
-      (restE.length&&repK==='P'?'<p class="grp">슬라이드 예제</p>':'')+restE.map(e=>pbHTML('E',e,false)).join('');
+    /* 한 번에 한 문제: 문제모음 먼저, 그다음 슬라이드 예제 */
+    const pages=repK?[[repK,repId]].concat(restP.map(n=>['P',n]),restE.map(e=>['E',e])):[];
+    const chip=(p,i)=>p[0]==='P'
+      ?'<button type="button" data-pi="'+i+'" aria-current="'+(i===0)+'" class="'+(PBM[p[1]]?'bm ':'')+(PDONE[p[1]]?'done':'')+'" title="문제모음 ('+p[1]+')'+(PBM[p[1]]?' · 문제 화면에서 북마크함':'')+(PDONE[p[1]]?' · 풀었음':'')+'">('+p[1]+')</button>'
+      :'<button type="button" data-pi="'+i+'" aria-current="'+(i===0)+'" class="ex" title="슬라이드 '+esc(C.E[p[1]].src)+'">'+esc(C.E[p[1]].src.replace(/^\S+\s*/,''))+'</button>';
+    const navHTML=pages.length>1?'<div class="pnav"><button class="pg pv" type="button" aria-label="이전 문제" title="이전 문제 (←)" disabled>‹</button><span class="pc">1 / '+pages.length+'</span><button class="pg nx" type="button" aria-label="다음 문제" title="다음 문제 (→)">›</button>'+
+      '<div class="pnums">'+pages.map(chip).join('')+'</div></div>':'';
     html+='<article class="card'+(repK?' two':'')+'" id="'+cid+'" tabindex="-1">'+
       '<header><h3><span class="cn">'+s.id+'.'+(ci+1)+'</span>'+c.t+'</h3>'+
       (probs.length?'<span class="badge on">문제모음 '+probs.length+'</span>':'<span class="badge">문제모음 없음</span>')+
       '<button class="ib memo-b'+(MEMO[cid]?' has':'')+'" type="button" title="메모 (N)" aria-expanded="'+(!!MEMO[cid])+'">메모</button>'+
       '<button class="ib star" type="button" title="북마크 (B)" aria-label="북마크" aria-pressed="'+(!!BM[cid])+'">★</button></header>'+
       '<div class="cl">'+(fold?'<button class="sb cfb" type="button" aria-expanded="false">개념 펼치기</button><div class="cfold" hidden>'+inner+'</div>':inner)+memo+'</div>'+
-      (repK?'<div class="cr"><div class="probs">'+
-        '<div class="pnums">'+(probs.length?'문제모음 '+probs.map(n=>'<button type="button" data-go="p'+n+'" class="'+(PBM[n]?'bm ':'')+(PDONE[n]?'done':'')+'" title="'+(PBM[n]?'문제 화면에서 북마크함 · ':'')+(PDONE[n]?'풀었음':'')+'">('+n+')</button>').join(''):'슬라이드 예제')+
-        '<span class="sp"></span>'+('<button class="allb" type="button" aria-expanded="false">'+(others.length?'다른 문제 '+others.length+'개와 해설 모두 펼치기':'해설 펼치기')+'<span class="kh">E</span></button>')+'</div>'+
-        pbHTML(repK,repId,true)+
-        (others.length?'<div class="more" hidden>'+moreHTML+'</div>':'')+
-      '</div></div>':'')+
+      (repK?'<div class="cr"><div class="probs" data-i="0">'+navHTML+pages.map((p,i)=>pbHTML(p[0],p[1],i===0,i)).join('')+'</div></div>':'')+
       '</article>';
   });
   html+='</div></section>';
 });
 $('#toc').innerHTML=toc;$('#secs').innerHTML=html;
+/* 목차 사이드바 */
+$('#slist').innerHTML=C.secs.map(s=>'<div class="ss'+(npSecs.has(s.id)?' np':'')+'" data-sec="'+s.id+'"><a class="sst" href="#s'+s.id.replace('.','-')+'"><b>'+s.id+'</b><span>'+esc(s.t)+'</span></a>'+
+  s.cards.map((cid,ci)=>{const c=C.cards[cid],n=c.probs.length+c.ex.length;return '<a class="si" href="#'+cid+'" data-c="'+cid+'"><span class="n">'+s.id+'.'+(ci+1)+'</span><span class="tt">'+c.t+'</span>'+
+    '<span class="st">'+(BM[cid]?'★':'')+'</span>'+(n?'<span class="q" title="딸린 문제 '+n+'개">'+n+'</span>':'')+'</a>';}).join('')+'</div>').join('');
 
 const cards=$$('.card'),secs=$$('.sec');
 const hay=new Map();
@@ -333,34 +371,46 @@ cards.forEach(cd=>{
 
 /* 2) 조판: 보이는 부분만 먼저, 접힌 해설은 펼칠 때 */
 function ts(el){if(!el||el.dataset.ts)return;el.dataset.ts='1';window.typeset(el);}
-$$('.cbody,.ph,.pq,.card h3,.imgs figcaption').forEach(el=>{if(!el.closest('.more'))ts(el);});
+$$('.cbody,.card h3,.imgs figcaption').forEach(ts);
 ts($('footer'));
 
 /* 3) 동작 */
-let filt='',cur=null,allOpen=false,npOpen=false;
+let filt='',cur=null,solOpen=true,npOpen=false;
 function openSec(sec,open){
   const b=sec.querySelector('.sh'),body=sec.querySelector('.sec-body');
   body.hidden=!open;b.setAttribute('aria-expanded',String(open));b.querySelector('.tw').textContent=open?'접기':'펼치기';
   if(open)window.fitMath&&window.fitMath(body);
 }
-function openSol(pb,open){
+/* 해설: 기본은 펼침(solOpen). 한 문제만 따로 접거나 펴면 pb.dataset.open 에 기억 */
+function drawSol(pb){
   const b=pb.querySelector('.sb'),s=pb.querySelector('.sol');
-  if(open===undefined)open=s.hidden;
+  const open=pb.dataset.open?pb.dataset.open==='1':solOpen;
   if(open&&!s.dataset.ts){const p=pb.dataset.k==='P'?C.P[pb.dataset.id]:C.E[pb.dataset.id];s.innerHTML=stepsHTML(p);ts(s);}
   s.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'해설 접기':'해설 보기';
-  if(open)window.fitMath&&window.fitMath(s);
+  if(open&&pb.offsetParent!==null)window.fitMath&&window.fitMath(s);
 }
-function openCardAll(cd,open){
-  const b=cd.querySelector('.allb');if(!b)return false;
-  if(open===undefined)open=b.getAttribute('aria-expanded')!=='true';
-  const m=cd.querySelector('.more');
-  if(m){if(open){$$('.ph,.pq',m).forEach(ts);}m.hidden=!open;}
-  $$('.pb',cd).forEach(pb=>openSol(pb,open));
-  b.setAttribute('aria-expanded',String(open));
-  const n=$$('.more .pb',cd).length;
-  b.firstChild.textContent=open?(n?'다른 문제와 해설 모두 접기':'해설 접기'):(n?'다른 문제 '+n+'개와 해설 모두 펼치기':'해설 펼치기');
+function openSol(pb,open){
+  if(open===undefined)open=pb.querySelector('.sol').hidden;
+  pb.dataset.open=open?'1':'0';drawSol(pb);
+}
+/* 문제 넘기기: 카드의 i번째 문제만 보이게 */
+function showPage(cd,i){
+  const pr=cd.querySelector('.probs');if(!pr)return false;
+  const pbs=$$('.pb',pr),n=pbs.length;i=Math.max(0,Math.min(n-1,i));
+  pbs.forEach((pb,k)=>pb.hidden=k!==i);
+  const pb=pbs[i];ts(pb.querySelector('.ph'));ts(pb.querySelector('.pq'));drawSol(pb);
+  pr.dataset.i=i;
+  const pc=pr.querySelector('.pc');if(pc)pc.textContent=(i+1)+' / '+n;
+  const pv=pr.querySelector('.pv'),nx=pr.querySelector('.nx');if(pv){pv.disabled=i===0;nx.disabled=i===n-1;}
+  $$('.pnums button',pr).forEach(b=>b.setAttribute('aria-current',String(+b.dataset.pi===i)));
+  const cr=cd.querySelector('.cr');if(cr)cr.scrollTop=0;
+  window.fitMath&&window.fitMath(pb);
   return true;
 }
+function pageStep(cd,d){const pr=cd&&cd.querySelector('.probs');if(!pr)return false;
+  const i=+pr.dataset.i,n=$$('.pb',pr).length;if(n<2){toast('이 개념에는 문제가 하나뿐입니다');return true;}
+  if(i+d<0||i+d>=n){toast(d>0?'마지막 문제입니다':'첫 문제입니다');return true;}
+  showPage(cd,i+d);return true;}
 function openCardFold(cd,open){
   const b=cd.querySelector('.cfb');if(!b)return;
   const f=cd.querySelector('.cfold');if(open===undefined)open=f.hidden;
@@ -383,6 +433,8 @@ function render(){
     if(terms.length||filt){if(k)openSec(sec,true);}
     else openSec(sec,sec.dataset.manual?sec.dataset.manual==='1':(npOpen||!sec.classList.contains('np')));
   });
+  $$('.si').forEach(a=>{const cd=document.getElementById(a.dataset.c);a.hidden=cd.hidden;});
+  $$('.ss').forEach(d=>d.hidden=!d.querySelector('.si:not([hidden])'));
   $('#empty').hidden=n>0;
   $('#cnt').textContent=(terms.length?'검색 ':'')+n+'개 개념';
   if(cur&&cur.offsetParent===null)setCur(null);
@@ -400,18 +452,20 @@ function step(d){
 }
 function toggleBm(cd){if(!cd){toast('먼저 J/K 로 개념을 고르세요');return;}
   if(BM[cd.id])delete BM[cd.id];else BM[cd.id]=1;sv('c2c-bm',BM);
-  cd.querySelector('.star').setAttribute('aria-pressed',String(!!BM[cd.id]));toast(BM[cd.id]?'북마크했습니다':'북마크를 뺐습니다');}
+  cd.querySelector('.star').setAttribute('aria-pressed',String(!!BM[cd.id]));{const a=document.querySelector('.si[data-c="'+cd.id+'"] .st');if(a)a.textContent=BM[cd.id]?'★':'';}toast(BM[cd.id]?'북마크했습니다':'북마크를 뺐습니다');}
 function toggleMemo(cd,focus){if(!cd){toast('먼저 J/K 로 개념을 고르세요');return;}
   const m=cd.querySelector('.memo'),b=cd.querySelector('.memo-b');
   if(m.hidden||focus){m.hidden=false;b.setAttribute('aria-expanded','true');m.querySelector('textarea').focus();}
   else if(!MEMO[cd.id]){m.hidden=true;b.setAttribute('aria-expanded','false');}
   else m.querySelector('textarea').focus();
 }
-function toggleAll(){allOpen=!allOpen;
-  if(allOpen){npOpen=true;$('#npBtn').setAttribute('aria-pressed','true');render();}
-  cards.forEach(cd=>{openCardAll(cd,allOpen);openCardFold(cd,allOpen);});
-  const b=$('#allBtn');b.setAttribute('aria-pressed',String(allOpen));b.firstChild.textContent=allOpen?'모든 문제·해설 접기':'모든 문제·해설 펼치기';
-  toast(allOpen?'모든 문제와 해설을 펼쳤습니다':'모두 접었습니다');}
+function toggleAll(){solOpen=!solOpen;
+  $$('.pb').forEach(pb=>{delete pb.dataset.open;if(!pb.hidden||pb.querySelector('.sol').dataset.ts)drawSol(pb);});
+  const b=$('#allBtn');b.setAttribute('aria-pressed',String(!solOpen));b.firstChild.textContent=solOpen?'해설 모두 접기':'해설 모두 펼치기';
+  toast(solOpen?'해설을 모두 펼쳤습니다':'해설을 모두 접었습니다');}
+/* 인쇄: 접힌 절·개념 펼치고 모든 문제·해설 조판 */
+function prepPrint(){if(!npOpen)toggleNp();cards.forEach(cd=>openCardFold(cd,true));
+  $$('.pb').forEach(pb=>{ts(pb.querySelector('.ph'));ts(pb.querySelector('.pq'));pb.dataset.open='1';drawSol(pb);});}
 function toggleNp(){npOpen=!npOpen;secs.forEach(s=>delete s.dataset.manual);$('#npBtn').setAttribute('aria-pressed',String(npOpen));
   $('#npBtn').firstChild.textContent=npOpen?'접힌 절 다시 접기':'접힌 절 펼치기';render();}
 function setFilt(f){filt=filt===f?'':f;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f===filt)));render();}
@@ -428,7 +482,7 @@ function reveal(id,flash){
   if(el.offsetParent===null&&($('#q').value||filt)){$('#q').value='';filt='';$$('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f==='')));render();}
   const sec=el.closest('.sec');if(sec&&sec.querySelector('.sec-body').hidden){sec.dataset.manual='1';openSec(sec,true);}
   const cd=el.closest('.card');
-  if(el.classList.contains('pb')){const m=el.closest('.more');if(m&&m.hidden){$$('.ph,.pq',m).forEach(ts);m.hidden=false;const b=cd.querySelector('.allb');b.setAttribute('aria-expanded','true');b.firstChild.textContent='다른 문제와 해설 모두 접기';}
+  if(el.classList.contains('pb')){showPage(cd,+el.dataset.i);
     if(flash){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);}}
   if(cd)setCur(cd,false);
   el.scrollIntoView({behavior:'smooth',block:'start'});
@@ -437,7 +491,7 @@ function reveal(id,flash){
 
 /* 4) 도움말 */
 const KEYS=[['/','검색창으로 (⌘K / Ctrl+K 도 됨)'],['Esc','검색 지우기 · 선택 해제 · 창 닫기'],['J / K','다음 · 이전 개념 카드'],['G / ⇧G','첫 카드 · 마지막 카드'],
- ['Space 또는 Enter','선택한 카드의 대표 문제 해설 펼치기 · 접기'],['E','선택한 카드의 다른 문제와 해설 모두 펼치기 · 접기'],['⇧E','모든 카드의 문제·해설 펼치기 · 접기'],
+ ['← / →','선택한 카드의 이전 · 다음 문제'],['Space 또는 Enter','보고 있는 문제의 해설 접기 · 펼치기'],['⇧E','모든 해설 접기 · 펼치기'],['L','목차 사이드바 열기 · 닫기'],
  ['U','문제모음에 없어 접힌 절 펼치기 · 접기'],['B','선택한 카드 북마크'],['M','북마크만 보기'],['N','선택한 카드에 메모'],
  ['T','맨 위로'],['D','어두운 · 밝은 화면'],['= / -','글자 크게 · 작게'],['⇧0','글자 크기 처음대로'],['P','인쇄 (모두 펼쳐서)'],['H','안내줄 숨기기 · 보이기'],['?','이 도움말'],[ALT+' 꾹 (0.35초)','버튼 위에 단축키 표시']];
 $('#helpTbl').innerHTML=KEYS.map(k=>'<tr><td>'+k[0].split(/ (또는|\/) /).map(s=>s==='또는'||s==='/'?' '+s+' ':'<kbd>'+s+'</kbd>').join('')+'</td><td>'+k[1]+'</td></tr>').join('');
@@ -459,7 +513,9 @@ document.addEventListener('click',e=>{
   const sh=t.closest('.sh');if(sh){const sec=sh.closest('.sec');const open=sh.getAttribute('aria-expanded')!=='true';sec.dataset.manual=open?'1':'0';openSec(sec,open);return;}
   if(t.closest('.cfb')){openCardFold(cd);return;}
   const sb=t.closest('.sb');if(sb&&sb.closest('.pb')){openSol(sb.closest('.pb'));return;}
-  if(t.closest('.allb')){openCardAll(cd);return;}
+  if(t.closest('.pv')){pageStep(cd,-1);return;}
+  if(t.closest('.nx')){pageStep(cd,1);return;}
+  const pi=t.closest('[data-pi]');if(pi){showPage(cd,+pi.dataset.pi);return;}
   if(t.closest('.star')){toggleBm(cd);t.closest('.star').blur();return;}
   if(t.closest('.memo-b')){toggleMemo(cd);return;}
   const g=t.closest('[data-go]');if(g){reveal(g.dataset.go,true);history.replaceState(null,'','#'+g.dataset.go);return;}
@@ -481,6 +537,7 @@ const isField=el=>el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.isConte
 window.addEventListener('keydown',e=>{
   if(e.key==='Alt'){if(!altT&&!document.body.classList.contains('keys'))altT=setTimeout(()=>document.body.classList.add('keys'),350);return;}
   if(!help.hidden||!zm.hidden){if(e.key==='Escape'){e.preventDefault();closeModal();}return;}
+  if(e.key==='Escape'&&document.body.classList.contains('sbopen')&&!wideMQ.matches){e.preventDefault();toggleSide(false);return;}
   const mod=e.metaKey||e.ctrlKey,q=$('#q');
   if(mod&&e.code==='KeyK'){e.preventDefault();q.focus();q.select();return;}
   if(isField(document.activeElement)){
@@ -499,9 +556,14 @@ window.addEventListener('keydown',e=>{
     case 'Space':case 'Enter': {
       if(e.target.closest&&e.target.closest('button,a')){k=false;break;}
       if(!cur){const l=visible(),y=innerHeight*0.25;const c=l.find(x=>x.getBoundingClientRect().bottom>y&&x.querySelector('.pb'));if(c)setCur(c,false);}
-      const pb=cur&&cur.querySelector('.pb');if(pb)openSol(pb);else if(cur&&cur.querySelector('.cfb'))openCardFold(cur);else toast('이 개념에는 문제가 없습니다');
+      const pb=cur&&cur.querySelector('.pb:not([hidden])');if(pb)openSol(pb);else if(cur&&cur.querySelector('.cfb'))openCardFold(cur);else toast('이 개념에는 문제가 없습니다');
     } break;
-    case 'KeyE': if(sh)toggleAll();else if(!cur||!openCardAll(cur))toast('먼저 J/K 로 문제가 있는 개념을 고르세요'); break;
+    case 'KeyE': if(sh)toggleAll();else k=false; break;
+    case 'ArrowLeft':case 'ArrowRight': {
+      if(!cur){const l=visible(),y=innerHeight*0.25;const c=l.find(x=>x.getBoundingClientRect().bottom>y&&x.querySelector('.probs'));if(c)setCur(c,false);}
+      if(!cur||!pageStep(cur,e.code==='ArrowRight'?1:-1))toast('먼저 J/K 로 문제가 있는 개념을 고르세요');
+    } break;
+    case 'KeyL': toggleSide(); break;
     case 'KeyU': toggleNp(); break;
     case 'KeyB': toggleBm(cur); break;
     case 'KeyM': setFilt('bm'); break;
@@ -511,7 +573,7 @@ window.addEventListener('keydown',e=>{
     case 'Digit0': if(sh)zoom(0);else k=false; break;
     case 'Equal':case 'NumpadAdd': zoom(1); break;
     case 'Minus':case 'NumpadSubtract': zoom(-1); break;
-    case 'KeyP': if(!allOpen)toggleAll();setTimeout(()=>print(),80); break;
+    case 'KeyP': prepPrint();setTimeout(()=>print(),120); break;
     case 'KeyH': {const h=$('#hints');h.hidden=!h.hidden;toast(h.hidden?'안내줄 숨김 (H 로 다시 보기)':'안내줄 보임');} break;
     default: k=false;
   }
@@ -521,12 +583,38 @@ const altUp=()=>{clearTimeout(altT);altT=null;document.body.classList.remove('ke
 window.addEventListener('keyup',e=>{if(e.key==='Alt')altUp();});
 window.addEventListener('blur',altUp);
 
+/* 사이드바 열고 닫기: 맥북 등(마우스) 넓은 화면은 처음에 열림, 아이패드·폰(터치)은 닫힘. 직접 바꾸면 이 기기에 기억 */
+const wideMQ=matchMedia('screen and (min-width:1000px)');
+function toggleSide(open,save){
+  const b=document.body;if(open===undefined)open=!b.classList.contains('sbopen');
+  b.classList.toggle('sbopen',open);$('#sbOpen').setAttribute('aria-expanded',String(open));
+  $('#sbScrim').hidden=!(open&&!wideMQ.matches);
+  if(save!==false)sv('c2c-sb',open?1:0);
+  if(open){ts($('#slist'));const a=$('.si.on');a&&a.scrollIntoView({block:'nearest'});}
+  window.fitMath&&setTimeout(()=>window.fitMath(document),250);
+}
+$('#sbOpen').addEventListener('click',()=>toggleSide(true));
+$('#sbClose').addEventListener('click',()=>toggleSide(false));
+$('#sbScrim').addEventListener('click',()=>toggleSide(false));
+$('#slist').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const id=a.getAttribute('href').slice(1);
+  reveal(id,a.classList.contains('si'));history.replaceState(null,'','#'+id);if(!wideMQ.matches)toggleSide(false,false);});
+{const sb=ld('c2c-sb',null);const def=sb==null?(wideMQ.matches&&!matchMedia('(pointer:coarse)').matches):!!sb;toggleSide(def,false);}
+wideMQ.addEventListener&&wideMQ.addEventListener('change',()=>{$('#sbScrim').hidden=!(document.body.classList.contains('sbopen')&&!wideMQ.matches);});
+/* 지금 보는 카드를 목차에 표시 */
+const sideItems=new Map($$('.si').map(a=>[a.dataset.c,a]));
+let onItem=null,scT=0;
+function markSide(){scT=0;const y=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--barh'))||150)+40;
+  const c=visible().find(x=>x.getBoundingClientRect().bottom>y);const a=c&&sideItems.get(c.id);
+  if(a===onItem)return;onItem&&onItem.classList.remove('on');onItem=a;
+  if(a){a.classList.add('on');if(document.body.classList.contains('sbopen')){const sd=$('#side'),r=a.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-10)sd.scrollTop+=r.top-innerHeight/3;}}}
+addEventListener('scroll',()=>{if(!scT)scT=requestAnimationFrame(markSide);},{passive:true});
+cards.filter(cd=>cd.querySelector('.probs')).forEach(cd=>showPage(cd,0));
+
 /* 7) 시작 */
 /* 위 막대 높이를 CSS 변수로: 오른쪽 문제 쪽이 막대 바로 아래에 붙도록 */
 const bar=$('.bar');const setBarH=()=>document.documentElement.style.setProperty('--barh',bar.offsetHeight+'px');
 setBarH();window.addEventListener('resize',setBarH);if(window.ResizeObserver)new ResizeObserver(setBarH).observe(bar);
 /* 두 쪽 카드: 짧은 쪽을 붙임. 문제 쪽이 짧으면 .pin, 개념 쪽이 짧으면 .pinl (펼치고 접을 때마다 다시 잼) */
-const wideMQ=matchMedia('screen and (min-width:1000px)');
 function pinCard(cd){const cl=cd.querySelector('.cl'),pr=cd.querySelector('.cr .probs');if(!cl||!pr)return;const r=pr.offsetHeight<=cl.scrollHeight;cd.classList.toggle('pin',wideMQ.matches&&r);cd.classList.toggle('pinl',wideMQ.matches&&!r);}
 const twos=$$('.card.two');
 if(window.ResizeObserver){const ro=new ResizeObserver(es=>{const seen=new Set();es.forEach(e=>{const cd=e.target.closest('.card');if(!seen.has(cd)){seen.add(cd);pinCard(cd);}});});
