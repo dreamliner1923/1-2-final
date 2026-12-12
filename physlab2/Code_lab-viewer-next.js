@@ -182,7 +182,7 @@
     }
   }
 
-  /* 사진 배치: 사진을 순서대로 몇 줄로 나눌지 모든 경우를 보고, 칸(Wf×Hf) 안에서 사진이 가장 크게 나오는 것을 고른다.
+  /* 사진 배치: 사진을 순서대로 몇 줄로 나눌지 모든 경우를 보고, 칸(Wf×Hf) 안에서 사진이 고르게 크게 나오는 것을 고른다.
    * 한 줄의 사진은 높이를 같게 맞춘다. 원래 크기의 1.5배보다 키우지 않는다. */
   function capH(chars, w) { return Math.ceil(chars * 12.5 / Math.max(80, w)) * 19 + 4; }
   function figLayout(F, Wf, Hf) {
@@ -209,13 +209,15 @@
       var c = 0;
       row.idx.forEach(function (j) {
         var w = row.h * lay.F[j].w / lay.F[j].h;
-        area += w * row.h;
+        area += Math.log(Math.max(1, w * row.h));
         c = Math.max(c, capH(lay.F[j].cap, w));
       });
       row.c = c;
       tot += row.h + c;
     });
     tot += FGAP * (lay.rows.length - 1);
+    /* 넓이의 기하평균 × 개수: 한 장만 크고 나머지가 작아지는 배치보다 고르게 큰 배치를 고른다 */
+    area = lay.F.length * Math.exp(area / lay.F.length);
     lay.area = area; lay.tot = tot;
     return lay;
   }
