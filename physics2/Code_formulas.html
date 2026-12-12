@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="../assets/Code_site.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code_일반물리2 기말 공식집</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -174,7 +175,7 @@ footer{color:var(--mute);font-size:13px;padding-top:10px;padding-bottom:40px;bor
 <span id="cnt"></span>
 </div>
 <div class="hints" id="hints">
-<span><kbd>/</kbd> 검색</span><span><kbd>1</kbd>–<kbd>6</kbd> 강의노트</span><span><kbd>0</kbd> 전체</span><span><kbd>J</kbd><kbd>K</kbd> 공식 이동</span><span><kbd>Space</kbd> 유도</span><span><kbd>,</kbd><kbd>.</kbd> 노트 사진 넘기기</span><span><kbd>Q</kbd> 물음 탭</span><span><kbd>C</kbd> LaTeX 복사</span><span><kbd>B</kbd> 북마크</span><span><kbd class="mod">⌥</kbd> 꾹: 단축키 표시</span><span><kbd>?</kbd> 전체</span>
+<span><kbd>/</kbd> 검색</span><span><kbd>1</kbd>–<kbd>6</kbd> 강의노트</span><span><kbd>0</kbd> 전체</span><span><kbd>J</kbd><kbd>K</kbd> 공식 이동</span><span><kbd>Space</kbd> 유도</span><span><kbd>,</kbd><kbd>.</kbd> 노트 사진 넘기기</span><span><kbd>Q</kbd> 물음 탭</span><span><kbd>C</kbd> LaTeX 복사</span><span><kbd>B</kbd> 북마크</span><span><kbd>⇧H</kbd> 홈</span><span><kbd class="mod">⌥</kbd> 꾹: 단축키 표시</span><span><kbd>?</kbd> 전체</span>
 </div>
 </div></div>
 
@@ -992,7 +993,7 @@ const KEYS=[
  ['X','출제 표시만 보기 (다시 누르면 전체)'],['S','★ 중요만 보기'],['B','선택한 공식 북마크'],['M','북마크만 보기'],
  [', / .','노트 사진 · 물음 이전 · 다음 (가로 화면은 오른쪽 칸, 세로 화면은 공식 칸 안)'],['Q','노트 사진 ↔ 물음·예제 탭'],['V','지금 보는 노트 쪽 크게 보기 (Esc 로 닫기)'],
  ['C','선택한 공식의 LaTeX 복사'],['T','맨 위로'],['D','어두운 · 밝은 화면'],['= / -','글자 크게 · 작게'],['⇧0','글자 크기 처음대로'],
- ['P','인쇄 (유도까지 모두 펼쳐서 인쇄)'],['H','아래 안내줄 숨기기 · 보이기'],['?','이 도움말'],[ALT+' 꾹 (0.35초)','버튼 위에 단축키 표시']
+ ['P','인쇄 (유도까지 모두 펼쳐서 인쇄)'],['H','아래 안내줄 숨기기 · 보이기'],['⇧H','1-2 기말 홈으로'],['?','이 도움말'],[ALT+' 꾹 (0.35초)','버튼 위에 단축키 표시']
 ];
 $('#helpTbl').innerHTML=KEYS.map(k=>'<tr><td>'+k[0].split(/ (또는|\/) /).map(s=>s==='또는'||s==='/'?' '+s+' ':'<kbd>'+s+'</kbd>').join('')+'</td><td>'+k[1]+'</td></tr>').join('');
 const help=$('#help');let lastFocus=null;
@@ -1064,7 +1065,7 @@ window.addEventListener('keydown',e=>{
     case 'Equal':case 'NumpadAdd': zoom(1); break;
     case 'Minus':case 'NumpadSubtract': zoom(-1); break;
     case 'KeyP': if(!allOpen)toggleAll();setTimeout(()=>print(),50); break;
-    case 'KeyH': {const h=$('#hints');h.hidden=!h.hidden;toast(h.hidden?'안내줄 숨김 (H 로 다시 보기)':'안내줄 보임');} break;
+    case 'KeyH': if(sh){k=false;break;} {const h=$('#hints');h.hidden=!h.hidden;toast(h.hidden?'안내줄 숨김 (H 로 다시 보기)':'안내줄 보임');} break;
     default: k=false;
   }
   if(k)e.preventDefault();

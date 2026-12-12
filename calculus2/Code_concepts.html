@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="../assets/Code_site.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>미적2 기말 개념 정리</title>
@@ -245,7 +246,7 @@ body.sbopen #sbOpen{display:none}
 <span id="cnt"></span>
 </div>
 <div class="hints" id="hints">
-<span><kbd>/</kbd> 검색</span><span><kbd>J</kbd><kbd>K</kbd> 개념 이동</span><span><kbd>←</kbd><kbd>→</kbd> 문제 넘기기</span><span><kbd>Space</kbd> 해설 접기·펼치기</span><span><kbd>L</kbd> 목차</span><span><kbd>B</kbd> 북마크</span><span><kbd>N</kbd> 메모</span><span><kbd>?</kbd> 전체 단축키</span><span><kbd class="mod">⌥</kbd> 꾹 단축키 표시</span>
+<span><kbd>/</kbd> 검색</span><span><kbd>J</kbd><kbd>K</kbd> 개념 이동</span><span><kbd>←</kbd><kbd>→</kbd> 문제 넘기기</span><span><kbd>Space</kbd> 해설 접기·펼치기</span><span><kbd>L</kbd> 목차</span><span><kbd>B</kbd> 북마크</span><span><kbd>N</kbd> 메모</span><span><kbd>⇧H</kbd> 홈</span><span><kbd>?</kbd> 전체 단축키</span><span><kbd class="mod">⌥</kbd> 꾹 단축키 표시</span>
 </div>
 </div></div>
 
@@ -493,7 +494,7 @@ function reveal(id,flash){
 const KEYS=[['/','검색창으로 (⌘K / Ctrl+K 도 됨)'],['Esc','검색 지우기 · 선택 해제 · 창 닫기'],['J / K','다음 · 이전 개념 카드'],['G / ⇧G','첫 카드 · 마지막 카드'],
  ['← / →','선택한 카드의 이전 · 다음 문제'],['Space 또는 Enter','보고 있는 문제의 해설 접기 · 펼치기'],['⇧E','모든 해설 접기 · 펼치기'],['L','목차 사이드바 열기 · 닫기'],
  ['U','문제모음에 없어 접힌 절 펼치기 · 접기'],['B','선택한 카드 북마크'],['M','북마크만 보기'],['N','선택한 카드에 메모'],
- ['T','맨 위로'],['D','어두운 · 밝은 화면'],['= / -','글자 크게 · 작게'],['⇧0','글자 크기 처음대로'],['P','인쇄 (모두 펼쳐서)'],['H','안내줄 숨기기 · 보이기'],['?','이 도움말'],[ALT+' 꾹 (0.35초)','버튼 위에 단축키 표시']];
+ ['T','맨 위로'],['D','어두운 · 밝은 화면'],['= / -','글자 크게 · 작게'],['⇧0','글자 크기 처음대로'],['P','인쇄 (모두 펼쳐서)'],['H','안내줄 숨기기 · 보이기'],['⇧H','1-2 기말 홈으로'],['?','이 도움말'],[ALT+' 꾹 (0.35초)','버튼 위에 단축키 표시']];
 $('#helpTbl').innerHTML=KEYS.map(k=>'<tr><td>'+k[0].split(/ (또는|\/) /).map(s=>s==='또는'||s==='/'?' '+s+' ':'<kbd>'+s+'</kbd>').join('')+'</td><td>'+k[1]+'</td></tr>').join('');
 const help=$('#help'),zm=$('#zoom');let lastFocus=null;
 const openHelp=()=>{lastFocus=document.activeElement;help.hidden=false;$('#helpX').focus();};
@@ -574,7 +575,7 @@ window.addEventListener('keydown',e=>{
     case 'Equal':case 'NumpadAdd': zoom(1); break;
     case 'Minus':case 'NumpadSubtract': zoom(-1); break;
     case 'KeyP': prepPrint();setTimeout(()=>print(),120); break;
-    case 'KeyH': {const h=$('#hints');h.hidden=!h.hidden;toast(h.hidden?'안내줄 숨김 (H 로 다시 보기)':'안내줄 보임');} break;
+    case 'KeyH': if(sh){k=false;break;} {const h=$('#hints');h.hidden=!h.hidden;toast(h.hidden?'안내줄 숨김 (H 로 다시 보기)':'안내줄 보임');} break;
     default: k=false;
   }
   if(k)e.preventDefault();
