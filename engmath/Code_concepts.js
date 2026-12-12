@@ -236,13 +236,12 @@
   }
   function syncEgBtn() {
     var ds = $$("details.eg", mid), anyClosed = ds.some(function (d) { return !d.open; });
-    var hb = $("#egBtn"); hb.textContent = anyClosed ? "예 모두 펼치기" : "예 모두 접기";
+    var hb = $("#egBtn"); hb.innerHTML = "예 <span class=\"lg\">모두 </span>" + (anyClosed ? "펼치기" : "접기");
     hb.setAttribute("aria-pressed", String(ds.length > 0 && !anyClosed)); hb.disabled = !ds.length;
   }
   function syncAllBtn() {
     var ds = $$("details.pq", mid), anyClosed = ds.some(function (d) { return !d.open; });
-    var label = anyClosed ? "선수개념 모두 펼치기" : "선수개념 모두 접기";
-    var hb = $("#allBtn"); hb.textContent = label; hb.setAttribute("aria-pressed", String(!anyClosed)); hb.disabled = !ds.length;
+    var hb = $("#allBtn"); hb.innerHTML = "선수개념 <span class=\"lg\">모두 </span>" + (anyClosed ? "펼치기" : "접기"); hb.setAttribute("aria-pressed", String(!anyClosed)); hb.disabled = !ds.length;
     $$("[data-all]", mid).forEach(function (b) { b.textContent = anyClosed ? "모두 펼치기" : "모두 접기"; });
   }
 

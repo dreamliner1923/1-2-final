@@ -86,7 +86,7 @@ button{font:inherit;color:inherit}
 .th .kick{font-size:12px;color:var(--mute);margin:0}
 .th .kick a{text-decoration:none;font-weight:700}
 .th h2{font-size:clamp(22px,2.6vw,28px);line-height:1.25;margin:4px 0 0;font-weight:800;display:flex;gap:10px;align-items:baseline}
-.th h2 .tn{color:var(--ac);font-variant-numeric:tabular-nums}
+.th h2 .tn{color:var(--ac);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
 .th .en{margin:2px 0 0;color:var(--mute);font-size:15px;font-style:italic}
 .it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 14px;margin:12px 0}
 .it.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
@@ -210,7 +210,9 @@ button.ht{cursor:pointer;color:var(--ac);background:var(--acs);border-color:tran
   .exh{top:var(--hh)}
   #jumpEx{display:inline-flex;align-items:center;text-decoration:none}
   .hd .home,#crumb{display:none}
-  .hd h1{flex:1;font-size:15px}
+  .hd h1{flex:1;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .hd .lg{display:none}
+  #jumpEx,#egBtn,#allBtn{flex:none}
   #allBtn,#egBtn{padding:4px 8px;font-size:12px}
   .midin{padding:12px 12px 28px}
   .it{padding:10px 12px 12px}
@@ -227,8 +229,8 @@ button.ht{cursor:pointer;color:var(--ac);background:var(--acs);border-color:tran
   <h1>공업수학 기말 개념정리</h1>
   <span id="crumb"></span>
   <a id="jumpEx" class="ib" href="#exp">예제 ↓</a>
-  <button id="egBtn" class="ib" type="button" aria-pressed="false" title="단축키 E">예 모두 펼치기</button>
-  <button id="allBtn" class="ib" type="button" aria-pressed="false" title="단축키 P">선수개념 모두 펼치기</button>
+  <button id="egBtn" class="ib" type="button" aria-pressed="false" title="단축키 E">예 <span class="lg">모두 </span>펼치기</button>
+  <button id="allBtn" class="ib" type="button" aria-pressed="false" title="단축키 P">선수개념 <span class="lg">모두 </span>펼치기</button>
 </header>
 <div class="app">
 <aside id="side" aria-label="목차">
@@ -561,7 +563,7 @@ $$|(z^2+1)(z^2+9)|\ge(R^2-1)(R^2-9)\ \Rightarrow\ \left|\int_{C_R}\right|\le\fra
 
 <article class="tp" data-t="10" data-title="Integrals of ∫f(x)cos αx dx, ∫f(x)sin αx dx" data-ko="cos·sin이 곱해진 적분 (Fourier integral 꼴), indented contour" data-pages="#117–#122" data-ex="19.6-ex4 19.6-ex5 19.6-x2">
 <div class="it" data-n="10-1" data-sec="19.6" data-p="#117"><h3>$e^{i\alpha x}$로 묶어서 한 번에</h3>
-$$\int_{-\infty}^{\infty}f(x)e^{i\alpha x}dx=\int_{-\infty}^{\infty}f(x)\cos\alpha x\,dx+i\int_{-\infty}^{\infty}f(x)\sin\alpha x\,dx$$
+$$\begin{aligned}\int_{-\infty}^{\infty}f(x)e^{i\alpha x}dx&=\int_{-\infty}^{\infty}f(x)\cos\alpha x\,dx\\&\quad+i\int_{-\infty}^{\infty}f(x)\sin\alpha x\,dx\end{aligned}$$
 <p>풀이는 9번 주제와 같고, $f(z)e^{i\alpha z}$를 적분한 뒤 실수부(cos)·허수부(sin)를 고르는 단계만 더해진다.</p></div>
 <div class="it" data-n="10-2" data-sec="19.6" data-p="#117"><h3>Thm 19.6.2 Behavior of Integral as $R\to\infty$</h3>
 <p>$f=\frac{P}{Q}$, $\deg Q=m\ge n+1$ ($\deg P=n$), $\alpha&gt;0$, $C_R: z=Re^{i\theta}$, $0\le\theta\le\pi$ 이면</p>
@@ -1080,6 +1082,6 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <script defer src="data/Code_examples-2.js"></script>
 <script defer src="data/Code_examples-3.js"></script>
 <script defer src="data/Code_examples-4.js"></script>
-<script defer src="Code_concepts.js?v=3"></script>
+<script defer src="Code_concepts.js?v=4"></script>
 </body>
 </html>
