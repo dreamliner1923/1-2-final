@@ -930,7 +930,7 @@ if(book){var nx=document.querySelector(".pnav .nx");document.querySelector('[dat
  for(var i=0;i<cs.length;i++){var c=document.querySelector(".card.on");if(!c)break;var sec=c.closest("section");
   o.push((c.style.zoom?"Z"+c.style.zoom:"ok")+" room"+sec.clientHeight+" need"+sec.scrollHeight+" "+((c.querySelector("h3")||{}).textContent||c.id).slice(0,14));nx.click();}
  history.replaceState(null,"","#top");}
-var d=document.createElement("pre");d.id="qa";d.textContent="vw "+innerWidth+"x"+innerHeight+" book "+book+"\n"+o.join("\n");document.body.appendChild(d);d.style.cssText="position:fixed;z-index:99;left:0;top:0;font-size:9px;background:#ffe;max-height:100vh;overflow:auto;opacity:.92";
+var d=document.createElement("pre");d.id="qa";d.textContent="vw "+innerWidth+"x"+innerHeight+" book "+book+"\n"+o.join("\n");document.body.appendChild(d);d.style.cssText="position:fixed;z-index:99;right:0;bottom:60px;max-width:260px;max-height:40vh;font-size:9px;background:#ffe;max-height:100vh;overflow:auto;opacity:.92";
 },500);
 </script>
 </body>
