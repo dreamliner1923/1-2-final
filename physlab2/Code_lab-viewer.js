@@ -55,7 +55,7 @@
     }
     html += '</div></div>';
     if (it.f && it.f.length) html += '<div class="figs">' + it.f.map(figHTML).join("") + '</div>';
-    html += '<div class="memo"><label for="memoBox">메모 <small>이 기기에만 저장</small></label><span class="kh">M</span>' +
+    html += '<div class="memo"><label for="memoBox">메모 <small>자동 저장</small></label><span class="kh">M</span>' +
       '<textarea id="memoBox" rows="3" placeholder="헷갈린 점, 외울 것…">' + esc(S.memo[cur] || "") + '</textarea></div>';
     if (it.f && it.f.length) html += '<p class="credit">사진: 『일반물리실험(2)』 남형주, 북스힐 (교재 스캔)</p>';
     page.innerHTML = html;

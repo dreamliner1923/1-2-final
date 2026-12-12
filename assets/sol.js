@@ -53,7 +53,7 @@
       (p.tags && p.tags.length ? '<div class="qtags" aria-label="선수개념 바로가기">' + p.tags.map(function (t) {
         return '<a class="tag" href="CLAUDE_final-prereq.html#' + t[1] + '">#' + esc(t[0]) + '</a>';
       }).join("") + '</div>' : '') +
-      '<div class="memo"><label for="memoBox">메모 <small>이 기기에만 저장</small></label>' +
+      '<div class="memo"><label for="memoBox">메모 <small>자동 저장</small></label>' +
       '<textarea id="memoBox" rows="3" placeholder="막힌 곳, 실수, 다시 볼 점…">' + esc(S.memo[cur] || "") + '</textarea></div>';
     window.typeset(qPane);
     if (window.FigFit) FigFit.apply(qPane);

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script src="../assets/Code_site.js?v=2"></script>
+<script src="../assets/Code_site.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>미적2 기말 개념 정리</title>
@@ -228,7 +228,7 @@ body.sbopen #sbOpen{display:none}
 <div class="home"><a href="../index.html">1-2 기말 홈</a><a href="Code_problems.html">문제모음 풀이 화면</a><a href="CLAUDE_final-prereq.html">기말 선수개념</a></div>
 <h1>미적분학(2) 기말 개념 정리</h1>
 <p>슬라이드 14장(다중적분) · 15장(벡터 미적분) 순서 그대로입니다. 개념마다 딸린 문제를 한 번에 하나씩 보여 주고(문제모음 문제가 먼저, 그다음 슬라이드 예제) ‹ › 로 넘깁니다. 해설은 처음부터 펼쳐 둡니다.</p>
-<p>문제모음에 문제가 하나도 없는 절(14.4 · 14.9 · 15.1 · 15.10)은 접혀 있습니다. ★ 북마크와 메모는 이 기기의 브라우저에만 저장됩니다.</p>
+<p>문제모음에 문제가 하나도 없는 절(14.4 · 14.9 · 15.1 · 15.10)은 접혀 있습니다. ★ 북마크와 메모는 이 기기에 저장되고, 첫 화면에서 기기 동기화를 켜면 다른 기기와 맞춰집니다.</p>
 </header>
 
 <div class="bar"><div class="wrap">
@@ -335,7 +335,7 @@ C.secs.forEach(s=>{
     const body='<div class="cbody">'+c.body.replace(/<table class="sum">/g,'<div class="tblw"><table class="sum">').replace(/<\/table>/g,'</table></div>')+'</div>';
     /* 문제가 있으면 개념(왼쪽)·문제(오른쪽) 두 쪽, 없으면 글(왼쪽)·그림(오른쪽) */
     const inner=repK?body+imgs:'<div class="solo-g'+(imgs?' hasimg':'')+'">'+body+(imgs?'<div class="simgs">'+imgs+'</div>':'')+'</div>';
-    const memo='<div class="memo'+(MEMO[cid]?' has':'')+'"'+(MEMO[cid]?'':' hidden')+'><textarea aria-label="'+esc(strip(c.t))+' 메모" placeholder="내 메모 (자동 저장)">'+esc(MEMO[cid]||'')+'</textarea><small>이 기기 브라우저에만 저장됩니다.</small></div>';
+    const memo='<div class="memo'+(MEMO[cid]?' has':'')+'"'+(MEMO[cid]?'':' hidden')+'><textarea aria-label="'+esc(strip(c.t))+' 메모" placeholder="내 메모 (자동 저장)">'+esc(MEMO[cid]||'')+'</textarea><small>자동 저장, 첫 화면에서 기기 동기화를 켜면 다른 기기와 맞춰집니다.</small></div>';
     const restP=probs.slice(repK==='P'?1:0),restE=exs.slice(repK==='E'?1:0);
     /* 한 번에 한 문제: 문제모음 먼저, 그다음 슬라이드 예제 */
     const pages=repK?[[repK,repId]].concat(restP.map(n=>['P',n]),restE.map(e=>['E',e])):[];

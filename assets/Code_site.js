@@ -69,6 +69,7 @@
   var force = false;
   try { force = sessionStorage.getItem(P + "force") === PATH; sessionStorage.removeItem(P + "force"); } catch (e) { }
   var restoring = false;
+  window.Code_site.plainOpen = force || (!location.hash && !location.search);   /* 주소에 # 없이 연 경우: 보던 곳으로 이어 보기 */
   if (saved && (force || (!location.hash && !location.search) || saved.h === location.hash)) {
     restoring = true;
     if (saved.h && saved.h !== location.hash) { try { history.replaceState(null, "", location.pathname + location.search + saved.h); } catch (e) { } }
@@ -208,5 +209,17 @@
     if (used[e.key]) stale = true;
   });
   document.addEventListener("visibilitychange", function () { if (!document.hidden && stale) { stale = false; reloadSoon(); } });
+  /* ---------- 기기 동기화 (토큰이 있는 기기, 또는 첫 화면에서만 불러옴) ---------- */
+  var syncLoaded = false;
+  function loadSync() {
+    if (syncLoaded || !LS) return;
+    syncLoaded = true;
+    var sc = document.createElement("script");
+    sc.src = new URL("assets/Code_sync.js?v=1", ROOT).href; sc.async = true;
+    (document.head || document.documentElement).appendChild(sc);
+  }
+  if (LS && (oGet.call(LS, "site12-sync:token") || isHome(new URL(location.href)))) loadSync();
+  window.addEventListener("storage", function (e) { if (e.key === "site12-sync:token" && e.newValue) loadSync(); });
+
   document.addEventListener("focusout", function () { setTimeout(function () { if (stale && !document.hidden && !typing()) { stale = false; reloadSoon(); } }, 50); });
 })();

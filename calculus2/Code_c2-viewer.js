@@ -43,7 +43,7 @@
       (p.f && window.C2F && C2F[p.f] ? '<figure class="fig-wrap">' + C2F[p.f]() + '<figcaption>직접 그린 그림</figcaption></figure>' : '') +
       '<div class="qmeta"><a class="xlink" href="Code_concepts.html#' + p.c + '">개념: ' + esc(c.t.replace(/\$[^$]*\$/g, "").trim()) + '</a>' +
       '<span class="src">문제모음 (' + cur + ')</span></div>' +
-      '<div class="memo"><label for="memoBox">메모 <small>이 기기에만 저장</small></label>' +
+      '<div class="memo"><label for="memoBox">메모 <small>자동 저장</small></label>' +
       '<textarea id="memoBox" rows="3" placeholder="막힌 곳, 실수, 다시 볼 점…">' + esc(S.memo[cur] || "") + '</textarea></div>';
     window.typeset(qPane);
     if (window.FigFit) FigFit.apply(qPane);
