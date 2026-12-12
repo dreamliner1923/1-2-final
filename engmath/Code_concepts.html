@@ -280,7 +280,7 @@ $$f^{(n)}(z_0)=\frac{n!}{2\pi i}\oint_C\frac{f(z)}{(z-z_0)^{n+1}}\,dz$$
 <p>계산용: $\displaystyle\oint_C\frac{f(z)}{(z-z_0)^{n+1}}dz=\frac{2\pi i}{n!}f^{(n)}(z_0)$. 증명은 $n=1$만: 차분몫에 Thm 18.4.1을 넣고 ML로 $\Delta z\to0$.</p></div>
 <div class="it" data-n="1-5" data-sec="18.4" data-p="#66"><h3>$C$가 simple closed가 아닐 때 (8자 경로)</h3>
 <p>$C$를 simple closed contour $C_1$, $C_2$로 나눠 각각 공식을 쓴다. 시계 방향으로 도는 고리는 부호가 바뀐다.</p>
-$$\oint_C\frac{z^3+3}{z(z-i)^2}dz=-\oint_{C_1}\frac{\frac{z^3+3}{(z-i)^2}}{z}dz+\oint_{C_2}\frac{\frac{z^3+3}{z}}{(z-i)^2}dz=-I_1+I_2$$
+$$\begin{aligned}\oint_C\frac{z^3+3}{z(z-i)^2}dz&=-\oint_{C_1}\frac{\frac{z^3+3}{(z-i)^2}}{z}dz+\oint_{C_2}\frac{\frac{z^3+3}{z}}{(z-i)^2}dz\\ &=-I_1+I_2\end{aligned}$$
 <p class="sub">$I_1$은 Thm 18.4.1 ($z_0=0$), $I_2$는 Thm 18.4.2 ($z_0=i$, $n=1$).</p></div>
 <div class="pre-list">
 <p class="pu" data-c="c-domain">Thm 18.4.1·18.4.2 조건 (i): $f$ is analytic in a <b>simply connected</b> domain $D$ (#61, #64).</p>
@@ -317,7 +317,7 @@ $$L=\lim_{n\to\infty}\left|\frac{z_{n+1}}{z_n}\right|\quad\text{또는}\quad L=\
 <p>$L&lt;1$: converges absolutely. $L&gt;1$ or $L=\infty$: diverges. $L=1$: inconclusive.</p></div>
 <div class="it" data-n="2-6" data-sec="19.1" data-p="#72–#73"><h3>Power Series와 Circle of Convergence</h3>
 <p>$\sum_{k=0}^\infty a_k(z-z_0)^k$: power series centered at $z_0$. Circle of convergence $|z-z_0|=R$ (radius of convergence, RoC): 안 $|z-z_0|&lt;R$은 absolutely converge, 밖 $|z-z_0|&gt;R$은 diverge. $R$은 $0$ (only $z=z_0$), 유한, $\infty$ (모든 $z$) 중 하나.</p>
-$$\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|=L\ \Rightarrow\ R=\frac1L\quad(L=0\Rightarrow R=\infty,\ L=\infty\Rightarrow R=0)$$</div>
+$$\begin{gathered}\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|=L\ \Rightarrow\ R=\frac1L\\ (L=0\Rightarrow R=\infty,\ L=\infty\Rightarrow R=0)\end{gathered}$$</div>
 <div class="pre-list">
 <p class="pu" data-c="c-lim">수열 극한의 정의가 함수 극한과 같은 꼴: $\forall\varepsilon&gt;0\ \exists N:\ n&gt;N\Rightarrow|z_n-L|&lt;\varepsilon$.</p>
 <p class="pu" data-c="c-conj">ex2: 분모의 켤레 $n-2i$를 곱해 실수부·허수부로 나눈다 (#68).</p>
@@ -337,7 +337,7 @@ $$f(z)=\sum_{k=0}^{\infty}\frac{f^{(k)}(z_0)}{k!}(z-z_0)^k\qquad(z_0=0:\ \text{M
 <div class="it" data-n="3-3" data-sec="19.2" data-p="#75–#76"><h3>Thm 19.2.4 Taylor's Theorem</h3>
 <p>(i) $f$ is analytic in $D$, (ii) $z_0\in D$ 이면 $f$는 위 Taylor series로 표현되고, 이 전개는 $D$ 안에 들어가는 가장 큰 원(center $z_0$, radius $R$)에서 성립. 즉 $R$은 $z_0$에서 가장 가까운 singularity까지의 거리.</p></div>
 <div class="it" data-n="3-4" data-sec="19.2" data-p="#77"><h3>꼭 외울 Maclaurin series</h3>
-$$e^z=\sum_{k=0}^\infty\frac{z^k}{k!},\qquad \sin z=\sum_{k=0}^\infty\frac{(-1)^kz^{2k+1}}{(2k+1)!},\qquad \cos z=\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!}$$
+$$\begin{gathered}e^z=\sum_{k=0}^\infty\frac{z^k}{k!},\\ \sin z=\sum_{k=0}^\infty\frac{(-1)^kz^{2k+1}}{(2k+1)!},\\ \cos z=\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!}\end{gathered}$$
 <p>셋 다 entire라서 모든 $z$에서 성립 ($R=\infty$).</p></div>
 <div class="it" data-n="3-5" data-sec="19.2" data-p="#77–#78"><h3>아는 급수로 만들기</h3>
 <p>ex1: $\dfrac{1}{(1-z)^2}=\dfrac{d}{dz}\dfrac{1}{1-z}=\sum_{k=1}^\infty kz^{k-1}$ ($|z|&lt;1$), 항별 미분 (Thm 19.2.3).</p>
@@ -356,7 +356,7 @@ $$\frac{1}{1-z}=\frac{1}{(1-2i)-(z-2i)}=\frac{1}{1-2i}\cdot\frac{1}{1-\frac{z-2i
 <li>Isolated singularity: 그 점 둘레의 deleted neighborhood (punctured open disk) $0&lt;|z-z_0|&lt;R$에서는 $f$가 analytic.</li></ul>
 <p class="sub">예: $\frac{z}{z^2+4}$의 $z=\pm2i$는 $0&lt;|z\mp2i|&lt;1$에서 analytic이므로 isolated singularities.</p></div>
 <div class="it" data-n="4-2" data-sec="19.3" data-p="#80"><h3>Principal Part와 Analytic Part</h3>
-$$f(z)=\underbrace{\cdots+\frac{a_{-2}}{(z-z_0)^2}+\frac{a_{-1}}{z-z_0}}_{\text{principal part}}+\underbrace{a_0+a_1(z-z_0)+\cdots}_{\text{analytic part}}=\sum_{k=-\infty}^{\infty}a_k(z-z_0)^k$$
+$$\begin{aligned}f(z)&=\underbrace{\cdots+\frac{a_{-2}}{(z-z_0)^2}+\frac{a_{-1}}{z-z_0}}_{\text{principal part}}+\underbrace{a_0+a_1(z-z_0)+\cdots}_{\text{analytic part}}\\ &=\sum_{k=-\infty}^{\infty}a_k(z-z_0)^k\end{aligned}$$
 <p>Principal part는 $|z-z_0|&gt;r$에서, analytic part는 $|z-z_0|&lt;R$에서 수렴 → 둘 다 수렴하는 곳이 annular domain $r&lt;|z-z_0|&lt;R$.</p></div>
 <div class="it" data-n="4-3" data-sec="19.3" data-p="#81"><h3>Thm 19.3.1 Laurent's Theorem</h3>
 <p>$f$ is analytic in the annular domain $D$: $r&lt;|z-z_0|&lt;R$ 이면</p>
@@ -467,7 +467,7 @@ $$\oint_C f(z)\,dz=2\pi i\sum_{k=1}^{n}\mathrm{Res}(f(z),z_k)$$</div>
 <li>ex7 $\tan z$, $|z|=2$: $\pm\frac{\pi}{2}$, 각 residue $-1$ → $-4\pi i$.</li>
 <li>ex8 $e^{3/z}$, $|z|=1$: $2\pi i\cdot3=6\pi i$.</li></ul></div>
 <div class="it" data-n="7-4" data-sec="19.5" data-p="#109"><h3>CIF와 같은 답 (Ex2 in Ch 18.4)</h3>
-$$\oint_{|z-2i|=4}\frac{z}{z^2+9}dz:\quad \text{(M1) CIF: }2\pi i\cdot\frac{3i}{6i}=\pi i,\qquad \text{(M2) Res}(f,3i)=\frac{3i}{2\cdot3i}=\frac12\Rightarrow2\pi i\cdot\frac12=\pi i$$</div>
+$$\begin{gathered}\oint_{|z-2i|=4}\frac{z}{z^2+9}dz:\quad \text{(M1) CIF: }2\pi i\cdot\frac{3i}{6i}=\pi i,\\ \text{(M2) Res}(f,3i)=\frac{3i}{2\cdot3i}=\frac12\Rightarrow2\pi i\cdot\frac12=\pi i\end{gathered}$$</div>
 <div class="pre-list">
 <p class="pu" data-c="c-multi">residue theorem 증명이 Thm 18.2.2를 그대로 인용(#103): 큰 경로 = 극마다 작은 원의 합.</p>
 <p class="pu" data-c="c-cg">#103의 Thm 18.2.2 = Cauchy–Goursat Thm for multiply connected domain.</p>
@@ -482,8 +482,8 @@ $$\oint_{|z-2i|=4}\frac{z}{z^2+9}dz:\quad \text{(M1) CIF: }2\pi i\cdot\frac{3i}{
 <p>Goal: residue theory로 계산. (i) $\int_0^{2\pi}F(\cos\theta,\sin\theta)\,d\theta$ (ii) $\int_{-\infty}^{\infty}f(x)\,dx$ (iii) $\int_{-\infty}^{\infty}f(x)\cos\alpha x\,dx$, $\int_{-\infty}^{\infty}f(x)\sin\alpha x\,dx$. 각각 8, 9, 10번 주제.</p>
 <p class="sub">강의노트 #110 위에 "중요. 시험 최소 2개 출제" 표시가 있다.</p></div>
 <div class="it" data-n="8-2" data-sec="19.6" data-p="#110"><h3>Strategy: unit circle로 바꾸기</h3>
-$$z=e^{i\theta}\ (0\le\theta\le2\pi):\quad d\theta=\frac{dz}{iz},\quad \cos\theta=\frac{z+z^{-1}}{2},\quad \sin\theta=\frac{z-z^{-1}}{2i}$$
-$$\int_0^{2\pi}F(\cos\theta,\sin\theta)\,d\theta=\oint_C F\!\left(\frac{z+z^{-1}}{2},\frac{z-z^{-1}}{2i}\right)\frac{dz}{iz},\qquad C:|z|=1$$
+$$\begin{gathered}z=e^{i\theta}\ (0\le\theta\le2\pi):\\ d\theta=\frac{dz}{iz},\\ \cos\theta=\frac{z+z^{-1}}{2},\\ \sin\theta=\frac{z-z^{-1}}{2i}\end{gathered}$$
+$$\begin{gathered}\int_0^{2\pi}F(\cos\theta,\sin\theta)\,d\theta=\oint_C F\!\left(\frac{z+z^{-1}}{2},\frac{z-z^{-1}}{2i}\right)\frac{dz}{iz},\\ C:|z|=1\end{gathered}$$
 <div class="fig"><figure><svg viewBox="0 0 240 220" role="img" aria-label="z=e^{iθ}: θ가 0에서 2π까지 가면 z는 단위원을 반시계로 한 바퀴">
 <line class="ax" x1="20" y1="110" x2="225" y2="110"/><line class="ax" x1="120" y1="205" x2="120" y2="12"/>
 <circle class="c1" cx="120" cy="110" r="70"/>
@@ -496,18 +496,18 @@ $$\int_0^{2\pi}F(\cos\theta,\sin\theta)\,d\theta=\oint_C F\!\left(\frac{z+z^{-1}
 <text x="20" y="40" class="b">|z| = 1</text>
 </svg><figcaption>$z=e^{i\theta}$: $\theta$가 $0\to2\pi$이면 $z$는 $|z|=1$을 반시계로 한 바퀴, $d\theta=\frac{dz}{iz}$</figcaption></figure></div></div>
 <div class="it" data-n="8-3" data-sec="19.6" data-p="#111"><h3>ex1 흐름: $|z|&lt;1$ 안의 극만</h3>
-$$\int_0^{2\pi}\frac{d\theta}{(2+\cos\theta)^2}=\frac4i\oint_C\frac{z}{(z^2+4z+1)^2}dz=\frac4i\oint_C\frac{z}{(z-z_0)^2(z-z_1)^2}dz$$
+$$\begin{aligned}\int_0^{2\pi}\frac{d\theta}{(2+\cos\theta)^2}&=\frac4i\oint_C\frac{z}{(z^2+4z+1)^2}dz\\ &=\frac4i\oint_C\frac{z}{(z-z_0)^2(z-z_1)^2}dz\end{aligned}$$
 <p>$z_0=-2-\sqrt3$ (밖), $z_1=-2+\sqrt3$ (안, pole of order 2). Thm 19.5.2로 $\mathrm{Res}(f,z_1)=\frac{1}{6\sqrt3}$ → $\frac4i\cdot2\pi i\cdot\frac{1}{6\sqrt3}$.</p></div>
 <div class="it" data-n="8-4" data-sec="19.6" data-p="#112"><h3>$\int_0^{\pi}$이면 (Extra Problem)</h3>
 <p>피적분함수가 even이면 $\int_0^\pi=\frac12\int_{-\pi}^{\pi}$로 한 바퀴를 만든 뒤 같은 치환.</p>
-$$\int_0^\pi\frac{d\theta}{5+4\cos\theta}=\frac12\oint_C\frac{1}{iz}\cdot\frac{dz}{5+2z+\frac2z}=\frac{1}{4i}\oint_C\frac{dz}{(z+\frac12)(z+2)}=\frac{\pi}{3}$$</div>
+$$\begin{aligned}\int_0^\pi\frac{d\theta}{5+4\cos\theta}&=\frac12\oint_C\frac{1}{iz}\cdot\frac{dz}{5+2z+\frac2z}\\ &=\frac{1}{4i}\oint_C\frac{dz}{(z+\frac12)(z+2)}\\ &=\frac{\pi}{3}\end{aligned}$$</div>
 <div class="pre-list">
 <p class="pu" data-c="c-trig">삼각적분 치환 $\cos\theta=\frac{z+z^{-1}}{2}$, $d\theta=\frac{dz}{iz}$, 경로 $|z|=1$ (#111 ex1).</p>
 <p class="pu" data-c="c-exp">$z=e^{i\theta}$이면 $dz=ie^{i\theta}d\theta=iz\,d\theta$ (#110).</p>
 </div></article>
 <article class="tp" data-t="9" data-title="Integrals of ∫f(x)dx on (−∞, ∞)" data-ko="improper integral과 Cauchy principal value" data-pages="#113–#116" data-ex="19.6-ex2 19.6-ex3">
 <div class="it" data-n="9-1" data-sec="19.6" data-p="#113"><h3>Improper Integral과 Cauchy Principal Value (CPV)</h3>
-$$\int_{-\infty}^{\infty}f(x)\,dx=\lim_{r\to\infty}\int_{-r}^{0}f\,dx+\lim_{R\to\infty}\int_{0}^{R}f\,dx\qquad \mathrm{P.V.}\int_{-\infty}^{\infty}f(x)\,dx=\lim_{R\to\infty}\int_{-R}^{R}f\,dx$$
+$$\begin{gathered}\int_{-\infty}^{\infty}f(x)\,dx=\lim_{r\to\infty}\int_{-r}^{0}f\,dx+\lim_{R\to\infty}\int_{0}^{R}f\,dx\\ \mathrm{P.V.}\int_{-\infty}^{\infty}f(x)\,dx=\lim_{R\to\infty}\int_{-R}^{R}f\,dx\end{gathered}$$
 <p>두 극한이 모두 있어야 improper integral이 converge. Improper integral exist $\Rightarrow$ CPV exist, 역은 아니다: $\int x\,dx$는 CPV $=\lim\left[\frac{R^2}{2}-\frac{(-R)^2}{2}\right]=0$이지만 improper integral은 없다.</p></div>
 <div class="it" data-n="9-2" data-sec="19.6" data-p="#114"><h3>Method for evaluating P.V.$\int_{-\infty}^{\infty}f(x)dx$, $f=\frac{P}{Q}$</h3>
 <ol class="i"><li>$x\to z$.</li><li>닫힌 경로 $C=C_R\cup[-R,R]$: semicircle $C_R$이 upper half plane의 모든 pole을 감싸게.</li>
@@ -548,7 +548,7 @@ $$\int_{C_R}\frac{P(z)}{Q(z)}e^{i\alpha z}dz\to0\quad\text{as }R\to\infty$$
 <p class="sub">Thm 19.6.1보다 조건이 한 차수 약하다 ($n+1$).</p></div>
 <div class="it" data-n="10-3" data-sec="19.6" data-p="#118"><h3>ex4 흐름: $\int_0^{\infty}\frac{x\sin x}{x^2+9}dx$</h3>
 <p>even function이라 $\frac12\int_{-\infty}^{\infty}$. $\oint_C\frac{z}{z^2+9}e^{iz}dz$ ($\alpha=1$), upper half plane pole $3i$, alternative form으로 $\mathrm{Res}=\frac{ze^{iz}}{2z}\Big|_{3i}=\frac{e^{-3}}{2}$.</p>
-$$\mathrm{P.V.}\int_{-\infty}^{\infty}\frac{xe^{ix}}{x^2+9}dx=2\pi i\cdot\frac{e^{-3}}{2}=\frac{\pi i}{e^3}\ \Rightarrow\ \int_0^\infty\frac{x\sin x}{x^2+9}dx=\frac{\pi}{2e^3}$$</div>
+$$\begin{aligned}\mathrm{P.V.}\int_{-\infty}^{\infty}\frac{xe^{ix}}{x^2+9}dx&=2\pi i\cdot\frac{e^{-3}}{2}\\ &=\frac{\pi i}{e^3}\ \Rightarrow\ \int_0^\infty\frac{x\sin x}{x^2+9}dx\\ &=\frac{\pi}{2e^3}\end{aligned}$$</div>
 <div class="it" data-n="10-4" data-sec="19.6" data-p="#119–#120"><h3>Indented Contours · Thm 19.6.3 Behavior of Integral as $r\to0$</h3>
 <p>$f$가 실축 위 $z=c$에 simple pole을 가지면 작은 반원으로 피해 간다. $C_r: z=c+re^{i\theta}$, $0\le\theta\le\pi$ 이면</p>
 $$\lim_{r\to0}\int_{C_r}f(z)\,dz=\pi i\,\mathrm{Res}(f(z),c)$$
@@ -590,7 +590,7 @@ $$\mathrm{P.V.}\int_{-\infty}^{\infty}f(x)e^{ix}dx-\pi i\,\mathrm{Res}(f(z)e^{iz
 <p>$\xi=f(z)$, $w=g(\xi)$ → $w=g(f(z))$. $R'$은 successive mappings에 의한 $R$의 image.</p></div>
 <div class="it" data-n="11-4" data-sec="20.2" data-p="#125"><h3>Angle-Preserving Mappings (Conformal)</h3>
 <p>$w=f(z)$ is called <b>conformal at $z_0$</b> when $f$가 $z_0$에서 만나는 $D$ 안의 임의의 두 곡선 사이 각을 보존할 때.</p>
-$$\theta=\cos^{-1}\left(\frac{|z_1'|^2+|z_2'|^2-|z_1'-z_2'|^2}{2|z_1'||z_2'|}\right),\quad \phi=\cos^{-1}\left(\frac{|w_1'|^2+|w_2'|^2-|w_1'-w_2'|^2}{2|w_1'||w_2'|}\right)$$</div>
+$$\begin{gathered}\theta=\cos^{-1}\left(\frac{|z_1'|^2+|z_2'|^2-|z_1'-z_2'|^2}{2|z_1'||z_2'|}\right),\\ \phi=\cos^{-1}\left(\frac{|w_1'|^2+|w_2'|^2-|w_1'-w_2'|^2}{2|w_1'||w_2'|}\right)\end{gathered}$$</div>
 <div class="it" data-n="11-5" data-sec="20.2" data-p="#126"><h3>Thm 20.2.1 Conformal Mapping</h3>
 <p>If $f(z)$ is analytic in $D$ and $f'(z_0)\ne0$, then $f$ is conformal at $z=z_0$.</p>
 <p>증명: chain rule $w'=f'(z(t))z'(t)$ → $w_1'=f'(z_0)z_1'$, $w_2'=f'(z_0)z_2'$. $\phi$ 식에서 $|f'(z_0)|^2$가 약분되어 $\phi=\theta$.</p></div>
@@ -616,10 +616,10 @@ $$T(z)=\frac{az+b}{cz+d},\qquad a,b,c,d\ \text{complex constants},\ ad-bc\ne0$$
 <p>Special case of conformal mapping. circle을 line 또는 circle로 보낸다.</p></div>
 <div class="it" data-n="12-2" data-sec="20.3" data-p="#127"><h3>Pole과 $\infty$</h3>
 <p>$c\ne0$이면 $z_0=-\frac dc$가 simple pole.</p>
-$$\lim_{z\to z_0}|T(z)|=\infty\Rightarrow T(z_0)=\infty,\qquad \lim_{|z|\to\infty}\frac{a+\frac bz}{c+\frac dz}=\frac ac\Rightarrow T(\infty)=\frac ac$$</div>
+$$\begin{gathered}\lim_{z\to z_0}|T(z)|=\infty\Rightarrow T(z_0)=\infty,\\ \lim_{|z|\to\infty}\frac{a+\frac bz}{c+\frac dz}=\frac ac\Rightarrow T(\infty)=\frac ac\end{gathered}$$</div>
 <div class="it" data-n="12-3" data-sec="20.3" data-p="#128"><h3>Circle-Preserving Property: 쪼개서 보기</h3>
 <p>$c=0$: $T(z)=Az+B$ (rotation, magnification, translation) → circle은 circle로.</p>
-$$c\ne0:\quad w=\frac{bc-ad}{c}\cdot\frac{1}{cz+d}+\frac ac,\qquad z_1=cz+d,\ \ z_2=\frac{1}{z_1}\ (\text{one inversion}),\ \ w=Az_2+B$$
+$$\begin{gathered}c\ne0:\quad w=\frac{bc-ad}{c}\cdot\frac{1}{cz+d}+\frac ac,\\ z_1=cz+d,\ \ z_2=\frac{1}{z_1}\ (\text{one inversion}),\ \ w=Az_2+B\end{gathered}$$
 <p>반전 $w=\frac1z$는 $|z-z_1|=r$을 $|w-w_1|=r|w_1||w-0|$로 보낸다. $|w-w_1|=\lambda|w-w_2|$ 꼴에서 $\lambda=1$이면 line, $\lambda\ne1$이면 circle. $\lambda=1$ ⇔ $r=|z_1|$ ⇔ 원래 원이 원점(반전의 pole)을 지남 → image는 line.</p></div>
 <div class="it" data-n="12-4" data-sec="20.3" data-p="#129–#130"><h3>Thm 20.3.1 Circle-Preserving Property</h3>
 <ol><li>A LFT maps a circle in the z-plane to either a line or a circle in the w-plane.</li>

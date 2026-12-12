@@ -4,7 +4,7 @@
 
 ## 공업수학
 
-- [기말 선수개념](https://dreamliner1923.github.io/1-2-final/engmath/CLAUDE_final-prereq.html) (중간 17.1–18.3 중 기말에 쓰는 개념)
+- [기말 개념정리](https://dreamliner1923.github.io/1-2-final/engmath/Code_concepts.html) (18.4–20.3 주제별 개념 + 접힌 선수개념 17.1–18.3 + 강의노트 예제)
 - [강의노트 예제](https://dreamliner1923.github.io/1-2-final/engmath/Code_examples.html) (노트 #61–#134 예제 47개, 필기 원본 사진 + 설명 포함)
 - [과제 문제와 풀이](https://dreamliner1923.github.io/1-2-final/engmath/solutions.html) (아이패드·노트북: 좌 문제 / 우 해설, 폰: 탭하면 해설)
 - [T/F 목록](https://dreamliner1923.github.io/1-2-final/engmath/tf.html) (폰용)
