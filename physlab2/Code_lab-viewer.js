@@ -1,5 +1,6 @@
 /* 일반물리실험2 기말 대비 화면 (Claude Code 작성). calculus2/Code_c2-viewer.js 를 바탕으로 고친 것.
- * 항목(실험별 개요·장비·방법·주의·예습·점검) 하나씩 보기. 사진은 오른쪽/아래 중 더 크게 보이는 쪽.
+ * 항목(실험별 개요·장비·방법·주의·예습·점검) 하나씩 보기. 가로 화면은 책처럼 왼쪽 글·오른쪽 사진을 한 화면에,
+ * 세로 화면은 사진을 오른쪽/아래 중 더 크게 보이는 쪽.
  * 퀴즈 답은 가려 두고 Space 로 보기. 검색, 북마크, 메모(이 기기 localStorage), ⌥ 꾹 단축키 표시, ? 도움말.
  * 데이터: window.LAB (Code_lab-data.js) */
 (function () {
@@ -59,7 +60,7 @@
     if (it.f && it.f.length) html += '<p class="credit">사진: 『일반물리실험(2)』 남형주, 북스힐 (교재 스캔)</p>';
     page.innerHTML = html;
     window.typeset(page);
-    placeFigs();
+    layout();
     var box = $("memoBox"), t, k = cur;  /* k: 이 메모가 속한 항목(저장 대기 중 항목을 넘겨도 원래 항목에 저장) */
     box.addEventListener("input", function () {
       if (box.value.trim()) S.memo[k] = box.value; else delete S.memo[k];
@@ -70,12 +71,186 @@
     syncReveal();
   }
 
-  /* 사진 자리: 넓은 화면에서 오른쪽(글 옆)과 아래 중 사진이 더 크게 보이는 쪽.
+  /* ---------- 배치 ----------
+   * 가로 화면(넓고 가로가 더 긴 창): 책처럼 펼친 배치. 왼쪽 쪽 = 글(+메모), 오른쪽 쪽 = 사진.
+   *   한 화면 안에 다 들어오게 글 칸 폭과 사진 크기를 고르고, 그래도 글이 넘치면 글 칸만 따로 스크롤.
+   *   사진이 없는 항목은 글을 한 단으로 두되, 넘치면 두 단(책 양쪽)으로 나눈다.
+   * 세로 화면(아이패드 세로)·좁은 화면(폰): 원래 배치(placeFigs). */
+  var mqLand = window.matchMedia("(orientation: landscape)");
+  var GAP = 28, FGAP = 12;
+  var KS = [1, 0.94, 0.88];   /* 글자 크기 배율 후보 (16px → 15px → 14px 정도) */
+  function bookOK() { return mqWide.matches && mqLand.matches && main.clientHeight >= 420; }
+  function inBook() { return page.classList.contains("book"); }
+  function scroller() { return inBook() ? page.querySelector(".col") : main; }
+  function px(v) { return parseFloat(v) || 0; }
+
+  function layout() {
+    if (!IT[cur]) return;
+    var col = page.querySelector(".col"), figs = page.querySelector(".figs"),
+        memo = page.querySelector(".memo"), credit = page.querySelector(".credit");
+    if (!col || !memo) return;
+    /* 원래 상태로: 글, 사진, 메모, 출처 순서 */
+    page.classList.remove("side", "book", "solo", "two");
+    main.classList.remove("bookmode");
+    page.style.removeProperty("--figw"); page.style.removeProperty("--tw");
+    if (figs) {
+      Array.prototype.forEach.call(figs.querySelectorAll(".ph"), function (f) { f.style.width = ""; figs.appendChild(f); });
+      Array.prototype.forEach.call(figs.querySelectorAll(".frow"), function (r) { r.remove(); });
+    }
+    page.appendChild(memo);
+    if (credit) page.appendChild(credit);
+    col.style.removeProperty("--k");
+    Array.prototype.forEach.call(page.querySelectorAll(".ph img"), function (im) { im.style.width = ""; });
+    if (bookOK()) book(col, figs, memo, credit); else placeFigs();
+  }
+
+  function book(col, figs, memo, credit) {
+    main.classList.add("bookmode");
+    page.classList.add("book");
+    col.appendChild(memo);
+    var cs = getComputedStyle(page);
+    var W = page.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight);
+    var H = page.clientHeight - px(cs.paddingTop) - px(cs.paddingBottom);
+    function over() { return col.scrollHeight > col.clientHeight + 1; }
+
+    function setK(k) { col.style.setProperty("--k", k); }
+    if (!figs) {
+      /* 한 단 → 두 단 → 두 단 + 글자 조금 작게. 그래도 넘치면 원래(한 단, 글 칸 스크롤) */
+      /* 메모까지 → 메모는 아래로 밀려도 글만이라도, 순서로 시도 */
+      page.classList.add("solo");
+      var memoH = memo.offsetHeight + px(getComputedStyle(memo).marginTop);
+      var tries = [over, function () { return col.scrollHeight - memoH > col.clientHeight + 1; }];
+      for (var t = 0; t < tries.length; t++) {
+        page.classList.remove("two"); setK(1);
+        if (!tries[t]()) return;
+        if (W < 880) continue;
+        page.classList.add("two");
+        for (var a = 0; a < KS.length; a++) { setK(KS[a]); if (!tries[t]()) return; }
+      }
+      setK(1); page.classList.remove("two");
+      return;
+    }
+
+    if (credit) figs.appendChild(credit);
+    var ph = Array.prototype.slice.call(figs.querySelectorAll(".ph"));
+    var F = ph.map(function (f, i) {
+      var d = LAB.dims[IT[cur].f[i][0]] || [800, 600];
+      return { w: d[0], h: d[1], cap: (f.querySelector("figcaption").textContent || "").length };
+    });
+    var creditH = credit ? credit.offsetHeight + 4 : 0;
+
+    /* 글 칸 폭 후보마다: 글이 들어가는지(메모 포함/제외). 어느 폭에도 안 들어가면 글자를 조금 줄여 다시 */
+    var cands = [], maxTw = Math.min(W * 0.62, W - 300);
+    for (var tw = 320; tw <= maxTw; tw += 30) cands.push(Math.round(tw));
+    if (!cands.length) cands.push(Math.round(W * 0.5));
+    var res, pool = [], k = 1;
+    for (var a = 0; a < KS.length && !pool.length; a++) {
+      k = KS[a]; setK(k);
+      res = cands.map(function (tw) {
+        page.style.setProperty("--tw", tw + "px");
+        var all = !over();
+        memo.style.display = "none";
+        var txt = all || !over();
+        memo.style.display = "";
+        return { tw: tw, all: all, txt: txt, fl: figLayout(F, W - tw - GAP, H - creditH) };
+      });
+      pool = res.filter(function (r) { return r.all; });
+      if (!pool.length) pool = res.filter(function (r) { return r.txt; });
+    }
+    if (!pool.length) setK(1);
+    var best;
+    if (pool.length) {
+      var top = Math.max.apply(null, pool.map(function (r) { return r.fl.area; }));
+      /* 사진 크기가 거의 같으면 글 칸을 넓게(읽기 편하게) */
+      pool.forEach(function (r) { if (r.fl.area >= top * 0.95 && (!best || r.tw > best.tw)) best = r; });
+    } else {
+      /* 글이 어느 폭에도 안 들어감: 원래 글자 크기로, 사진이 크게 줄지 않는 한 글 칸을 넓게(스크롤 줄이기) */
+      var mid = W * 0.5, m0;
+      res.forEach(function (r) { if (!m0 || Math.abs(r.tw - mid) < Math.abs(m0.tw - mid)) m0 = r; });
+      res.forEach(function (r) { if (r.fl.area >= m0.fl.area * 0.85 && (!best || r.tw > best.tw)) best = r; });
+    }
+    page.style.setProperty("--tw", best.tw + "px");
+    applyFigs(figs, ph, best.fl);
+    /* 사진 설명 줄 수 어림이 틀려 넘치면 사진을 조금씩 줄인다 */
+    for (var k = 0; k < 3; k++) {
+      var used = figs.scrollHeight, avail = figs.clientHeight;
+      if (used <= avail + 1) break;
+      var imgH = best.fl.rows.reduce(function (a, r) { return a + r.h; }, 0);
+      var s = Math.max(0.5, (imgH - (used - avail) - 2) / imgH);
+      best.fl = scaleLayout(best.fl, s);
+      applyFigs(figs, ph, best.fl);
+    }
+  }
+
+  /* 사진 배치: 사진을 순서대로 몇 줄로 나눌지 모든 경우를 보고, 칸(Wf×Hf) 안에서 사진이 고르게 크게 나오는 것을 고른다.
+   * 한 줄의 사진은 높이를 같게 맞춘다. 원래 크기의 1.5배보다 키우지 않는다. */
+  function capH(chars, w) { return Math.ceil(chars * 12.5 / Math.max(80, w)) * 19 + 4; }
+  function figLayout(F, Wf, Hf) {
+    var n = F.length, best = null;
+    for (var mask = 0; mask < (1 << (n - 1)); mask++) {
+      var rows = [], r = [0];
+      for (var i = 1; i < n; i++) { if (mask & (1 << (i - 1))) { rows.push(r); r = [i]; } else r.push(i); }
+      rows.push(r);
+      var L = rows.map(function (idx) {
+        var A = idx.reduce(function (a, j) { return a + F[j].w / F[j].h; }, 0);
+        var h = (Wf - FGAP * (idx.length - 1)) / A;
+        idx.forEach(function (j) { h = Math.min(h, F[j].h * 1.5); });
+        return { idx: idx, h: h };
+      });
+      var lay = { rows: L, F: F };
+      lay = fitH(lay, Hf);
+      if (!best || lay.area > best.area) best = lay;
+    }
+    return best;
+  }
+  function measure(lay) {
+    var area = 0, tot = 0;
+    lay.rows.forEach(function (row) {
+      var c = 0;
+      row.idx.forEach(function (j) {
+        var w = row.h * lay.F[j].w / lay.F[j].h;
+        area += Math.log(Math.max(1, w * row.h));
+        c = Math.max(c, capH(lay.F[j].cap, w));
+      });
+      row.c = c;
+      tot += row.h + c;
+    });
+    tot += FGAP * (lay.rows.length - 1);
+    /* 넓이의 기하평균 × 개수: 한 장만 크고 나머지가 작아지는 배치보다 고르게 큰 배치를 고른다 */
+    area = lay.F.length * Math.exp(area / lay.F.length);
+    lay.area = area; lay.tot = tot;
+    return lay;
+  }
+  function scaleLayout(lay, s) {
+    return measure({ F: lay.F, rows: lay.rows.map(function (r) { return { idx: r.idx, h: r.h * s }; }) });
+  }
+  function fitH(lay, Hf) {
+    measure(lay);
+    for (var k = 0; k < 4 && lay.tot > Hf; k++) {
+      var imgH = lay.rows.reduce(function (a, r) { return a + r.h; }, 0);
+      var room = Hf - (lay.tot - imgH);
+      lay = scaleLayout(lay, Math.max(0.05, room / imgH));
+    }
+    return lay;
+  }
+  function applyFigs(figs, ph, lay) {
+    var credit = figs.querySelector(".credit");
+    Array.prototype.forEach.call(figs.querySelectorAll(".frow"), function (r) { r.remove(); });
+    lay.rows.forEach(function (row) {
+      var div = document.createElement("div");
+      div.className = "frow";
+      row.idx.forEach(function (j) {
+        ph[j].style.width = Math.floor(row.h * lay.F[j].w / lay.F[j].h) + "px";
+        div.appendChild(ph[j]);
+      });
+      figs.insertBefore(div, credit);
+    });
+  }
+
+  /* 세로 화면용(원래 배치): 넓은 화면에서 오른쪽(글 옆)과 아래 중 사진이 더 크게 보이는 쪽.
    * 비슷하면 오른쪽(글과 사진을 한 화면에서 같이 보도록). */
   function placeFigs() {
     var it = IT[cur], imgs = page.querySelectorAll(".ph img");
-    page.classList.remove("side"); page.style.removeProperty("--figw");
-    Array.prototype.forEach.call(imgs, function (im) { im.style.width = ""; });
     if (!imgs.length || !mqWide.matches) return;
     var cs = getComputedStyle(page);
     var W = page.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -187,7 +362,7 @@
     try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; }
     render(); renderTop(); renderList();
     if (window.ListNav) ListNav.reveal();
-    if (mqWide.matches) main.scrollTop = 0; else window.scrollTo(0, 0);
+    if (mqWide.matches) { main.scrollTop = 0; var c = page.querySelector(".col"); if (c) c.scrollTop = 0; } else window.scrollTo(0, 0);
   }
   /* 화살표 이동: 검색·거르기 중이면 보이는 항목 사이에서 */
   function step(d) {
@@ -197,7 +372,7 @@
     if (i >= 0 && i < list.length) go(list[i]);
   }
   function scrollBy(px) {
-    if (mqWide.matches) main.scrollBy({ top: px, behavior: "smooth" });
+    if (mqWide.matches) scroller().scrollBy({ top: px, behavior: "smooth" });
     else window.scrollBy({ top: px, behavior: "smooth" });
   }
 
@@ -293,7 +468,7 @@
     }
     else if (k === "PageDown" || k === "PageUp") {
       e.preventDefault();
-      var h = mqWide.matches ? main.clientHeight : innerHeight;
+      var h = mqWide.matches ? scroller().clientHeight : innerHeight;
       scrollBy((k === "PageDown" ? 1 : -1) * h * 0.85);
     }
     else if (k === " ") {
@@ -313,10 +488,13 @@
   window.addEventListener("pagehide", function () { save("memo", S.memo); });
 
   var rt;
-  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(placeFigs, 120); });
-  function onMq() { if (mqDock.matches) { body.classList.remove("drawer-open"); $("scrim").hidden = true; } placeFigs(); if (window.ListNav) ListNav.reveal(); }
-  if (mqWide.addEventListener) { mqWide.addEventListener("change", onMq); mqDock.addEventListener("change", onMq); }
-  else { mqWide.addListener(onMq); mqDock.addListener(onMq); }
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
+  function onMq() { if (mqDock.matches) { body.classList.remove("drawer-open"); $("scrim").hidden = true; } layout(); if (window.ListNav) ListNav.reveal(); }
+  if (mqWide.addEventListener) { mqWide.addEventListener("change", onMq); mqDock.addEventListener("change", onMq); mqLand.addEventListener("change", onMq); }
+  else { mqWide.addListener(onMq); mqDock.addListener(onMq); mqLand.addListener(onMq); }
+  /* 수식(KaTeX)·글꼴이 늦게 오면 글 높이가 바뀌므로 다시 배치 */
+  window.addEventListener("load", function () { setTimeout(layout, 0); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); });
   window.addEventListener("hashchange", function () { var id = location.hash.slice(1); if (IT[id] && id !== cur) go(id); openDrawer(false); });
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (b && e.detail > 0) b.blur(); });
 
