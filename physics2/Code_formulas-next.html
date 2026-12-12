@@ -347,8 +347,8 @@ $$I=I_1+I_2\ \Rightarrow\ \frac{\Delta V}{R_s}=\frac{\Delta V}{R_1}+\frac{\Delta
 <article class="fm" data-pg="21" data-q="노트 예@21|물음 27-3@22" data-k="키르히호프 kirchhoff 적용 예 두 고리 loop 1 2 연립 분기점 폐회로 회로 해석 물음 27-3" data-b="ex">
 <header><h4>적용 예: 두 고리 회로 (식 세우기) <span class="en">applying Kirchhoff's rules</span></h4></header>
 <div class="eq">$$\text{분기점: }\ I_1-I_2-I_3=0\ \Rightarrow\ I_1=I_2+I_3$$</div>
-<div class="eq">$$\text{Loop 1: }\ +\varepsilon_1-I_1R_1-I_3R_3-\varepsilon_2-I_1R_4=0\ \Rightarrow\ \varepsilon_1-\varepsilon_2=I_1R_1+I_3R_3+I_1R_4$$</div>
-<div class="eq">$$\text{Loop 2: }\ +\varepsilon_3+I_2R_2-I_3R_3-\varepsilon_2+I_2R_5=0\ \Rightarrow\ \varepsilon_3-\varepsilon_2=-I_2R_2+I_3R_3-I_2R_5$$</div>
+<div class="eq">$$\begin{aligned}\text{Loop 1: }&+\varepsilon_1-I_1R_1-I_3R_3-\varepsilon_2-I_1R_4=0\\ \Rightarrow\ &\ \varepsilon_1-\varepsilon_2=I_1R_1+I_3R_3+I_1R_4\end{aligned}$$</div>
+<div class="eq">$$\begin{aligned}\text{Loop 2: }&+\varepsilon_3+I_2R_2-I_3R_3-\varepsilon_2+I_2R_5=0\\ \Rightarrow\ &\ \varepsilon_3-\varepsilon_2=-I_2R_2+I_3R_3-I_2R_5\end{aligned}$$</div>
 <p class="sy">노트 회로: 위쪽 b–$R_1$–c–$R_2$–d, 가운데 c–$R_3$–g–$\varepsilon_2$–f, 아래쪽 a–$R_4$–f–$R_5$–e, 왼쪽 $\varepsilon_1$, 오른쪽 $\varepsilon_3$ · 분기점 c, f 두 개 → 분기점 법칙은 1개만</p>
 <ul>
 <li class="warn">노트 필기: 출제 (식 세우기만, 계산 X)</li>
@@ -1090,7 +1090,7 @@ function figHTML(g,alt){
 function solNodes(f,label){
   const dv=f.querySelector('.dv');if(!dv)return null;
   const sp=$$('.q',dv).find(x=>x.textContent.trim()===label);
-  if(!sp)return{all:true,nodes:[...dv.childNodes]};
+  if(!sp)return $$('.q',dv).length?null:{all:true,nodes:[...dv.childNodes]};
   let el=sp;while(el.parentNode&&el.parentNode!==dv)el=el.parentNode;
   const out=[el];let n=el.nextSibling;
   while(n&&!(n.nodeType===1&&n.querySelector('.q'))){out.push(n);n=n.nextSibling;}
