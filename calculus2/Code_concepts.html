@@ -220,6 +220,11 @@ body.sbopen #sbOpen{display:none}
 @media print{#side,#sbOpen,#sbScrim,.pnav .pg,.pnav .pc{display:none!important}body.sbopen{padding-left:0}}
 @media print{.bar,.toc,.ib,.sb,.pnums button,.modal,#toast,.memo:not(.has){display:none!important}
  [hidden]{display:block!important}.card{break-inside:avoid-page}.sec-body,.cfold{display:block!important}}
+/* 슬라이드 예제의 그림: 문제 바로 아래, 너무 크지 않게 (클릭하면 크게 보기) */
+.pb .imgs.pimg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
+.pb .imgs.pimg figure{flex:0 1 auto;min-width:0;max-width:100%}
+.pb .imgs.pimg img{width:auto;height:auto;max-width:100%;max-height:260px}
+.pb .imgs.pimg.multi img{max-height:200px}
 </style>
 </head>
 <body>
@@ -312,8 +317,10 @@ function pbHTML(kind,id,rep,i){
     ?'<span class="pn">('+id+')</span><span class="t">문제모음</span>'+(rep?'<span class="t rep">대표</span>':'')+'<a href="Code_problems.html#'+id+'">문제 화면에서 풀기</a>'
     :'<span class="pn">'+esc(p.src)+'</span><span class="t ex">슬라이드 예제</span>'+(rep?'<span class="t rep">대표</span>':'');
   const fig=p.f&&window.C2F&&C2F[p.f]?'<figure class="fig-wrap">'+C2F[p.f]()+'<figcaption>직접 그린 그림</figcaption></figure>':'';
+  /* 슬라이드 예제에 그림이 있으면 슬라이드에서 잘라 온 그림을 문제 바로 아래에 */
+  const sim=p.img&&p.img.length?'<div class="imgs pimg'+(p.img.length>1?' multi':'')+'">'+p.img.map((g,j)=>'<figure><img src="img/'+g[0]+'.webp" width="'+g[1]+'" height="'+g[2]+'" loading="lazy" decoding="async" alt="'+esc(p.src)+' 슬라이드 그림'+(p.img.length>1?' '+(j+1)+'/'+p.img.length:'')+'"></figure>').join('')+'</div>':'';
   return '<div class="pb" id="'+(kind==='P'?'p'+id:id)+'" data-k="'+kind+'" data-id="'+id+'" data-i="'+i+'"'+(i?' hidden':'')+'><div class="ph">'+head+'</div>'+
-    '<div class="pq"><p>'+p.q+'</p></div>'+fig+
+    '<div class="pq"><p>'+p.q+'</p></div>'+fig+sim+
     '<button class="sb" type="button" aria-expanded="true">해설 접기</button><div class="sol"></div></div>';
 }
 let html='',toc='';
