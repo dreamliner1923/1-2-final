@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f7f7f4,#101216);--card:light-dark(#fff,#171a20);--ink:light-dark(#15171b,#e6e8ed);--mute:light-dark(#5c6370,#9aa1ad);--line:light-dark(#e1e2de,#2a2f38);--ac:light-dark(#2346c8,#90a8ff);--acs:light-dark(#e9eeff,#1d2640);--red:light-dark(#cf3f25,#ff8a72);--grn:light-dark(#23804a,#7fd3a0);--grns:light-dark(#eef8f1,#14261b);--fx:light-dark(#f4f6fb,#1c2029);--memo:light-dark(#fffbe6,#2a2614);--fs:16px;--sans:"Noto Sans KR",system-ui,-apple-system,sans-serif;--serif:"Noto Sans KR",system-ui,sans-serif;--book:var(--ac);--pen-red:var(--red)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:150px;font-size:var(--fs)}
+html{scroll-padding-top:calc(var(--barh,150px) + 10px);font-size:var(--fs)}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--sans);overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,14px)}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.35em 0}
@@ -64,7 +64,7 @@ body.keys .kh{display:block}
 .np-note{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
 
 /* 카드 */
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:10px 0;position:relative;scroll-margin-top:160px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:10px 0;position:relative;scroll-margin-top:calc(var(--barh,150px) + 10px)}
 .card.cur{outline:2.5px solid var(--ac);outline-offset:1px}
 .card>header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .card h3{margin:0;font-size:17px;line-height:1.35;flex:1 1 0}
@@ -108,7 +108,8 @@ table.sum th{background:var(--fx)}
 .pnums .sp{flex:1}
 .allb{font:inherit;font-size:13.5px;border:1.5px dashed var(--ac);background:var(--acs);color:var(--ac);border-radius:9px;padding:6px 12px;min-height:36px;cursor:pointer;font-weight:600;position:relative}
 .allb[aria-expanded=true]{border-style:solid}
-.pb{background:var(--fx);border-radius:10px;padding:8px 14px 10px;margin-top:8px;scroll-margin-top:170px}
+.pb{background:var(--fx);border-radius:10px;padding:8px 14px 10px;margin-top:8px;scroll-margin-top:calc(var(--barh,150px) + 20px)}
+.grp{margin:14px 0 0;font-size:12.5px;font-weight:700;color:var(--mute)}
 .pb.flash{outline:2.5px solid var(--ac)}
 .ph{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
 .ph .pn{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
@@ -163,6 +164,27 @@ svg.fig .lab.c-book{fill:var(--ac);font-size:14px}
 footer{color:var(--mute);font-size:13px;padding-top:10px;padding-bottom:40px;border-top:1px solid var(--line);margin-top:30px}
 footer li{margin:3px 0}
 @media(max-width:600px){.card{padding:10px 11px 12px}.pb{padding:8px 10px}.hints{display:none}.imgs{grid-template-columns:1fr 1fr}.sh h2{font-size:19px}}
+/* 가로 화면(노트북 · 아이패드 가로): 책처럼 왼쪽 쪽 = 개념, 오른쪽 쪽 = 딸린 문제.
+   오른쪽 쪽은 화면에 붙어 있고(sticky) 길면 그 안에서만 스크롤. 세로 화면 · 폰은 예전처럼 한 줄. */
+@media screen and (min-width:1000px){
+ .wrap{max-width:1440px}
+ .top p{max-width:90ch}
+ .card.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:0;align-items:start;padding:12px 0 14px}
+ .card.two>header{grid-column:1/-1;padding:0 18px 6px;border-bottom:1px solid var(--line)}
+ .card.two>.cl{padding:4px 22px 0 18px}
+ .card.two>.cr{border-left:1px solid var(--line);padding:4px 18px 4px 22px;margin-top:8px;align-self:stretch}
+ /* 두 쪽 중 짧은 쪽을 화면에 붙여 둠(화면보다 길면 그 안에서 스크롤). 긴 쪽은 페이지와 함께 흐름 */
+ .card.two.pin>.cr{position:sticky;top:calc(var(--barh,150px) + 12px);max-height:calc(100vh - var(--barh,150px) - 24px);overflow-y:auto;align-self:start}
+ .card.two.pinl>.cl{position:sticky;top:calc(var(--barh,150px) + 12px);max-height:calc(100vh - var(--barh,150px) - 24px);overflow-y:auto}
+ .card.two .probs{margin-top:4px;border-top:0;padding-top:0}
+ .card.two .imgs,.solo-g .imgs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+ .card.two .imgs figure,.solo-g .imgs figure{max-width:400px}
+ .card.two .imgs img,.solo-g .imgs img{width:auto;max-width:100%;max-height:calc(100vh - var(--barh,150px) - 150px)}
+ .solo-g.hasimg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+ .solo-g.hasimg>.simgs .imgs{margin-top:6px}
+ .solo-g:not(.hasimg)>.cbody{max-width:86ch}
+ .card:not(.two) .memo{max-width:86ch}
+}
 @media print{.bar,.toc,.ib,.allb,.sb,.pnums button,.modal,#toast,.memo:not(.has){display:none!important}
  [hidden]{display:block!important}.card{break-inside:avoid-page}.sec-body,.cfold{display:block!important}}
 </style>
@@ -275,20 +297,25 @@ C.secs.forEach(s=>{
     const others=[].concat(probs.slice(repK==='P'?1:0).map(n=>['P',n]),exs.slice(repK==='E'?1:0).map(e=>['E',e]));
     const fold=!repK && cid!=='c15a0';
     const imgs=c.imgs.length?'<div class="imgs">'+c.imgs.map(i=>'<figure><img src="img/'+i[0]+'.webp" width="'+i[1]+'" height="'+i[2]+'" loading="lazy" decoding="async" alt="'+esc(i[3])+'"><figcaption>'+esc(i[3])+'</figcaption></figure>').join('')+'</div>':'';
-    const inner='<div class="cbody">'+c.body.replace(/<table class="sum">/g,'<div class="tblw"><table class="sum">').replace(/<\/table>/g,'</table></div>')+'</div>'+imgs;
-    html+='<article class="card" id="'+cid+'" tabindex="-1">'+
+    const body='<div class="cbody">'+c.body.replace(/<table class="sum">/g,'<div class="tblw"><table class="sum">').replace(/<\/table>/g,'</table></div>')+'</div>';
+    /* 문제가 있으면 개념(왼쪽)·문제(오른쪽) 두 쪽, 없으면 글(왼쪽)·그림(오른쪽) */
+    const inner=repK?body+imgs:'<div class="solo-g'+(imgs?' hasimg':'')+'">'+body+(imgs?'<div class="simgs">'+imgs+'</div>':'')+'</div>';
+    const memo='<div class="memo'+(MEMO[cid]?' has':'')+'"'+(MEMO[cid]?'':' hidden')+'><textarea aria-label="'+esc(strip(c.t))+' 메모" placeholder="내 메모 (자동 저장)">'+esc(MEMO[cid]||'')+'</textarea><small>이 기기 브라우저에만 저장됩니다.</small></div>';
+    const restP=probs.slice(repK==='P'?1:0),restE=exs.slice(repK==='E'?1:0);
+    const moreHTML=restP.map(n=>pbHTML('P',n,false)).join('')+
+      (restE.length&&repK==='P'?'<p class="grp">슬라이드 예제</p>':'')+restE.map(e=>pbHTML('E',e,false)).join('');
+    html+='<article class="card'+(repK?' two':'')+'" id="'+cid+'" tabindex="-1">'+
       '<header><h3><span class="cn">'+s.id+'.'+(ci+1)+'</span>'+c.t+'</h3>'+
       (probs.length?'<span class="badge on">문제모음 '+probs.length+'</span>':'<span class="badge">문제모음 없음</span>')+
       '<button class="ib memo-b'+(MEMO[cid]?' has':'')+'" type="button" title="메모 (N)" aria-expanded="'+(!!MEMO[cid])+'">메모</button>'+
       '<button class="ib star" type="button" title="북마크 (B)" aria-label="북마크" aria-pressed="'+(!!BM[cid])+'">★</button></header>'+
-      (fold?'<button class="sb cfb" type="button" aria-expanded="false">개념 펼치기</button><div class="cfold" hidden>'+inner+'</div>':inner)+
-      '<div class="memo'+(MEMO[cid]?' has':'')+'"'+(MEMO[cid]?'':' hidden')+'><textarea aria-label="'+esc(strip(c.t))+' 메모" placeholder="내 메모 (자동 저장)">'+esc(MEMO[cid]||'')+'</textarea><small>이 기기 브라우저에만 저장됩니다.</small></div>'+
-      (repK?'<div class="probs">'+
+      '<div class="cl">'+(fold?'<button class="sb cfb" type="button" aria-expanded="false">개념 펼치기</button><div class="cfold" hidden>'+inner+'</div>':inner)+memo+'</div>'+
+      (repK?'<div class="cr"><div class="probs">'+
         '<div class="pnums">'+(probs.length?'문제모음 '+probs.map(n=>'<button type="button" data-go="p'+n+'" class="'+(PBM[n]?'bm ':'')+(PDONE[n]?'done':'')+'" title="'+(PBM[n]?'문제 화면에서 북마크함 · ':'')+(PDONE[n]?'풀었음':'')+'">('+n+')</button>').join(''):'슬라이드 예제')+
         '<span class="sp"></span>'+('<button class="allb" type="button" aria-expanded="false">'+(others.length?'다른 문제 '+others.length+'개와 해설 모두 펼치기':'해설 펼치기')+'<span class="kh">E</span></button>')+'</div>'+
         pbHTML(repK,repId,true)+
-        (others.length?'<div class="more" hidden>'+others.map(o=>pbHTML(o[0],o[1],false)).join('')+'</div>':'')+
-      '</div>':'')+
+        (others.length?'<div class="more" hidden>'+moreHTML+'</div>':'')+
+      '</div></div>':'')+
       '</article>';
   });
   html+='</div></section>';
@@ -306,7 +333,7 @@ cards.forEach(cd=>{
 
 /* 2) 조판: 보이는 부분만 먼저, 접힌 해설은 펼칠 때 */
 function ts(el){if(!el||el.dataset.ts)return;el.dataset.ts='1';window.typeset(el);}
-$$('.cbody,.ph,.pq,.card h3').forEach(el=>{if(!el.closest('.more'))ts(el);});
+$$('.cbody,.ph,.pq,.card h3,.imgs figcaption').forEach(el=>{if(!el.closest('.more'))ts(el);});
 ts($('footer'));
 
 /* 3) 동작 */
@@ -495,6 +522,16 @@ window.addEventListener('keyup',e=>{if(e.key==='Alt')altUp();});
 window.addEventListener('blur',altUp);
 
 /* 7) 시작 */
+/* 위 막대 높이를 CSS 변수로: 오른쪽 문제 쪽이 막대 바로 아래에 붙도록 */
+const bar=$('.bar');const setBarH=()=>document.documentElement.style.setProperty('--barh',bar.offsetHeight+'px');
+setBarH();window.addEventListener('resize',setBarH);if(window.ResizeObserver)new ResizeObserver(setBarH).observe(bar);
+/* 두 쪽 카드: 짧은 쪽을 붙임. 문제 쪽이 짧으면 .pin, 개념 쪽이 짧으면 .pinl (펼치고 접을 때마다 다시 잼) */
+const wideMQ=matchMedia('screen and (min-width:1000px)');
+function pinCard(cd){const cl=cd.querySelector('.cl'),pr=cd.querySelector('.cr .probs');if(!cl||!pr)return;const r=pr.offsetHeight<=cl.scrollHeight;cd.classList.toggle('pin',wideMQ.matches&&r);cd.classList.toggle('pinl',wideMQ.matches&&!r);}
+const twos=$$('.card.two');
+if(window.ResizeObserver){const ro=new ResizeObserver(es=>{const seen=new Set();es.forEach(e=>{const cd=e.target.closest('.card');if(!seen.has(cd)){seen.add(cd);pinCard(cd);}});});
+  twos.forEach(cd=>{ro.observe(cd.querySelector('.cl'));ro.observe(cd.querySelector('.cr .probs'));});}
+const pinAll=()=>twos.forEach(pinCard);pinAll();wideMQ.addEventListener&&wideMQ.addEventListener('change',pinAll);
 render();
 if(location.hash.length>1)setTimeout(()=>reveal(location.hash.slice(1),true),60);
 }
