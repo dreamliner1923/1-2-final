@@ -173,6 +173,24 @@ window.C2 = {
 "t": "리만합과 이중적분의 정의",
 "imgs": [
 [
+"14-003",
+760,
+389,
+"1변수 리만합(복습): 직사각형 넓이의 합"
+],
+[
+"14-004",
+729,
+602,
+"곡면 $z=f(x,y)$ 아래, 직사각형 R 위의 입체"
+],
+[
+"14-004b",
+760,
+530,
+"R 을 나눈 작은 직사각형마다 기둥을 세움"
+],
+[
 "14-004a",
 760,
 557,
@@ -206,6 +224,12 @@ window.C2 = {
 664,
 472,
 "단면적 $A(x)$ 를 적분해 부피를 얻는 그림"
+],
+[
+"14-015b",
+637,
+452,
+"$y$ 로 잘라 단면적 $A(y)$ 를 적분해도 같은 부피"
 ]
 ],
 "body": "<div class=\"key\">$$\\iint_R f\\,dA=\\int_a^b\\!\\int_c^d f(x,y)\\,dy\\,dx=\\int_c^d\\!\\int_a^b f(x,y)\\,dx\\,dy$$</div>\n<ul><li><b>푸비니 정리</b>: $f$ 가 $R=[a,b]\\times[c,d]$ 에서 연속이면(또는 유계이고 불연속점이 유한 개 곡선 위에만 있으면) 위 식이 성립한다.</li>\n<li>안쪽 적분을 먼저: $\\int_c^d f(x,y)\\,dy$ 는 $x$ 를 상수로 보고 $y$ 로 적분 → $x$ 의 함수 $A(x)$ (단면적).</li>\n<li>순서는 자유. 계산이 쉬운 쪽을 고른다(예제 6).</li></ul>",
@@ -221,7 +245,14 @@ window.C2 = {
 "c1414": {
 "sec": "14.1",
 "t": "분리형 함수와 성질",
-"imgs": [],
+"imgs": [
+[
+"14-020",
+625,
+496,
+"평균값: 물을 채워 평평하게 했을 때의 높이"
+]
+],
 "body": "<div class=\"key\">$$\\iint_R g(x)h(y)\\,dA=\\int_a^b g(x)\\,dx\\int_c^d h(y)\\,dy\\qquad(R=[a,b]\\times[c,d])$$</div>\n<ul><li>선형성: $\\iint(f+g)=\\iint f+\\iint g,\\ \\iint cf=c\\iint f$</li>\n<li>단조성: $f\\ge g\\Rightarrow\\iint_R f\\ge\\iint_R g$</li>\n<li>평균값: $f_{\\text{ave}}=\\dfrac{1}{A(R)}\\iint_R f\\,dA$</li></ul>",
 "rep": "e1414a",
 "probs": [],
@@ -247,9 +278,15 @@ window.C2 = {
 ],
 [
 "14-024",
-712,
-572,
-"Type II 영역"
+612,
+512,
+"Type I: $x$ 를 고정하고 $g_1(x)$ 부터 $g_2(x)$ 까지"
+],
+[
+"14-025",
+582,
+381,
+"Type II: $y$ 를 고정하고 $h_1(y)$ 부터 $h_2(y)$ 까지"
 ],
 [
 "14-026",
@@ -341,6 +378,18 @@ window.C2 = {
 710,
 428,
 "영역을 겹치지 않게 나누어 더하기"
+],
+[
+"14-031a",
+760,
+310,
+"(a) Type I 도 II 도 아닌 D, (b) 둘로 나누면 $D_1$ 은 Type I, $D_2$ 는 Type II"
+],
+[
+"14-032",
+617,
+416,
+"$\\iint_D 1\\,dA=A(D)$: 높이 1 인 기둥의 부피"
 ]
 ],
 "body": "<div class=\"key\">$$D=D_1\\cup D_2\\ (\\text{겹침은 경계뿐})\\ \\Rightarrow\\ \\iint_D f=\\iint_{D_1}f+\\iint_{D_2}f$$</div>\n<ul><li>$\\iint_D 1\\,dA=A(D)$ (넓이)</li>\n<li>$m\\le f\\le M\\Rightarrow mA(D)\\le\\iint_D f\\le MA(D)$</li>\n<li>대칭: 영역이 $y$축 대칭이고 $f$ 가 $x$ 에 대해 홀함수 → 적분 $0$. (그린·발산정리 문제에서도 자주 씀)</li>\n<li>구간별 정의 함수($\\max,\\ |x-y|$ 등)는 경계선 $x=y$ 등으로 영역을 나눈다.</li></ul>",
@@ -358,6 +407,12 @@ window.C2 = {
 "14-034a",
 654,
 464,
+"극좌표와 직교좌표의 관계"
+],
+[
+"14-034",
+760,
+229,
 "원·고리 영역은 극좌표로"
 ],
 [
@@ -370,13 +425,19 @@ window.C2 = {
 "14-035a",
 760,
 673,
-"극직사각형의 넓이 ≈ r Δr Δθ"
+"극직사각형을 작은 조각 $R_{ij}$ 로 분할"
+],
+[
+"14-036",
+760,
+541,
+"$dA\\approx(dr)(r\\,d\\theta)$"
 ],
 [
 "14-037",
 720,
 444,
-"극직사각형 분할"
+"예제 1: 위쪽 반고리 영역"
 ]
 ],
 "body": "<div class=\"key\">$$x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad x^2+y^2=r^2$$\n$$\\iint_R f(x,y)\\,dA=\\int_\\alpha^\\beta\\!\\int_a^b f(r\\cos\\theta,r\\sin\\theta)\\,r\\,dr\\,d\\theta\\qquad(R:\\ a\\le r\\le b,\\ \\alpha\\le\\theta\\le\\beta)$$</div>\n<ul><li><b>$r$ 을 빠뜨리지 말 것.</b> 작은 극직사각형 넓이 $\\approx r\\,\\Delta r\\,\\Delta\\theta$ 이기 때문.</li>\n<li>신호: 원·고리·부채꼴 영역, 적분함수에 $x^2+y^2$.</li>\n<li>가우스 적분: $\\int_{-\\infty}^{\\infty}e^{-x^2}dx=\\sqrt\\pi$ (제곱해서 극좌표로).</li></ul>",
@@ -399,8 +460,8 @@ window.C2 = {
 "imgs": [
 [
 "14-040",
-670,
-554,
+596,
+482,
 "$D=\\{\\alpha\\le\\theta\\le\\beta,\\ h_1(\\theta)\\le r\\le h_2(\\theta)\\}$"
 ],
 [
@@ -427,13 +488,13 @@ window.C2 = {
 "14-042",
 730,
 642,
-"예제 3: 포물면 아래 부피"
+"예제 5: 포물면 아래, 원기둥 $(x-1)^2+y^2=1$ 안쪽 입체"
 ],
 [
 "14-042a",
 672,
 646,
-"예제 5: 원기둥 $x^2+y^2=2x$ 안쪽"
+"예제 5: 밑면 D ($r=2\\cos\\theta$)"
 ]
 ],
 "body": "<div class=\"key\">$$V=\\iint_D(\\text{위 곡면}-\\text{아래 곡면})\\,dA=\\int\\!\\!\\int(z_{\\text{top}}-z_{\\text{bot}})\\,r\\,dr\\,d\\theta$$</div>\n<ul><li>두 곡면의 교선을 $xy$평면에 투영한 곡선이 $D$ 의 경계.</li>\n<li>위아래·좌우 대칭이면 일부만 계산해 배수. 단, $\\cos^3\\theta$ 처럼 부호가 바뀌는 식은 대칭 구간으로 잘라서 계산(문제 34).</li></ul>",
@@ -496,7 +557,14 @@ window.C2 = {
 "c1444": {
 "sec": "14.4",
 "t": "확률(결합밀도함수)",
-"imgs": [],
+"imgs": [
+[
+"14-054",
+688,
+564,
+"결합밀도함수 아래 부피 = 확률"
+]
+],
 "body": "<div class=\"key\">$$f\\ge0,\\quad\\iint_{\\mathbb R^2}f\\,dA=1,\\qquad P\\big((X,Y)\\in D\\big)=\\iint_D f(x,y)\\,dA$$</div>\n<p>기댓값: $\\mu_1=\\iint x f\\,dA,\\ \\mu_2=\\iint y f\\,dA$.</p>",
 "rep": "e1444a",
 "probs": [],
@@ -524,7 +592,7 @@ window.C2 = {
 "14-063",
 548,
 436,
-"예제 2: 포물면 $z=x^2+y^2$"
+"예제 1: 삼각형 영역 T"
 ]
 ],
 "body": "<div class=\"key\">$$A(S)=\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$$</div>\n<ul><li>유도: 접평면 조각 = $\\mathbf a=\\langle\\Delta x,0,f_x\\Delta x\\rangle,\\ \\mathbf b=\\langle0,\\Delta y,f_y\\Delta y\\rangle$ 가 이루는 평행사변형, 넓이 $|\\mathbf a\\times\\mathbf b|=\\sqrt{f_x^2+f_y^2+1}\\,\\Delta A$.</li>\n<li>평면 $ax+by+cz=d$: $\\sqrt{1+f_x^2+f_y^2}$ 는 상수 → 넓이 = 상수 × 밑면 넓이.</li>\n<li>원뿔 $z=k\\sqrt{x^2+y^2}$: $\\sqrt{1+k^2}$ (상수). 포물면 $z=x^2+y^2$: $\\sqrt{1+4r^2}$.</li>\n<li>15.6 의 매개곡면 넓이 $\\iint|\\mathbf r_u\\times\\mathbf r_v|\\,dA$ 의 특수한 경우.</li></ul>",
@@ -545,6 +613,12 @@ window.C2 = {
 "sec": "14.6",
 "t": "직육면체 위 삼중적분(푸비니)",
 "imgs": [
+[
+"14-067",
+496,
+305,
+"직육면체 B"
+],
 [
 "14-067a",
 564,
@@ -573,14 +647,14 @@ window.C2 = {
 ],
 [
 "14-074",
-670,
-508,
+591,
+464,
 "형태 1, 밑면 D 가 Type I"
 ],
 [
 "14-074b",
-594,
-502,
+521,
+452,
 "형태 1, 밑면 D 가 Type II"
 ],
 [
@@ -594,6 +668,12 @@ window.C2 = {
 760,
 751,
 "예제 2의 투영 D"
+],
+[
+"14-076",
+760,
+210,
+"예제 2: $z\\to y\\to x$ 순서로 쓸어가는 모습"
 ],
 [
 "14-077",
@@ -658,6 +738,24 @@ window.C2 = {
 628,
 554,
 "원기둥좌표 $(r,\\theta,z)$"
+],
+[
+"14-091",
+623,
+494,
+"$r=c$: 원기둥"
+],
+[
+"14-091a",
+396,
+433,
+"$\\theta=c$: z축을 품은 반평면"
+],
+[
+"14-091b",
+507,
+414,
+"$z=c$: 수평면"
 ]
 ],
 "body": "<div class=\"key\">$$x=r\\cos\\theta,\\ \\ y=r\\sin\\theta,\\ \\ z=z\\qquad r^2=x^2+y^2,\\ \\ \\tan\\theta=\\frac yx$$</div>\n<ul><li>$r=c$: 원기둥, $\\theta=c$: 반평면, $z=r$: 원뿔, $z=r^2$: 포물면.</li>\n<li>$\\theta$ 는 $(x,y)$ 의 사분면을 보고 정한다($\\tan\\theta=-1$ 이어도 2사분면/4사분면 구별).</li></ul>",
@@ -677,13 +775,25 @@ window.C2 = {
 "14-094",
 760,
 715,
-"원기둥좌표의 부피 조각"
+"형태 1 영역, 밑면 D 가 극좌표 영역"
+],
+[
+"14-095",
+476,
+419,
+"부피요소 $dV=r\\,dz\\,dr\\,d\\theta$"
 ],
 [
 "14-096",
 658,
 596,
 "예제 3의 입체"
+],
+[
+"14-097",
+760,
+194,
+"예제 3: $z, r, \\theta$ 순으로 쓸어가기"
 ],
 [
 "14-098",
@@ -714,22 +824,40 @@ window.C2 = {
 "t": "구면좌표",
 "imgs": [
 [
-"14-101",
-760,
-847,
+"14-100",
+677,
+624,
 "구면좌표 $(\\rho,\\theta,\\phi)$"
+],
+[
+"14-101a",
+440,
+412,
+"$\\rho=c$: 구"
+],
+[
+"14-101b",
+465,
+495,
+"$\\theta=c$: 반평면"
 ],
 [
 "14-101c",
 440,
 472,
-"$\\phi=c$ 는 원뿔"
+"$0<c<\\pi/2$ 이면 $\\phi=c$ 는 위로 열린 원뿔"
 ],
 [
 "14-101d",
 462,
 550,
-"직교·원기둥좌표와의 관계"
+"$\\pi/2<c<\\pi$ 이면 아래로 열린 원뿔"
+],
+[
+"14-101",
+760,
+847,
+"구면·직교좌표의 관계"
 ]
 ],
 "body": "<div class=\"key\">$$x=\\rho\\sin\\phi\\cos\\theta,\\ \\ y=\\rho\\sin\\phi\\sin\\theta,\\ \\ z=\\rho\\cos\\phi,\\qquad\\rho^2=x^2+y^2+z^2,\\ \\ r=\\rho\\sin\\phi$$</div>\n<ul><li>$\\rho\\ge0,\\ 0\\le\\phi\\le\\pi$ ($\\phi$ 는 $z$축 양의 방향과 이루는 각).</li>\n<li>$\\rho=c$: 구, $\\phi=c$: 원뿔, $\\phi=\\frac{\\pi}{2}$: $xy$평면, $z=\\sqrt{x^2+y^2}\\Leftrightarrow\\phi=\\frac{\\pi}{4}$.</li>\n<li>$x^2+y^2+z^2=2az\\Leftrightarrow\\rho=2a\\cos\\phi$ (원점에 접하는 구).</li></ul>",
@@ -750,6 +878,12 @@ window.C2 = {
 712,
 784,
 "구면 쐐기의 부피 ≈ ρ² sinφ Δρ Δθ Δφ"
+],
+[
+"14-107",
+523,
+632,
+"부피요소 $dV=\\rho^2\\sin\\phi\\,d\\rho\\,d\\theta\\,d\\phi$"
 ]
 ],
 "body": "<div class=\"key\">$$\\iiint_E f\\,dV=\\int_c^d\\!\\int_\\alpha^\\beta\\!\\int_{g_1(\\theta,\\phi)}^{g_2(\\theta,\\phi)}f(\\rho\\sin\\phi\\cos\\theta,\\rho\\sin\\phi\\sin\\theta,\\rho\\cos\\phi)\\,\\rho^2\\sin\\phi\\,d\\rho\\,d\\theta\\,d\\phi$$</div>\n<ul><li>신호: 구·원뿔 경계, 적분함수에 $x^2+y^2+z^2$.</li>\n<li>'원뿔 위 + 구 안' (아이스크림 콘): $0\\le\\phi\\le\\phi_0,\\ 0\\le\\rho\\le R$ 또는 $\\rho\\le2a\\cos\\phi$.</li>\n<li>원기둥좌표와 구면좌표 둘 다 되는 문제(9번)는 두 방법이 같은 값인지로 검산.</li></ul>",
@@ -783,16 +917,34 @@ window.C2 = {
 "변환 T: uv평면 → xy평면"
 ],
 [
-"14-116",
-604,
-510,
-"작은 직사각형의 상(근사 평행사변형)"
+"14-115",
+760,
+260,
+"S 의 작은 직사각형 → R 의 곡선 조각"
+],
+[
+"14-115a",
+713,
+507,
+"상 R 은 벡터 $\\mathbf a,\\mathbf b$ 로 근사"
+],
+[
+"14-115b",
+649,
+402,
+"$\\Delta u\\,\\mathbf r_u$, $\\Delta v\\,\\mathbf r_v$ 로 만든 평행사변형"
 ],
 [
 "14-116a",
 556,
 506,
-"넓이 확대율 = |야코비안|"
+"uv평면의 S 를 작은 직사각형 $S_{ij}$ 로 분할"
+],
+[
+"14-116",
+604,
+510,
+"xy평면의 R 과 조각 $R_{ij}$"
 ]
 ],
 "body": "<div class=\"key\">$$\\frac{\\partial(x,y)}{\\partial(u,v)}=\\begin{vmatrix}x_u&x_v\\\\y_u&y_v\\end{vmatrix}=x_uy_v-x_vy_u$$</div>\n<p>$T(u,v)=(x,y)$ 가 $C^1$ 이고 일대일이면, $uv$평면의 작은 직사각형 넓이 $\\Delta u\\Delta v$ 가 $xy$평면에서 약 $\\Big|\\dfrac{\\partial(x,y)}{\\partial(u,v)}\\Big|\\Delta u\\Delta v$ 가 된다.</p>",
@@ -810,19 +962,19 @@ window.C2 = {
 "14-120",
 632,
 460,
-"예제 3의 사다리꼴 R"
+"$r\\theta$평면의 직사각형 S"
 ],
 [
 "14-120c",
 630,
 484,
-"변환 후 영역 S"
+"xy평면의 극직사각형 R (극좌표 변환)"
 ],
 [
 "14-121",
 720,
 464,
-"변환의 예"
+"예제 2: 포물선들로 둘러싸인 R"
 ]
 ],
 "body": "<div class=\"key\">$$\\iint_R f(x,y)\\,dA=\\iint_S f\\big(x(u,v),y(u,v)\\big)\\Big|\\frac{\\partial(x,y)}{\\partial(u,v)}\\Big|\\,du\\,dv$$</div>\n<ul><li>극좌표는 특수한 경우: $\\frac{\\partial(x,y)}{\\partial(r,\\theta)}=r$.</li>\n<li>$u,v$ 를 $x,y$ 로 준 경우: $\\frac{\\partial(x,y)}{\\partial(u,v)}=1\\Big/\\frac{\\partial(u,v)}{\\partial(x,y)}$.</li>\n<li>변환 선택: 적분함수 안의 식($x+y,\\ x-y$) 또는 경계선들이 $u=$상수, $v=$상수 가 되도록.</li></ul>",
@@ -859,6 +1011,12 @@ window.C2 = {
 760,
 504,
 "3차원 벡터장"
+],
+[
+"15-011",
+639,
+397,
+"유체의 속도장: 각 점에 그 점의 속도 벡터"
 ],
 [
 "15-012",
@@ -899,13 +1057,13 @@ window.C2 = {
 "15-022",
 752,
 684,
-"예제 2: 구간별로 매끄러운 곡선 $C_1\\cup C_2$"
+"$f\\ge0$ 이면 $\\int_C f\\,ds$ 는 C 위에 세운 '커튼'의 넓이"
 ],
 [
 "15-024",
 760,
 530,
-"3차원 곡선 위의 선적분"
+"구간별로 매끄러운 곡선 $C=C_1\\cup\\cdots\\cup C_5$"
 ]
 ],
 "body": "<div class=\"key\">$$\\int_C f\\,ds=\\int_a^b f\\big(\\mathbf r(t)\\big)\\,|\\mathbf r'(t)|\\,dt,\\qquad ds=\\sqrt{x'(t)^2+y'(t)^2\\,(+z'(t)^2)}\\,dt$$</div>\n<ul><li>$f=1$ 이면 곡선 길이, $f=$밀도이면 질량.</li>\n<li>방향과 무관: $\\int_{-C}f\\,ds=\\int_C f\\,ds$.</li>\n<li>구간별로 매끄러우면 나눠서 더한다: $\\int_{C_1\\cup C_2}=\\int_{C_1}+\\int_{C_2}$.</li>\n<li>선분 $\\mathbf r_0\\to\\mathbf r_1$: $\\mathbf r(t)=(1-t)\\mathbf r_0+t\\mathbf r_1,\\ 0\\le t\\le1$.</li></ul>",
@@ -926,13 +1084,13 @@ window.C2 = {
 "15-030",
 702,
 482,
-"예제 3: 같은 두 점을 잇는 두 경로"
+"$t$ 가 $a\\to b$ 로 늘면 곡선은 $A\\to B$ 방향"
 ],
 [
 "15-030a",
 592,
 270,
-"방향을 바꾸면 부호가 바뀜"
+"$-C$: 같은 점, 반대 방향 ($dx,dy$ 적분은 부호가 바뀌고 $ds$ 적분은 그대로)"
 ]
 ],
 "body": "<div class=\"key\">$$\\int_C P\\,dx+Q\\,dy=\\int_a^b\\Big[P\\big(\\mathbf r(t)\\big)x'(t)+Q\\big(\\mathbf r(t)\\big)y'(t)\\Big]dt$$</div>\n<ul><li>방향 의존: $\\int_{-C}P\\,dx+Q\\,dy=-\\int_C P\\,dx+Q\\,dy$.</li>\n<li>같은 끝점이라도 경로가 다르면 값이 다를 수 있다(보존적이 아닌 경우).</li>\n<li>매개화가 쉬운 변수를 매개변수로($x=4-y^2$ 이면 $y=t$).</li></ul>",
@@ -949,10 +1107,16 @@ window.C2 = {
 "t": "벡터장의 선적분과 일",
 "imgs": [
 [
+"15-037",
+760,
+519,
+"힘의 장 F 안에서 곡선 C 를 따라 움직임"
+],
+[
 "15-037a",
 756,
 648,
-"힘 F 가 곡선을 따라 한 일"
+"잘게 나눈 각 조각에서 $\\mathbf F\\cdot\\mathbf T$ × 호의 길이를 더함"
 ]
 ],
 "body": "<div class=\"key\">$$W=\\int_C\\mathbf F\\cdot d\\mathbf r=\\int_a^b\\mathbf F\\big(\\mathbf r(t)\\big)\\cdot\\mathbf r'(t)\\,dt=\\int_C\\mathbf F\\cdot\\mathbf T\\,ds=\\int_C P\\,dx+Q\\,dy+R\\,dz$$</div>\n<p class=\"say\">세 표기는 같은 것. $\\mathbf T$ 는 단위접선벡터. 방향을 바꾸면 부호가 바뀐다.</p>",
@@ -971,10 +1135,22 @@ window.C2 = {
 "t": "선적분의 기본정리",
 "imgs": [
 [
+"15-048",
+519,
+429,
+"(a) 평면곡선: 시작점 A, 끝점 B"
+],
+[
+"15-048a",
+597,
+404,
+"(b) 공간곡선"
+],
+[
 "15-052",
 504,
 442,
-"끝점의 잠재함수 값만으로 결정"
+"같은 끝점을 잇는 두 경로: $\\int_{C_1}\\nabla f\\cdot d\\mathbf r=\\int_{C_2}\\nabla f\\cdot d\\mathbf r$"
 ]
 ],
 "body": "<div class=\"key\">$$\\int_C\\nabla f\\cdot d\\mathbf r=f\\big(\\mathbf r(b)\\big)-f\\big(\\mathbf r(a)\\big)$$</div>\n<p>$C$ 가 매끄러운 곡선이고 $\\nabla f$ 가 $C$ 에서 연속일 때. 경로를 매개화할 필요 없이 끝점만 대입.</p>",
@@ -992,40 +1168,52 @@ window.C2 = {
 "t": "경로 독립, 닫힌 곡선, 단순연결",
 "imgs": [
 [
+"15-053a",
+462,
+237,
+"닫힌 곡선: $\\mathbf r(b)=\\mathbf r(a)$"
+],
+[
 "15-053",
 546,
 320,
-"같은 끝점을 잇는 두 경로"
-],
-[
-"15-058",
-414,
-304,
-"단순곡선 / 닫힌곡선"
+"닫힌 경로 C 를 $C_1$ 과 $-C_2$ 로 보기"
 ],
 [
 "15-058a",
 376,
 270,
-"연결된 영역"
+"단순, 닫혀 있지 않음"
 ],
 [
-"15-058b",
-398,
-296,
-"단순연결 영역"
+"15-058",
+414,
+304,
+"단순이 아님, 닫혀 있지 않음"
 ],
 [
 "15-058c",
 402,
 270,
-"단순연결이 아닌 영역(구멍)"
+"단순 닫힌곡선"
+],
+[
+"15-058b",
+398,
+296,
+"단순이 아님, 닫혀 있음"
+],
+[
+"15-059a",
+418,
+223,
+"단순연결 영역"
 ],
 [
 "15-059",
 760,
 298,
-"정리 6의 조건"
+"단순연결이 아닌 영역(구멍이 있거나 두 조각)"
 ]
 ],
 "body": "<ul><li>$\\int_C\\mathbf F\\cdot d\\mathbf r$ 가 경로 독립 $\\Leftrightarrow$ 모든 닫힌 경로에서 $\\oint_C\\mathbf F\\cdot d\\mathbf r=0$.</li>\n<li>열린 연결 영역에서 경로 독립 $\\Leftrightarrow$ $\\mathbf F$ 가 보존적.</li>\n<li><b>단순연결</b>: 연결되어 있고 구멍이 없는 영역(모든 단순닫힌곡선의 내부가 영역에 포함).</li></ul>\n<p class=\"warn\">원점에서 정의되지 않는 $\\frac{-y\\,\\mathbf i+x\\,\\mathbf j}{x^2+y^2}$ 는 $P_y=Q_x$ 이지만 영역이 단순연결이 아니어서 보존적이 아니다($\\oint=2\\pi$).</p>",
@@ -1056,7 +1244,19 @@ window.C2 = {
 "15-070",
 722,
 498,
-"양의 방향: 영역을 왼쪽에 두고 돈다"
+"단순 닫힌곡선 C 와 그 안쪽 영역 D"
+],
+[
+"15-070a",
+578,
+485,
+"(a) 양의 방향: D 가 늘 왼쪽"
+],
+[
+"15-070b",
+571,
+485,
+"(b) 음의 방향"
 ]
 ],
 "body": "<div class=\"key\">$$\\oint_C P\\,dx+Q\\,dy=\\iint_D\\Big(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\Big)dA$$</div>\n<ul><li>조건: $C$ 는 양의 방향(반시계), 구간별로 매끄러운 단순닫힌곡선, $D$ 는 그 내부, $P,Q$ 가 $D$ 를 포함하는 열린 영역에서 연속 편도함수.</li>\n<li>선적분이 복잡하고 $Q_x-P_y$ 가 간단하면 이중적분으로(예제 2: $e^{\\sin x}$, $\\sqrt{y^4+1}$ 이 사라짐).</li>\n<li>시계 방향이면 부호 반대.</li></ul>",
@@ -1075,14 +1275,7 @@ window.C2 = {
 "c1542": {
 "sec": "15.4",
 "t": "그린 정리로 넓이 구하기",
-"imgs": [
-[
-"15-079",
-760,
-408,
-"다각형·타원 넓이"
-]
-],
+"imgs": [],
 "body": "<div class=\"key\">$$A=\\oint_C x\\,dy=-\\oint_C y\\,dx=\\frac12\\oint_C x\\,dy-y\\,dx$$</div>\n<p>$Q_x-P_y=1$ 이 되는 $(P,Q)$ 를 고르면 된다. 다각형은 변마다 선분 공식으로 합.</p>",
 "rep": "81",
 "probs": [
@@ -1097,16 +1290,28 @@ window.C2 = {
 "t": "그린 정리의 확장(구멍 있는 영역)",
 "imgs": [
 [
+"15-079",
+760,
+408,
+"$D=D_1\\cup D_2$: 공통 경계 $C_3$ 의 선적분은 상쇄"
+],
+[
+"15-080",
+589,
+434,
+"단순영역 여러 개의 합집합에도 그대로 적용"
+],
+[
 "15-082",
 532,
 388,
-"구멍이 있는 영역: 바깥은 반시계, 안쪽은 시계"
+"구멍이 있는 영역: 바깥 $C_1$ 은 반시계, 안쪽 $C_2$ 는 시계 방향"
 ],
 [
 "15-082a",
 532,
 390,
-"원점을 감싸는 곡선 C 와 작은 원 C'"
+"직선으로 $D',D''$ 로 나누면 자른 선의 적분이 상쇄"
 ]
 ],
 "body": "<div class=\"key\">$$\\oint_{C_{\\text{out}}}P\\,dx+Q\\,dy-\\oint_{C_{\\text{in}}}P\\,dx+Q\\,dy=\\iint_D(Q_x-P_y)\\,dA\\qquad(\\text{둘 다 반시계})$$</div>\n<ul><li>원점 등 특이점이 있으면, 특이점을 감싼 작은 곡선(원·타원)으로 바꿔 계산한다.</li>\n<li>$Q_x=P_y$ (특이점 밖)이면 특이점을 감싸는 모든 곡선에서 값이 같다.</li>\n<li>계산이 쉬운 곡선을 고른다: 분모가 $x^2+4y^2$ 이면 타원 $x=2\\cos t,\\ y=\\sin t$ (문제 87).</li></ul>",
@@ -1178,34 +1383,34 @@ window.C2 = {
 "t": "매개곡면과 접평면",
 "imgs": [
 [
-"15-108a",
+"15-108",
 760,
-548,
-"매개곡면 $\\mathbf r(u,v)$"
+240,
+"$(u,v)$ 가 D 를 움직이면 $\\mathbf r(u,v)$ 끝점이 곡면 S 를 그림"
+],
+[
+"15-110a",
+610,
+630,
+"uv평면의 직선 $u=u_0$, $v=v_0$"
 ],
 [
 "15-110",
 760,
 564,
-"격자곡선"
-],
-[
-"15-110a",
-756,
-710,
-"원기둥·구의 매개화"
+"S 위의 격자곡선 $C_1, C_2$"
 ],
 [
 "15-120",
 760,
 741,
-"접벡터 $\\mathbf r_u,\\ \\mathbf r_v$"
+"회전곡면: $y=f(x)$ 를 x축으로 회전"
 ],
 [
 "15-123",
 760,
 592,
-"접평면"
+"$P_0$ 에서의 접벡터 $\\mathbf r_u,\\mathbf r_v$ 가 접평면을 만듦"
 ]
 ],
 "body": "<div class=\"key\">$$\\mathbf r(u,v)=x(u,v)\\,\\mathbf i+y(u,v)\\,\\mathbf j+z(u,v)\\,\\mathbf k,\\qquad \\text{법선벡터 } \\mathbf r_u\\times\\mathbf r_v$$</div>\n<ul><li>구 $\\rho=a$: $\\mathbf r(\\phi,\\theta)=\\langle a\\sin\\phi\\cos\\theta,a\\sin\\phi\\sin\\theta,a\\cos\\phi\\rangle$.</li>\n<li>원기둥 $x^2+y^2=a^2$: $\\mathbf r(\\theta,z)=\\langle a\\cos\\theta,a\\sin\\theta,z\\rangle$.</li>\n<li>그래프 $z=f(x,y)$: $\\mathbf r(x,y)=\\langle x,y,f(x,y)\\rangle$.</li>\n<li>매끄러운 곡면: $\\mathbf r_u\\times\\mathbf r_v\\neq\\mathbf 0$. 접평면은 이 벡터를 법선으로 하는 평면.</li></ul>",
@@ -1220,13 +1425,19 @@ window.C2 = {
 "15-127a",
 760,
 604,
-"곡면 조각 ≈ 평행사변형 $|\\mathbf r_u\\times\\mathbf r_v|\\Delta u\\Delta v$"
+"곡면 S 를 작은 조각 $S_{ij}$ 로 나눔"
+],
+[
+"15-128",
+526,
+350,
+"조각 $S_{ij}$"
 ],
 [
 "15-128a",
 642,
 426,
-"구의 겉넓이"
+"$S_{ij}\\approx \\Delta u\\,\\mathbf r_u^*,\\ \\Delta v\\,\\mathbf r_v^*$ 로 만든 평행사변형"
 ]
 ],
 "body": "<div class=\"key\">$$A(S)=\\iint_D|\\mathbf r_u\\times\\mathbf r_v|\\,dA,\\qquad z=f(x,y):\\ A=\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$$</div>\n<ul><li>구 반지름 $a$: $|\\mathbf r_\\phi\\times\\mathbf r_\\theta|=a^2\\sin\\phi$.</li>\n<li>구면 일부를 $z=\\sqrt{a^2-r^2}$ 로 보면 $\\sqrt{1+z_x^2+z_y^2}=\\frac{a}{\\sqrt{a^2-r^2}}$ (문제 79·91).</li></ul>",
@@ -1272,31 +1483,43 @@ window.C2 = {
 "15-149",
 742,
 366,
-"단위법선 n 이 연속적으로 정해지는 곡면"
+"뫼비우스 띠: 방향을 줄 수 없는 곡면"
+],
+[
+"15-149a",
+548,
+339,
+"뫼비우스 띠 만들기: 한 번 꼬아 붙임"
+],
+[
+"15-150",
+535,
+478,
+"한 점에서 단위법선은 $\\mathbf n_1$ 과 $\\mathbf n_2=-\\mathbf n_1$ 둘"
 ],
 [
 "15-150a",
 534,
 508,
-"뫼비우스 띠: 방향을 줄 수 없음"
+"방향곡면의 두 가지 방향 중 하나"
 ],
 [
 "15-150b",
 448,
 428,
-"두 가지 방향"
+"반대 방향"
 ],
 [
 "15-153",
 698,
 548,
-"닫힌 곡면: 바깥 방향이 양의 방향"
+"닫힌 곡면의 양의 방향: 바깥쪽"
 ],
 [
 "15-153a",
 692,
 548,
-"구면의 바깥 법선"
+"음의 방향: 안쪽"
 ]
 ],
 "body": "<ul><li>각 점에서 단위법선 $\\mathbf n$ 을 연속적으로 고를 수 있으면 방향곡면(뫼비우스 띠는 아님).</li>\n<li>매개곡면: $\\mathbf n=\\dfrac{\\mathbf r_u\\times\\mathbf r_v}{|\\mathbf r_u\\times\\mathbf r_v|}$, 그래프 $z=g$ 의 위 방향: $\\mathbf n=\\dfrac{\\langle-g_x,-g_y,1\\rangle}{\\sqrt{1+g_x^2+g_y^2}}$.</li>\n<li>닫힌 곡면의 양의 방향 = 바깥 방향. 구면: $\\mathbf n=\\mathbf r/a$.</li></ul>",
@@ -1308,10 +1531,16 @@ window.C2 = {
 "t": "벡터장의 면적분(플럭스)",
 "imgs": [
 [
+"15-155",
+612,
+473,
+"곡면 S 를 지나는 유체의 흐름 $\\mathbf F=\\rho\\mathbf v$"
+],
+[
 "15-155a",
 684,
 526,
-"곡면을 지나는 유체의 흐름"
+"조각 $S_{ij}$ 를 지나는 양 $\\approx(\\rho\\mathbf v\\cdot\\mathbf n)A(S_{ij})$"
 ]
 ],
 "body": "<div class=\"key\">$$\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS=\\iint_D\\mathbf F\\cdot(\\mathbf r_u\\times\\mathbf r_v)\\,dA$$</div>\n<ul><li>그래프 $z=g(x,y)$ (위 방향): $\\iint_D(-Pg_x-Qg_y+R)\\,dA$.</li>\n<li>방향을 바꾸면 부호가 바뀐다. $\\mathbf r_u\\times\\mathbf r_v$ 가 지정 방향과 맞는지 확인.</li>\n<li>닫힌 곡면이면 발산정리(15.9)가 대개 더 빠르다.</li></ul>",
@@ -1343,7 +1572,7 @@ window.C2 = {
 "15-169",
 740,
 582,
-"경계가 같으면 곡면이 달라도 값이 같음"
+"예제 2: 구면 중 원기둥 안쪽 부분 S 와 경계 C"
 ]
 ],
 "body": "<div class=\"key\">$$\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S$$</div>\n<ul><li>조건: $S$ 는 방향이 정해진 구간별로 매끄러운 곡면, 경계 $C$ 는 구간별로 매끄러운 단순닫힌곡선, $\\mathbf F$ 의 성분이 $S$ 를 포함하는 열린 영역에서 연속 편도함수.</li>\n<li>$C$ 의 방향: 법선 $\\mathbf n$ 쪽에 머리를 두고 걸을 때 곡면이 왼쪽(오른손 규칙).</li>\n<li>교선 $C$ 의 선적분 → 그 교선을 경계로 하는 가장 쉬운 곡면(보통 평면)에서 면적분.</li>\n<li>곡면 위 curl 면적분 → 경계 곡선의 선적분, 또는 같은 경계를 가진 더 쉬운 곡면으로 교체.</li>\n<li>평면 $xy$ 의 경우 그린 정리와 같다.</li></ul>",
@@ -1380,13 +1609,13 @@ window.C2 = {
 "15-177",
 760,
 623,
-"입체 E 와 경계곡면 S (바깥 방향)"
+"예제 2: 포물기둥과 평면들로 둘러싸인 입체 E"
 ],
 [
 "15-178",
 750,
 482,
-"예제 2의 영역"
+"닫힌곡면 두 개 사이의 영역: 안쪽 면에서는 $\\mathbf n=-\\mathbf n_1$"
 ]
 ],
 "body": "<div class=\"key\">$$\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iiint_E\\nabla\\cdot\\mathbf F\\,dV\\qquad(S=\\partial E,\\ \\text{바깥 방향})$$</div>\n<ul><li>조건: $E$ 는 단순 입체 영역, $S$ 는 그 경계 닫힌곡면(바깥 방향), $\\mathbf F$ 의 성분이 $E$ 를 포함하는 열린 영역에서 연속 편도함수.</li>\n<li>닫힌 곡면 전체의 플럭스 → div 의 삼중적분. 원기둥·구·원뿔 경계면 여러 장을 각각 계산할 필요가 없다.</li>\n<li>$\\nabla\\cdot\\mathbf F$ 가 상수 $c$ 이면 플럭스 $=c\\cdot V(E)$.</li>\n<li>열린 곡면이면 뚜껑을 덮어 닫은 뒤, 뚜껑의 플럭스를 빼는 방법도 있다.</li></ul>",
