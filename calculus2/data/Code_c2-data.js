@@ -197,7 +197,7 @@ window.C2 = {
 "작은 직사각형 위 기둥들로 부피를 어림"
 ]
 ],
-"body": "<p>$R=[a,b]\\times[c,d]$ 를 $m\\times n$ 개의 작은 직사각형 $R_{ij}$ (넓이 $\\Delta A=\\Delta x\\,\\Delta y$)로 나누고 각 $R_{ij}$ 에서 표본점 $(x_{ij}^*,y_{ij}^*)$ 을 고른다.</p>\n<div class=\"key\">$$\\iint_R f(x,y)\\,dA=\\lim_{m,n\\to\\infty}\\sum_{i=1}^{m}\\sum_{j=1}^{n}f(x_{ij}^*,y_{ij}^*)\\,\\Delta A$$</div>\n<ul><li>극한이 존재하면 $f$ 는 $R$ 에서 <b>적분가능</b>. 연속함수는 항상 적분가능(유한 개의 매끄러운 곡선 위 불연속도 허용).</li>\n<li>$f\\ge0$ 이면 $\\iint_R f\\,dA$ = 곡면 $z=f(x,y)$ 아래, $R$ 위 입체의 <b>부피</b>.</li>\n<li>표본점: 오른쪽 위 꼭짓점, 왼쪽 아래, 중점 등 무엇이든 극한은 같다.</li></ul>",
+"body": "<p>$R=[a,b]\\times[c,d]$ 를 $m\\times n$ 개의 작은 직사각형 $R_{ij}$ (넓이 $\\Delta A=\\Delta x\\,\\Delta y$)로 나누고 각 $R_{ij}$ 에서 표본점 $(x_{ij}^*,y_{ij}^*)$ 을 고른다.</p>\n<div class=\"key\">$$\\iint_R f(x,y)\\,dA=\\lim_{m,n\\to\\infty}\\sum_{i=1}^{m}\\sum_{j=1}^{n}f(x_{ij}^*,y_{ij}^*)\\,\\Delta A$$</div>\n<ul><li>극한이 존재하면 $f$ 는 $R$ 에서 <b>적분가능</b>. 연속함수는 적분가능. 또 $f$ 가 유계이고 불연속점이 유한 개의 매끄러운 곡선 위에만 있어도 적분가능.</li>\n<li>$f\\ge0$ 이면 $\\iint_R f\\,dA$ = 곡면 $z=f(x,y)$ 아래, $R$ 위 입체의 <b>부피</b>.</li>\n<li>표본점: 오른쪽 위 꼭짓점, 왼쪽 아래, 중점 등 무엇이든 극한은 같다.</li></ul>",
 "rep": "e1411a",
 "probs": [],
 "ex": [
@@ -208,7 +208,7 @@ window.C2 = {
 "sec": "14.1",
 "t": "중점법칙과 수치 어림",
 "imgs": [],
-"body": "<p>표본점을 각 $R_{ij}$ 의 중점 $(\\bar x_i,\\bar y_j)$ 로 잡은 리만합.</p>\n<div class=\"key\">$$\\iint_R f\\,dA\\approx\\sum_{i=1}^{m}\\sum_{j=1}^{n}f(\\bar x_i,\\bar y_j)\\,\\Delta A$$</div>\n<p class=\"say\">같은 분할 수라면 꼭짓점 표본보다 보통 훨씬 정확하다(예제 3: $-11.875$ vs 참값 $-12$).</p>",
+"body": "<p>표본점을 각 $R_{ij}$ 의 중점 $(\\bar x_i,\\bar y_j)$ 로 잡은 리만합.</p>\n<div class=\"key\">$$\\iint_R f\\,dA\\approx\\sum_{i=1}^{m}\\sum_{j=1}^{n}f(\\bar x_i,\\bar y_j)\\,\\Delta A$$</div>\n<p class=\"say\">예제 3: $m=n=2$ 이면 $-11.875$, 작은 직사각형 1024개이면 $-11.9995$, 참값은 $-12$.</p>",
 "rep": "e1412a",
 "probs": [],
 "ex": [
@@ -232,7 +232,7 @@ window.C2 = {
 "$y$ 로 잘라 단면적 $A(y)$ 를 적분해도 같은 부피"
 ]
 ],
-"body": "<div class=\"key\">$$\\iint_R f\\,dA=\\int_a^b\\!\\int_c^d f(x,y)\\,dy\\,dx=\\int_c^d\\!\\int_a^b f(x,y)\\,dx\\,dy$$</div>\n<ul><li><b>푸비니 정리</b>: $f$ 가 $R=[a,b]\\times[c,d]$ 에서 연속이면(또는 유계이고 불연속점이 유한 개 곡선 위에만 있으면) 위 식이 성립한다.</li>\n<li>안쪽 적분을 먼저: $\\int_c^d f(x,y)\\,dy$ 는 $x$ 를 상수로 보고 $y$ 로 적분 → $x$ 의 함수 $A(x)$ (단면적).</li>\n<li>순서는 자유. 계산이 쉬운 쪽을 고른다(예제 6).</li></ul>",
+"body": "<div class=\"key\">$$\\iint_R f\\,dA=\\int_a^b\\!\\int_c^d f(x,y)\\,dy\\,dx=\\int_c^d\\!\\int_a^b f(x,y)\\,dx\\,dy$$</div>\n<ul><li><b>푸비니 정리</b>: $f$ 가 $R=[a,b]\\times[c,d]$ 에서 연속이면 위 식이 성립한다. $f$ 가 유계이고 불연속점이 유한 개의 매끄러운 곡선 위에만 있으며 반복적분이 존재해도 성립한다.</li>\n<li>안쪽 적분을 먼저: $\\int_c^d f(x,y)\\,dy$ 는 $x$ 를 상수로 보고 $y$ 로 적분 → $x$ 의 함수 $A(x)$ (단면적).</li>\n<li>순서는 자유. 계산이 쉬운 쪽을 고른다(예제 6).</li></ul>",
 "rep": "30",
 "probs": [
 30
@@ -595,7 +595,7 @@ window.C2 = {
 "예제 1: 삼각형 영역 T"
 ]
 ],
-"body": "<div class=\"key\">$$A(S)=\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$$</div>\n<ul><li>유도: 접평면 조각 = $\\mathbf a=\\langle\\Delta x,0,f_x\\Delta x\\rangle,\\ \\mathbf b=\\langle0,\\Delta y,f_y\\Delta y\\rangle$ 가 이루는 평행사변형, 넓이 $|\\mathbf a\\times\\mathbf b|=\\sqrt{f_x^2+f_y^2+1}\\,\\Delta A$.</li>\n<li>평면 $ax+by+cz=d$: $\\sqrt{1+f_x^2+f_y^2}$ 는 상수 → 넓이 = 상수 × 밑면 넓이.</li>\n<li>원뿔 $z=k\\sqrt{x^2+y^2}$: $\\sqrt{1+k^2}$ (상수). 포물면 $z=x^2+y^2$: $\\sqrt{1+4r^2}$.</li>\n<li>15.6 의 매개곡면 넓이 $\\iint|\\mathbf r_u\\times\\mathbf r_v|\\,dA$ 의 특수한 경우.</li></ul>",
+"body": "<div class=\"key\">$$A(S)=\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$$</div>\n<ul><li>조건: $f_x,\\ f_y$ 가 연속, $(x,y)\\in D$.</li>\n<li>유도: 접평면 조각 = $\\mathbf a=\\langle\\Delta x,0,f_x\\Delta x\\rangle,\\ \\mathbf b=\\langle0,\\Delta y,f_y\\Delta y\\rangle$ 가 이루는 평행사변형, 넓이 $|\\mathbf a\\times\\mathbf b|=\\sqrt{f_x^2+f_y^2+1}\\,\\Delta A$.</li>\n<li>평면 $ax+by+cz=d$: $\\sqrt{1+f_x^2+f_y^2}$ 는 상수 → 넓이 = 상수 × 밑면 넓이.</li>\n<li>원뿔면 $z=k\\sqrt{x^2+y^2}$: $\\sqrt{1+k^2}$ (상수). 포물면 $z=x^2+y^2$: $\\sqrt{1+4r^2}$.</li>\n<li>15.6 의 매개곡면 넓이 $\\iint|\\mathbf r_u\\times\\mathbf r_v|\\,dA$ 의 특수한 경우.</li></ul>",
 "rep": "39",
 "probs": [
 39,
@@ -743,13 +743,13 @@ window.C2 = {
 "14-091",
 623,
 494,
-"$r=c$: 원기둥"
+"$r=c$: 원기둥면"
 ],
 [
 "14-091a",
 396,
 433,
-"$\\theta=c$: z축을 품은 반평면"
+"$\\theta=c$: 원점을 지나는 수직평면"
 ],
 [
 "14-091b",
@@ -758,7 +758,7 @@ window.C2 = {
 "$z=c$: 수평면"
 ]
 ],
-"body": "<div class=\"key\">$$x=r\\cos\\theta,\\ \\ y=r\\sin\\theta,\\ \\ z=z\\qquad r^2=x^2+y^2,\\ \\ \\tan\\theta=\\frac yx$$</div>\n<ul><li>$r=c$: 원기둥, $\\theta=c$: 반평면, $z=r$: 원뿔, $z=r^2$: 포물면.</li>\n<li>$\\theta$ 는 $(x,y)$ 의 사분면을 보고 정한다($\\tan\\theta=-1$ 이어도 2사분면/4사분면 구별).</li></ul>",
+"body": "<div class=\"key\">$$x=r\\cos\\theta,\\ \\ y=r\\sin\\theta,\\ \\ z=z\\qquad r^2=x^2+y^2,\\ \\ \\tan\\theta=\\frac yx$$</div>\n<ul><li>$r=c$: 원기둥면, $\\theta=c$: 원점을 지나는 수직평면($r\\ge0$ 로 보면 $z$축을 경계로 하는 반평면), $z=r$: 원뿔면, $z=r^2$: 포물면.</li>\n<li>$\\theta$ 는 $(x,y)$ 의 사분면을 보고 정한다($\\tan\\theta=-1$ 이어도 2사분면/4사분면 구별).</li></ul>",
 "rep": "57",
 "probs": [
 57
@@ -833,7 +833,7 @@ window.C2 = {
 "14-101a",
 440,
 412,
-"$\\rho=c$: 구"
+"$\\rho=c$: 구면"
 ],
 [
 "14-101b",
@@ -845,13 +845,13 @@ window.C2 = {
 "14-101c",
 440,
 472,
-"$0<c<\\pi/2$ 이면 $\\phi=c$ 는 위로 열린 원뿔"
+"$0<c<\\pi/2$ 이면 $\\phi=c$ 는 위로 열린 반원뿔면"
 ],
 [
 "14-101d",
 462,
 550,
-"$\\pi/2<c<\\pi$ 이면 아래로 열린 원뿔"
+"$\\pi/2<c<\\pi$ 이면 아래로 열린 반원뿔면"
 ],
 [
 "14-101",
@@ -860,7 +860,7 @@ window.C2 = {
 "구면·직교좌표의 관계"
 ]
 ],
-"body": "<div class=\"key\">$$x=\\rho\\sin\\phi\\cos\\theta,\\ \\ y=\\rho\\sin\\phi\\sin\\theta,\\ \\ z=\\rho\\cos\\phi,\\qquad\\rho^2=x^2+y^2+z^2,\\ \\ r=\\rho\\sin\\phi$$</div>\n<ul><li>$\\rho\\ge0,\\ 0\\le\\phi\\le\\pi$ ($\\phi$ 는 $z$축 양의 방향과 이루는 각).</li>\n<li>$\\rho=c$: 구, $\\phi=c$: 원뿔, $\\phi=\\frac{\\pi}{2}$: $xy$평면, $z=\\sqrt{x^2+y^2}\\Leftrightarrow\\phi=\\frac{\\pi}{4}$.</li>\n<li>$x^2+y^2+z^2=2az\\Leftrightarrow\\rho=2a\\cos\\phi$ (원점에 접하는 구).</li></ul>",
+"body": "<div class=\"key\">$$x=\\rho\\sin\\phi\\cos\\theta,\\ \\ y=\\rho\\sin\\phi\\sin\\theta,\\ \\ z=\\rho\\cos\\phi,\\qquad\\rho^2=x^2+y^2+z^2,\\ \\ r=\\rho\\sin\\phi$$</div>\n<ul><li>$\\rho\\ge0,\\ 0\\le\\phi\\le\\pi$ ($\\phi$ 는 $z$축 양의 방향과 이루는 각).</li>\n<li>$\\rho=c$: 구면, $\\theta=c$: 반평면, $\\phi=c$: 반원뿔면, $\\phi=\\frac{\\pi}{2}$: $xy$평면, $z=\\sqrt{x^2+y^2}\\Leftrightarrow\\phi=\\frac{\\pi}{4}$.</li>\n<li>$x^2+y^2+z^2=2az\\Leftrightarrow\\rho=2a\\cos\\phi$ (원점을 지나고 $xy$평면에 접하는 구면).</li></ul>",
 "rep": "45",
 "probs": [
 45
@@ -977,7 +977,7 @@ window.C2 = {
 "예제 2: 포물선들로 둘러싸인 R"
 ]
 ],
-"body": "<div class=\"key\">$$\\iint_R f(x,y)\\,dA=\\iint_S f\\big(x(u,v),y(u,v)\\big)\\Big|\\frac{\\partial(x,y)}{\\partial(u,v)}\\Big|\\,du\\,dv$$</div>\n<ul><li>극좌표는 특수한 경우: $\\frac{\\partial(x,y)}{\\partial(r,\\theta)}=r$.</li>\n<li>$u,v$ 를 $x,y$ 로 준 경우: $\\frac{\\partial(x,y)}{\\partial(u,v)}=1\\Big/\\frac{\\partial(u,v)}{\\partial(x,y)}$.</li>\n<li>변환 선택: 적분함수 안의 식($x+y,\\ x-y$) 또는 경계선들이 $u=$상수, $v=$상수 가 되도록.</li></ul>",
+"body": "<div class=\"key\">$$\\iint_R f(x,y)\\,dA=\\iint_S f\\big(x(u,v),y(u,v)\\big)\\Big|\\frac{\\partial(x,y)}{\\partial(u,v)}\\Big|\\,du\\,dv$$</div>\n<ul><li>조건(정리 9): $T$ 는 야코비안이 0이 아닌 $C^1$ 변환으로 $uv$평면의 영역 $S$ 를 $xy$평면의 영역 $R$ 로 보내고, $f$ 는 $R$ 에서 연속, $R$ 과 $S$ 는 형태 I 또는 II 의 평면영역, $T$ 는 $S$ 의 경계를 제외하면 일대일.</li>\n<li>극좌표는 특수한 경우: $\\frac{\\partial(x,y)}{\\partial(r,\\theta)}=r$.</li>\n<li>$u,v$ 를 $x,y$ 로 준 경우: $\\frac{\\partial(x,y)}{\\partial(u,v)}=1\\Big/\\frac{\\partial(u,v)}{\\partial(x,y)}$.</li>\n<li>변환 선택: 적분함수 안의 식($x+y,\\ x-y$) 또는 경계선들이 $u=$상수, $v=$상수 가 되도록.</li></ul>",
 "rep": "e1492b",
 "probs": [],
 "ex": [
@@ -989,7 +989,7 @@ window.C2 = {
 "sec": "14.9",
 "t": "삼중적분 변수변환",
 "imgs": [],
-"body": "<div class=\"key\">$$\\iiint_R f\\,dV=\\iiint_S f\\big(x,y,z\\big)\\Big|\\frac{\\partial(x,y,z)}{\\partial(u,v,w)}\\Big|\\,du\\,dv\\,dw$$</div>\n<p>원기둥좌표 야코비안 $r$, 구면좌표 야코비안 $\\rho^2\\sin\\phi$ 가 여기서 나온다.</p>",
+"body": "<div class=\"key\">$$\\iiint_R f\\,dV=\\iiint_S f\\big(x(u,v,w),y(u,v,w),z(u,v,w)\\big)\\Big|\\frac{\\partial(x,y,z)}{\\partial(u,v,w)}\\Big|\\,du\\,dv\\,dw$$</div>\n<p>원기둥좌표 야코비안 $r$, 구면좌표 야코비안 $\\rho^2\\sin\\phi$ 가 여기서 나온다.</p>",
 "rep": "e1493a",
 "probs": [],
 "ex": [
@@ -1036,7 +1036,7 @@ window.C2 = {
 "sec": "15.1",
 "t": "기울기장과 보존적 벡터장",
 "imgs": [],
-"body": "<div class=\"key\">$$\\nabla f=f_x\\,\\mathbf i+f_y\\,\\mathbf j+f_z\\,\\mathbf k,\\qquad \\mathbf F=\\nabla f\\ \\Rightarrow\\ \\mathbf F\\text{ 는 보존적, } f\\text{ 는 잠재함수}$$</div>\n<p>기울기 벡터는 등위곡선에 수직이고 $f$ 가 가장 빨리 증가하는 방향.</p>",
+"body": "<div class=\"key\">$$\\nabla f=f_x\\,\\mathbf i+f_y\\,\\mathbf j+f_z\\,\\mathbf k,\\qquad \\mathbf F=\\nabla f\\ \\Rightarrow\\ \\mathbf F\\text{ 는 보존적, } f\\text{ 는 잠재적 함수}$$</div>\n<p>잠재적 함수는 문제모음에서 퍼텐셜 함수라고 부른다. 기울기 벡터는 등위곡선에 수직이고 $f$ 가 가장 빨리 증가하는 방향.</p>",
 "rep": "e1512a",
 "probs": [],
 "ex": [
@@ -1045,7 +1045,7 @@ window.C2 = {
 },
 "c1521": {
 "sec": "15.2",
-"t": "곡선의 길이에 관한 선적분 $\\int_C f\\,ds$",
+"t": "호의 길이에 관한 선적분 $\\int_C f\\,ds$",
 "imgs": [
 [
 "15-019",
@@ -1063,10 +1063,10 @@ window.C2 = {
 "15-024",
 760,
 530,
-"구간별로 매끄러운 곡선 $C=C_1\\cup\\cdots\\cup C_5$"
+"조각적으로 매끄러운 곡선 $C=C_1\\cup\\cdots\\cup C_5$"
 ]
 ],
-"body": "<div class=\"key\">$$\\int_C f\\,ds=\\int_a^b f\\big(\\mathbf r(t)\\big)\\,|\\mathbf r'(t)|\\,dt,\\qquad ds=\\sqrt{x'(t)^2+y'(t)^2\\,(+z'(t)^2)}\\,dt$$</div>\n<ul><li>$f=1$ 이면 곡선 길이, $f=$밀도이면 질량.</li>\n<li>방향과 무관: $\\int_{-C}f\\,ds=\\int_C f\\,ds$.</li>\n<li>구간별로 매끄러우면 나눠서 더한다: $\\int_{C_1\\cup C_2}=\\int_{C_1}+\\int_{C_2}$.</li>\n<li>선분 $\\mathbf r_0\\to\\mathbf r_1$: $\\mathbf r(t)=(1-t)\\mathbf r_0+t\\mathbf r_1,\\ 0\\le t\\le1$.</li></ul>",
+"body": "<div class=\"key\">$$\\int_C f\\,ds=\\int_a^b f\\big(\\mathbf r(t)\\big)\\,|\\mathbf r'(t)|\\,dt,\\qquad ds=\\sqrt{x'(t)^2+y'(t)^2\\,(+z'(t)^2)}\\,dt$$</div>\n<ul><li>$f=1$ 이면 곡선 길이, $f=$밀도이면 질량.</li>\n<li>방향과 무관: $\\int_{-C}f\\,ds=\\int_C f\\,ds$.</li>\n<li>조각적으로 매끄러운 곡선이면 나눠서 더한다: $\\int_{C_1\\cup C_2}=\\int_{C_1}+\\int_{C_2}$.</li>\n<li>선분 $\\mathbf r_0\\to\\mathbf r_1$: $\\mathbf r(t)=(1-t)\\mathbf r_0+t\\mathbf r_1,\\ 0\\le t\\le1$.</li></ul>",
 "rep": "83",
 "probs": [
 83
@@ -1216,15 +1216,15 @@ window.C2 = {
 "단순연결이 아닌 영역(구멍이 있거나 두 조각)"
 ]
 ],
-"body": "<ul><li>$\\int_C\\mathbf F\\cdot d\\mathbf r$ 가 경로 독립 $\\Leftrightarrow$ 모든 닫힌 경로에서 $\\oint_C\\mathbf F\\cdot d\\mathbf r=0$.</li>\n<li>열린 연결 영역에서 경로 독립 $\\Leftrightarrow$ $\\mathbf F$ 가 보존적.</li>\n<li><b>단순연결</b>: 연결되어 있고 구멍이 없는 영역(모든 단순닫힌곡선의 내부가 영역에 포함).</li></ul>\n<p class=\"warn\">원점에서 정의되지 않는 $\\frac{-y\\,\\mathbf i+x\\,\\mathbf j}{x^2+y^2}$ 는 $P_y=Q_x$ 이지만 영역이 단순연결이 아니어서 보존적이 아니다($\\oint=2\\pi$).</p>",
+"body": "<ul><li>$\\int_C\\mathbf F\\cdot d\\mathbf r$ 가 경로 독립 $\\Leftrightarrow$ 모든 닫힌 경로에서 $\\oint_C\\mathbf F\\cdot d\\mathbf r=0$.</li>\n<li>$\\mathbf F$ 가 연속이고 열린 연결 영역에서 경로 독립 $\\Leftrightarrow$ $\\mathbf F$ 가 보존적.</li>\n<li><b>단순연결</b>: 연결되어 있고 구멍이 없는 영역(모든 단순닫힌곡선의 내부가 영역에 포함).</li></ul>\n<p class=\"warn\">원점에서 정의되지 않는 $\\frac{-y\\,\\mathbf i+x\\,\\mathbf j}{x^2+y^2}$ 는 $P_y=Q_x$ 이지만 영역이 단순연결이 아니어서 보존적이 아니다($\\oint=2\\pi$).</p>",
 "probs": [],
 "ex": []
 },
 "c1533": {
 "sec": "15.3",
-"t": "보존적 판정과 잠재함수 찾기",
+"t": "보존적 판정과 잠재적 함수 찾기",
 "imgs": [],
-"body": "<div class=\"key\">$$\\mathbf F=P\\mathbf i+Q\\mathbf j\\ \\text{ 가 단순연결 영역에서 } \\frac{\\partial P}{\\partial y}=\\frac{\\partial Q}{\\partial x}\\ \\Rightarrow\\ \\text{보존적}$$</div>\n<ul><li>조건: $P,Q$ 가 열린 단순연결 영역 $D$ 에서 연속인 1계 편도함수를 가질 것.</li>\n<li>필요조건: 보존적이면 항상 $P_y=Q_x$. 이것이 깨지면 바로 '보존적 아님'.</li>\n<li>3차원: $\\nabla\\times\\mathbf F=\\mathbf 0$ (15.5).</li>\n<li>잠재함수 찾기: $f_x=P$ 를 $x$ 로 적분 → $f=\\int P\\,dx+g(y,z)$ → $f_y=Q$ 와 비교해 $g$ 결정 → $f_z=R$ 과 비교.</li></ul>",
+"body": "<div class=\"key\">$$\\mathbf F=P\\mathbf i+Q\\mathbf j\\ \\text{ 가 단순연결 영역에서 } \\frac{\\partial P}{\\partial y}=\\frac{\\partial Q}{\\partial x}\\ \\Rightarrow\\ \\text{보존적}$$</div>\n<ul><li>조건: $P,Q$ 가 열린 단순연결 영역 $D$ 에서 연속인 1계 편도함수를 가질 것.</li>\n<li>필요조건: 보존적이면 항상 $P_y=Q_x$. 이것이 깨지면 바로 '보존적 아님'.</li>\n<li>3차원: $\\nabla\\times\\mathbf F=\\mathbf 0$ (15.5).</li>\n<li>잠재적 함수 찾기: $f_x=P$ 를 $x$ 로 적분 → $f=\\int P\\,dx+g(y,z)$ → $f_y=Q$ 와 비교해 $g$ 결정 → $f_z=R$ 과 비교.</li></ul>",
 "rep": "69",
 "probs": [
 69,
@@ -1259,7 +1259,7 @@ window.C2 = {
 "(b) 음의 방향"
 ]
 ],
-"body": "<div class=\"key\">$$\\oint_C P\\,dx+Q\\,dy=\\iint_D\\Big(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\Big)dA$$</div>\n<ul><li>조건: $C$ 는 양의 방향(반시계), 구간별로 매끄러운 단순닫힌곡선, $D$ 는 그 내부, $P,Q$ 가 $D$ 를 포함하는 열린 영역에서 연속 편도함수.</li>\n<li>선적분이 복잡하고 $Q_x-P_y$ 가 간단하면 이중적분으로(예제 2: $e^{\\sin x}$, $\\sqrt{y^4+1}$ 이 사라짐).</li>\n<li>시계 방향이면 부호 반대.</li></ul>",
+"body": "<div class=\"key\">$$\\oint_C P\\,dx+Q\\,dy=\\iint_D\\Big(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\Big)dA$$</div>\n<ul><li>조건: $C$ 는 양의 방향(반시계), 부분적으로 매끄러운 단순닫힌곡선, $D$ 는 그 내부, $P,Q$ 가 $D$ 를 포함하는 열린 영역에서 연속 편도함수.</li>\n<li>선적분이 복잡하고 $Q_x-P_y$ 가 간단하면 이중적분으로(예제 2: $e^{\\sin x}$, $\\sqrt{y^4+1}$ 이 사라짐).</li>\n<li>시계 방향이면 부호 반대.</li></ul>",
 "rep": "68",
 "probs": [
 68,
@@ -1336,7 +1336,7 @@ window.C2 = {
 "curl 은 회전축 방향"
 ]
 ],
-"body": "<div class=\"key\">$$\\nabla\\times\\mathbf F=\\begin{vmatrix}\\mathbf i&\\mathbf j&\\mathbf k\\\\ \\partial_x&\\partial_y&\\partial_z\\\\ P&Q&R\\end{vmatrix}=\\Big\\langle R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y\\Big\\rangle$$</div>\n<ul><li>$\\nabla\\times(\\nabla f)=\\mathbf 0$ (항상). 역으로 $\\mathbb R^3$ 전체(단순연결)에서 $\\nabla\\times\\mathbf F=\\mathbf 0$ 이면 $\\mathbf F$ 는 보존적.</li>\n<li>물리: 그 점에서 작은 바퀴가 도는 축 방향, 크기는 회전 세기. $\\nabla\\times\\mathbf F=\\mathbf 0$ 이면 비회전.</li></ul>",
+"body": "<div class=\"key\">$$\\nabla\\times\\mathbf F=\\begin{vmatrix}\\mathbf i&\\mathbf j&\\mathbf k\\\\ \\partial_x&\\partial_y&\\partial_z\\\\ P&Q&R\\end{vmatrix}=\\Big\\langle R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y\\Big\\rangle$$</div>\n<ul><li>$\\nabla\\times(\\nabla f)=\\mathbf 0$ (항상). 역으로 $\\mathbf F$ 가 $\\mathbb R^3$ 전체에서 정의되고 성분함수가 연속인 편도함수를 가지며 $\\nabla\\times\\mathbf F=\\mathbf 0$ 이면 $\\mathbf F$ 는 보존적.</li>\n<li>물리: 그 점에서 작은 바퀴가 도는 축 방향, 크기는 회전 세기. $\\nabla\\times\\mathbf F=\\mathbf 0$ 이면 비회전적(irrotational).</li></ul>",
 "rep": "66",
 "probs": [
 66,
@@ -1353,7 +1353,7 @@ window.C2 = {
 "sec": "15.5",
 "t": "발산(div)",
 "imgs": [],
-"body": "<div class=\"key\">$$\\nabla\\cdot\\mathbf F=\\frac{\\partial P}{\\partial x}+\\frac{\\partial Q}{\\partial y}+\\frac{\\partial R}{\\partial z},\\qquad \\nabla\\cdot(\\nabla\\times\\mathbf F)=0,\\qquad \\nabla\\cdot\\nabla f=\\nabla^2f$$</div>\n<ul><li>div 는 스칼라, curl 은 벡터.</li>\n<li>곱의 규칙: $\\nabla\\cdot(f\\mathbf F)=\\nabla f\\cdot\\mathbf F+f\\,\\nabla\\cdot\\mathbf F$, $\\ \\nabla\\times(f\\mathbf F)=\\nabla f\\times\\mathbf F+f\\,\\nabla\\times\\mathbf F$.</li>\n<li>$\\nabla\\cdot\\mathbf F=0$ 이면 비압축성.</li></ul>",
+"body": "<div class=\"key\">$$\\nabla\\cdot\\mathbf F=\\frac{\\partial P}{\\partial x}+\\frac{\\partial Q}{\\partial y}+\\frac{\\partial R}{\\partial z},\\qquad \\nabla\\cdot(\\nabla\\times\\mathbf F)=0\\ (P,Q,R\\text{ 의 2계 편도함수 연속}),\\qquad \\nabla\\cdot\\nabla f=\\nabla^2f$$</div>\n<ul><li>div 는 스칼라, curl 은 벡터.</li>\n<li>곱의 규칙: $\\nabla\\cdot(f\\mathbf F)=\\nabla f\\cdot\\mathbf F+f\\,\\nabla\\cdot\\mathbf F$, $\\ \\nabla\\times(f\\mathbf F)=\\nabla f\\times\\mathbf F+f\\,\\nabla\\times\\mathbf F$.</li>\n<li>$\\nabla\\cdot\\mathbf F=0$ 이면 압축불가능(incompressible).</li></ul>",
 "rep": "90",
 "probs": [
 90,
@@ -1371,7 +1371,7 @@ window.C2 = {
 "15-102",
 760,
 509,
-"접선 성분(순환)과 법선 성분(플럭스)"
+"접선 성분(순환)과 법선 성분(유량)"
 ]
 ],
 "body": "<div class=\"key\">$$\\oint_C\\mathbf F\\cdot\\mathbf T\\,ds=\\iint_D(\\nabla\\times\\mathbf F)\\cdot\\mathbf k\\,dA,\\qquad\\oint_C\\mathbf F\\cdot\\mathbf n\\,ds=\\iint_D\\nabla\\cdot\\mathbf F\\,dA$$</div>\n<p class=\"say\">첫 식은 스토크스 정리로, 둘째 식은 발산정리로 3차원 확장된다.</p>",
@@ -1413,7 +1413,7 @@ window.C2 = {
 "$P_0$ 에서의 접벡터 $\\mathbf r_u,\\mathbf r_v$ 가 접평면을 만듦"
 ]
 ],
-"body": "<div class=\"key\">$$\\mathbf r(u,v)=x(u,v)\\,\\mathbf i+y(u,v)\\,\\mathbf j+z(u,v)\\,\\mathbf k,\\qquad \\text{법선벡터 } \\mathbf r_u\\times\\mathbf r_v$$</div>\n<ul><li>구 $\\rho=a$: $\\mathbf r(\\phi,\\theta)=\\langle a\\sin\\phi\\cos\\theta,a\\sin\\phi\\sin\\theta,a\\cos\\phi\\rangle$.</li>\n<li>원기둥 $x^2+y^2=a^2$: $\\mathbf r(\\theta,z)=\\langle a\\cos\\theta,a\\sin\\theta,z\\rangle$.</li>\n<li>그래프 $z=f(x,y)$: $\\mathbf r(x,y)=\\langle x,y,f(x,y)\\rangle$.</li>\n<li>매끄러운 곡면: $\\mathbf r_u\\times\\mathbf r_v\\neq\\mathbf 0$. 접평면은 이 벡터를 법선으로 하는 평면.</li></ul>",
+"body": "<div class=\"key\">$$\\mathbf r(u,v)=x(u,v)\\,\\mathbf i+y(u,v)\\,\\mathbf j+z(u,v)\\,\\mathbf k,\\qquad \\text{법선벡터 } \\mathbf r_u\\times\\mathbf r_v$$</div>\n<ul><li>구면 $x^2+y^2+z^2=a^2$: $\\mathbf r(\\phi,\\theta)=\\langle a\\sin\\phi\\cos\\theta,a\\sin\\phi\\sin\\theta,a\\cos\\phi\\rangle$.</li>\n<li>원기둥면 $x^2+y^2=a^2$: $\\mathbf r(\\theta,z)=\\langle a\\cos\\theta,a\\sin\\theta,z\\rangle$.</li>\n<li>그래프 $z=f(x,y)$: $\\mathbf r(x,y)=\\langle x,y,f(x,y)\\rangle$.</li>\n<li>매끄러운 곡면: $\\mathbf r_u\\times\\mathbf r_v\\neq\\mathbf 0$. 접평면은 이 벡터를 법선으로 하는 평면.</li></ul>",
 "probs": [],
 "ex": []
 },
@@ -1440,7 +1440,7 @@ window.C2 = {
 "$S_{ij}\\approx \\Delta u\\,\\mathbf r_u^*,\\ \\Delta v\\,\\mathbf r_v^*$ 로 만든 평행사변형"
 ]
 ],
-"body": "<div class=\"key\">$$A(S)=\\iint_D|\\mathbf r_u\\times\\mathbf r_v|\\,dA,\\qquad z=f(x,y):\\ A=\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$$</div>\n<ul><li>구 반지름 $a$: $|\\mathbf r_\\phi\\times\\mathbf r_\\theta|=a^2\\sin\\phi$.</li>\n<li>구면 일부를 $z=\\sqrt{a^2-r^2}$ 로 보면 $\\sqrt{1+z_x^2+z_y^2}=\\frac{a}{\\sqrt{a^2-r^2}}$ (문제 79·91).</li></ul>",
+"body": "<div class=\"key\">$$A(S)=\\iint_D|\\mathbf r_u\\times\\mathbf r_v|\\,dA,\\qquad z=f(x,y):\\ A=\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$$</div>\n<ul><li>조건: $S$ 가 매끄럽고, $(u,v)$ 가 $D$ 를 움직일 때 $S$ 를 한 번만 덮는다.</li>\n<li>반지름 $a$ 인 구면: $|\\mathbf r_\\phi\\times\\mathbf r_\\theta|=a^2\\sin\\phi$.</li>\n<li>구면 일부를 $z=\\sqrt{a^2-r^2}$ 로 보면 $\\sqrt{1+z_x^2+z_y^2}=\\frac{a}{\\sqrt{a^2-r^2}}$ (문제 79·91).</li></ul>",
 "rep": "84",
 "probs": [
 84,
@@ -1464,7 +1464,7 @@ window.C2 = {
 "곡면 조각 위 함수값 × 넓이"
 ]
 ],
-"body": "<div class=\"key\">$$\\iint_S f\\,dS=\\iint_D f\\big(\\mathbf r(u,v)\\big)\\,|\\mathbf r_u\\times\\mathbf r_v|\\,dA,\\qquad z=g(x,y):\\ \\iint_D f\\,\\sqrt{1+g_x^2+g_y^2}\\,dA$$</div>\n<ul><li>$f=1$ 이면 곡면넓이, $f=$면밀도이면 질량.</li>\n<li>구면 대칭: $\\iint x^2dS=\\iint y^2dS=\\iint z^2dS=\\frac13\\iint\\rho^2dS$.</li></ul>",
+"body": "<div class=\"key\">$$\\iint_S f\\,dS=\\iint_D f\\big(\\mathbf r(u,v)\\big)\\,|\\mathbf r_u\\times\\mathbf r_v|\\,dA,\\qquad z=g(x,y):\\ \\iint_D f\\,\\sqrt{1+g_x^2+g_y^2}\\,dA$$</div>\n<ul><li>성분이 연속이고 $\\mathbf r_u,\\ \\mathbf r_v$ 가 $D$ 의 내부에서 0이 아니고 평행하지 않을 때 성립. 조각적으로 매끄러운 곡면이면 조각마다 더한다.</li>\n<li>$f=1$ 이면 곡면넓이, $f=$면밀도이면 질량.</li>\n<li>구면 대칭: $\\iint x^2dS=\\iint y^2dS=\\iint z^2dS=\\frac13\\iint\\rho^2dS$.</li></ul>",
 "rep": "88",
 "probs": [
 88,
@@ -1477,7 +1477,7 @@ window.C2 = {
 },
 "c1572": {
 "sec": "15.7",
-"t": "방향곡면",
+"t": "유향곡면",
 "imgs": [
 [
 "15-149",
@@ -1501,7 +1501,7 @@ window.C2 = {
 "15-150a",
 534,
 508,
-"방향곡면의 두 가지 방향 중 하나"
+"유향곡면의 두 가지 방향 중 하나"
 ],
 [
 "15-150b",
@@ -1522,13 +1522,13 @@ window.C2 = {
 "음의 방향: 안쪽"
 ]
 ],
-"body": "<ul><li>각 점에서 단위법선 $\\mathbf n$ 을 연속적으로 고를 수 있으면 방향곡면(뫼비우스 띠는 아님).</li>\n<li>매개곡면: $\\mathbf n=\\dfrac{\\mathbf r_u\\times\\mathbf r_v}{|\\mathbf r_u\\times\\mathbf r_v|}$, 그래프 $z=g$ 의 위 방향: $\\mathbf n=\\dfrac{\\langle-g_x,-g_y,1\\rangle}{\\sqrt{1+g_x^2+g_y^2}}$.</li>\n<li>닫힌 곡면의 양의 방향 = 바깥 방향. 구면: $\\mathbf n=\\mathbf r/a$.</li></ul>",
+"body": "<ul><li>각 점에서 단위법선 $\\mathbf n$ 을 연속적으로 고를 수 있으면 유향곡면(oriented surface). 뫼비우스 띠처럼 방향을 줄 수 없는 곡면은 제외.</li>\n<li>매개곡면: $\\mathbf n=\\dfrac{\\mathbf r_u\\times\\mathbf r_v}{|\\mathbf r_u\\times\\mathbf r_v|}$, 그래프 $z=g$ 의 위 방향: $\\mathbf n=\\dfrac{\\langle-g_x,-g_y,1\\rangle}{\\sqrt{1+g_x^2+g_y^2}}$.</li>\n<li>닫힌 곡면의 양의 방향 = 바깥 방향. 구면: $\\mathbf n=\\mathbf r/a$.</li></ul>",
 "probs": [],
 "ex": []
 },
 "c1573": {
 "sec": "15.7",
-"t": "벡터장의 면적분(플럭스)",
+"t": "벡터장의 면적분(유량)",
 "imgs": [
 [
 "15-155",
@@ -1543,7 +1543,7 @@ window.C2 = {
 "조각 $S_{ij}$ 를 지나는 양 $\\approx(\\rho\\mathbf v\\cdot\\mathbf n)A(S_{ij})$"
 ]
 ],
-"body": "<div class=\"key\">$$\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS=\\iint_D\\mathbf F\\cdot(\\mathbf r_u\\times\\mathbf r_v)\\,dA$$</div>\n<ul><li>그래프 $z=g(x,y)$ (위 방향): $\\iint_D(-Pg_x-Qg_y+R)\\,dA$.</li>\n<li>방향을 바꾸면 부호가 바뀐다. $\\mathbf r_u\\times\\mathbf r_v$ 가 지정 방향과 맞는지 확인.</li>\n<li>닫힌 곡면이면 발산정리(15.9)가 대개 더 빠르다.</li></ul>",
+"body": "<div class=\"key\">$$\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS=\\iint_D\\mathbf F\\cdot(\\mathbf r_u\\times\\mathbf r_v)\\,dA$$</div>\n<ul><li>$\\mathbf F$ 는 단위법선 $\\mathbf n$ 을 가진 유향곡면 $S$ 위의 연속 벡터장. 이 적분을 $S$ 를 통과하는 $\\mathbf F$ 의 유량(flux)이라 한다.</li>\n<li>그래프 $z=g(x,y)$ (위 방향): $\\iint_D(-Pg_x-Qg_y+R)\\,dA$.</li>\n<li>방향을 바꾸면 부호가 바뀐다. $\\mathbf r_u\\times\\mathbf r_v$ 가 지정 방향과 맞는지 확인.</li>\n<li>닫힌 곡면이면 발산정리(15.9)가 대개 더 빠르다.</li></ul>",
 "rep": "70",
 "probs": [
 70
@@ -1575,7 +1575,7 @@ window.C2 = {
 "예제 2: 구면 중 원기둥 안쪽 부분 S 와 경계 C"
 ]
 ],
-"body": "<div class=\"key\">$$\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S$$</div>\n<ul><li>조건: $S$ 는 방향이 정해진 구간별로 매끄러운 곡면, 경계 $C$ 는 구간별로 매끄러운 단순닫힌곡선, $\\mathbf F$ 의 성분이 $S$ 를 포함하는 열린 영역에서 연속 편도함수.</li>\n<li>$C$ 의 방향: 법선 $\\mathbf n$ 쪽에 머리를 두고 걸을 때 곡면이 왼쪽(오른손 규칙).</li>\n<li>교선 $C$ 의 선적분 → 그 교선을 경계로 하는 가장 쉬운 곡면(보통 평면)에서 면적분.</li>\n<li>곡면 위 curl 면적분 → 경계 곡선의 선적분, 또는 같은 경계를 가진 더 쉬운 곡면으로 교체.</li>\n<li>평면 $xy$ 의 경우 그린 정리와 같다.</li></ul>",
+"body": "<div class=\"key\">$$\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S$$</div>\n<ul><li>조건: $S$ 는 양의 방향을 가지는 단순하고 닫힌 조각적으로 매끄러운 경계곡선 $C$ 에 의해 유계된 조각적으로 매끄러운 유향곡면, $\\mathbf F$ 의 성분들이 $S$ 를 포함하는 $\\mathbb R^3$ 의 열린 영역에서 연속인 편도함수를 가진다.</li>\n<li>$C$ 의 방향: 법선 $\\mathbf n$ 쪽에 머리를 두고 걸을 때 곡면이 왼쪽(오른손 규칙).</li>\n<li>교선 $C$ 의 선적분 → 그 교선을 경계로 하는 가장 쉬운 곡면(보통 평면)에서 면적분.</li>\n<li>곡면 위 curl 면적분 → 경계 곡선의 선적분, 또는 같은 경계를 가진 더 쉬운 곡면으로 교체.</li>\n<li>$S$ 가 $xy$평면에 놓인 평평한 곡면(위쪽 방향)이면 그린 정리와 같다.</li></ul>",
 "rep": "72",
 "probs": [
 72,
@@ -1615,10 +1615,10 @@ window.C2 = {
 "15-178",
 750,
 482,
-"닫힌곡면 두 개 사이의 영역: 안쪽 면에서는 $\\mathbf n=-\\mathbf n_1$"
+"단순곡면 $S_1$ 과 $S_2$ 사이의 영역: 안쪽 면 $S_1$ 에서는 $\\mathbf n=-\\mathbf n_1$"
 ]
 ],
-"body": "<div class=\"key\">$$\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iiint_E\\nabla\\cdot\\mathbf F\\,dV\\qquad(S=\\partial E,\\ \\text{바깥 방향})$$</div>\n<ul><li>조건: $E$ 는 단순 입체 영역, $S$ 는 그 경계 닫힌곡면(바깥 방향), $\\mathbf F$ 의 성분이 $E$ 를 포함하는 열린 영역에서 연속 편도함수.</li>\n<li>닫힌 곡면 전체의 플럭스 → div 의 삼중적분. 원기둥·구·원뿔 경계면 여러 장을 각각 계산할 필요가 없다.</li>\n<li>$\\nabla\\cdot\\mathbf F$ 가 상수 $c$ 이면 플럭스 $=c\\cdot V(E)$.</li>\n<li>열린 곡면이면 뚜껑을 덮어 닫은 뒤, 뚜껑의 플럭스를 빼는 방법도 있다.</li></ul>",
+"body": "<div class=\"key\">$$\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iiint_E\\nabla\\cdot\\mathbf F\\,dV\\qquad(S=\\partial E,\\ \\text{바깥 방향})$$</div>\n<ul><li>조건: $E$ 는 단순입체 영역, $S$ 는 그 경계곡면(양의 방향 = 바깥쪽), $\\mathbf F$ 의 성분함수들이 $E$ 를 포함하는 열린 영역에서 연속인 편도함수를 가진다.</li>\n<li>닫힌 곡면 전체의 유량 → div 의 삼중적분. 원기둥면·구면·원뿔면 같은 경계면 여러 장을 각각 계산할 필요가 없다.</li>\n<li>$\\nabla\\cdot\\mathbf F$ 가 상수 $c$ 이면 유량 $=c\\cdot V(E)$.</li>\n<li>열린 곡면이면 뚜껑을 덮어 닫은 뒤, 뚜껑의 유량을 빼는 방법도 있다.</li></ul>",
 "rep": "89",
 "probs": [
 89,
@@ -1631,16 +1631,16 @@ window.C2 = {
 },
 "c1592": {
 "sec": "15.9",
-"t": "소스와 싱크",
+"t": "용출점과 흡입점",
 "imgs": [
 [
 "15-180",
 760,
 754,
-"div>0 인 점은 소스, div<0 인 점은 싱크"
+"div>0 인 점은 용출점, div<0 인 점은 흡입점"
 ]
 ],
-"body": "<div class=\"key\">$$\\nabla\\cdot\\mathbf F(P_0)=\\lim_{a\\to0}\\frac{1}{V(B_a)}\\iint_{\\partial B_a}\\mathbf F\\cdot d\\mathbf S$$</div>\n<p>div 는 단위부피당 순유출량. $\\nabla\\cdot\\mathbf F>0$: 소스(흘러나감), $<0$: 싱크(흘러들어감).</p>",
+"body": "<div class=\"key\">$$\\nabla\\cdot\\mathbf F(P_0)=\\lim_{a\\to0}\\frac{1}{V(B_a)}\\iint_{\\partial B_a}\\mathbf F\\cdot d\\mathbf S$$</div>\n<p>div 는 단위부피당 순유출량. $\\nabla\\cdot\\mathbf F>0$: 용출점(source, 흘러나감), $<0$: 흡입점(sink, 흘러들어감).</p>",
 "probs": [],
 "ex": []
 },
@@ -1655,7 +1655,7 @@ window.C2 = {
 "기본정리, 선적분 기본정리, 그린, 스토크스, 발산정리 비교"
 ]
 ],
-"body": "<p>모두 같은 꼴이다: <b>경계에서의 값 = 안쪽에서 미분한 것의 적분</b>.</p>\n<table class=\"sum\"><tr><th>정리</th><th>식</th></tr>\n<tr><td>미적분 기본정리</td><td>$\\int_a^b F'(x)\\,dx=F(b)-F(a)$</td></tr>\n<tr><td>선적분 기본정리</td><td>$\\int_C\\nabla f\\cdot d\\mathbf r=f(\\mathbf r(b))-f(\\mathbf r(a))$</td></tr>\n<tr><td>그린</td><td>$\\iint_D(Q_x-P_y)\\,dA=\\oint_C P\\,dx+Q\\,dy$</td></tr>\n<tr><td>스토크스</td><td>$\\iint_S\\nabla\\times\\mathbf F\\cdot d\\mathbf S=\\oint_C\\mathbf F\\cdot d\\mathbf r$</td></tr>\n<tr><td>발산</td><td>$\\iiint_E\\nabla\\cdot\\mathbf F\\,dV=\\iint_S\\mathbf F\\cdot d\\mathbf S$</td></tr></table>",
+"body": "<p>모두 같은 꼴이다: <b>경계에서의 값 = 안쪽에서 미분한 것의 적분</b>.</p>\n<table class=\"sum\"><tr><th>정리</th><th>식</th></tr>\n<tr><td>미분적분학의 기본정리</td><td>$\\int_a^b F'(x)\\,dx=F(b)-F(a)$</td></tr>\n<tr><td>선적분에 대한 기본정리</td><td>$\\int_C\\nabla f\\cdot d\\mathbf r=f(\\mathbf r(b))-f(\\mathbf r(a))$</td></tr>\n<tr><td>그린</td><td>$\\iint_D(Q_x-P_y)\\,dA=\\oint_C P\\,dx+Q\\,dy$</td></tr>\n<tr><td>스토크스</td><td>$\\iint_S\\nabla\\times\\mathbf F\\cdot d\\mathbf S=\\oint_C\\mathbf F\\cdot d\\mathbf r$</td></tr>\n<tr><td>발산</td><td>$\\iiint_E\\nabla\\cdot\\mathbf F\\,dV=\\iint_S\\mathbf F\\cdot d\\mathbf S$</td></tr></table>",
 "probs": [],
 "ex": []
 }
@@ -1739,7 +1739,7 @@ window.C2 = {
 "=2\\pi\\cdot2\\cdot\\tfrac13(1-e^{-1})=\\tfrac{4\\pi}{3}\\big(1-\\tfrac1e\\big)"
 ]
 ],
-"q": "$S$ 가 원점 중심 단위구일 때 $\\displaystyle\\iiint_S e^{-\\rho^3}\\,dV$ 를 구면좌표 반복적분으로 나타내라(계산하지 않아도 된다).",
+"q": "$S$ 가 원점이 중심이고 반지름이 1인 구의 내부(단위공)일 때 $\\displaystyle\\iiint_S e^{-\\rho^3}\\,dV$ 를 구면좌표 반복적분으로 나타내라(계산하지 않아도 된다).",
 "a": "$\\displaystyle\\int_0^{2\\pi}\\!\\int_0^{\\pi}\\!\\int_0^1 e^{-\\rho^3}\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$",
 "sec": "14.8"
 },
@@ -1755,7 +1755,7 @@ window.C2 = {
 "A=\\int_0^{2\\pi}\\!\\int_0^1\\sqrt{1+r^2}\\,r\\,dr\\,d\\theta=2\\pi\\Big[\\tfrac13(1+r^2)^{3/2}\\Big]_0^1=\\frac{2\\pi}{3}(2\\sqrt2-1)"
 ]
 ],
-"q": "곡면 $z=xy$ 중 원기둥 $x^2+y^2=1$ 안쪽 부분의 넓이를 구하라.",
+"q": "곡면 $z=xy$ 중 원기둥면 $x^2+y^2=1$ 내부에 놓인 부분의 넓이를 구하라.",
 "a": "$\\dfrac{2\\pi}{3}(2\\sqrt2-1)$",
 "n": "원본 각주의 최종 답은 $\\frac{\\pi}{3}(2\\sqrt2-1)$ 이지만, 각주 자신의 중간식 $2\\pi\\int_1^2\\frac{\\sqrt u}{2}du$ 를 계산해도 $\\frac{2\\pi}{3}(2\\sqrt2-1)\\approx3.83$ 이다. 각주의 마지막 계산 실수로 보인다.",
 "sec": "14.5",
@@ -1764,7 +1764,7 @@ window.C2 = {
 "fig-p5",
 539,
 366,
-"곡면 $z=xy$ 중 원기둥 $x^2+y^2=1$ 안쪽 부분"
+"곡면 $z=xy$ 중 원기둥면 $x^2+y^2=1$ 안쪽 부분"
 ]
 ]
 },
@@ -1847,7 +1847,7 @@ window.C2 = {
 "=\\frac{2\\pi}{3}\\Big(343-2\\cdot\\frac{343}{2\\sqrt2}\\Big)=\\frac{2\\pi\\cdot343}{3}\\Big(1-\\frac{1}{\\sqrt2}\\Big)=\\frac{343(2-\\sqrt2)\\pi}{3}"
 ]
 ],
-"q": "구 $x^2+y^2+z^2=49$ 와 원뿔 $z=\\sqrt{x^2+y^2}$ 로 나뉜 두 부분 중 작은 쪽의 부피를 구면좌표와 원기둥좌표로 각각 구하라.",
+"q": "구면 $x^2+y^2+z^2=49$ 와 추면 $z=\\sqrt{x^2+y^2}$ 로 나뉜 두 부분 중 작은 쪽의 부피를 구면좌표와 원기둥좌표로 각각 구하라.",
 "a": "$\\dfrac{343(2-\\sqrt2)\\pi}{3}$",
 "sec": "14.8",
 "g": [
@@ -1914,7 +1914,7 @@ window.C2 = {
 "A=\\int_0^{2\\pi}\\!\\int_0^1\\sqrt{1+r^2}\\,r\\,dr\\,d\\theta=\\frac{2\\pi}{3}(2\\sqrt2-1)"
 ]
 ],
-"q": "(5)번과 같은 문제: 곡면 $z=xy$ 중 원기둥 $x^2+y^2=1$ 안쪽 부분의 넓이.",
+"q": "(5)번과 같은 문제: 곡면 $z=xy$ 중 원기둥면 $x^2+y^2=1$ 내부에 놓인 부분의 넓이.",
 "a": "$\\dfrac{2\\pi}{3}(2\\sqrt2-1)$",
 "n": "원본에 같은 문제가 두 번 실려 있다. 각주 답 불일치도 (5)와 같다.",
 "sec": "14.5",
@@ -1923,7 +1923,7 @@ window.C2 = {
 "fig-p5",
 539,
 366,
-"곡면 $z=xy$ 중 원기둥 $x^2+y^2=1$ 안쪽 부분"
+"곡면 $z=xy$ 중 원기둥면 $x^2+y^2=1$ 안쪽 부분"
 ]
 ]
 },
@@ -2059,7 +2059,7 @@ window.C2 = {
 "\\int_0^{2\\pi}\\!\\int_0^2\\frac{r^4}{2}\\,r\\,dr\\,d\\theta=2\\pi\\cdot\\frac12\\cdot\\frac{2^6}{6}=\\frac{32\\pi}{3}"
 ]
 ],
-"q": "$T$ 가 곡면 $z=x^2+y^2$, 원기둥 $x^2+y^2=4$, $xy$평면으로 둘러싸인 입체일 때 $\\displaystyle\\iiint_T z\\,dV$ 를 구하라.",
+"q": "$T$ 가 포물면 $z=x^2+y^2$, 원기둥면 $x^2+y^2=4$, $xy$평면으로 둘러싸인 입체일 때 $\\displaystyle\\iiint_T z\\,dV$ 를 구하라.",
 "a": "$\\dfrac{32\\pi}{3}$",
 "sec": "14.7",
 "g": [
@@ -2083,7 +2083,7 @@ window.C2 = {
 "V=\\int_{-\\pi/2}^{\\pi/2}\\!\\int_0^{2\\cos\\theta}r\\cdot r\\,dr\\,d\\theta=\\frac83\\int_{-\\pi/2}^{\\pi/2}\\cos^3\\theta\\,d\\theta=\\frac83\\cdot\\frac43=\\frac{32}{9}"
 ]
 ],
-"q": "곡면 $z=\\sqrt{x^2+y^2}$ 아래, $xy$평면 위, 원기둥 $x^2+y^2=2x$ 안쪽에 있는 입체의 부피를 구하라.",
+"q": "추면 $z=\\sqrt{x^2+y^2}$ 아래, $xy$평면 위, 원기둥면 $x^2+y^2=2x$ 내부에 있는 입체의 부피를 구하라.",
 "a": "$\\dfrac{32}{9}$",
 "f": "f19",
 "sec": "14.3",
@@ -2136,7 +2136,7 @@ window.C2 = {
 "A=2\\cdot4=8"
 ]
 ],
-"q": "원기둥 $x^2+z^2=1$ 중 원기둥 $x^2+y^2=1$ 안쪽 부분의 넓이를 구하라.",
+"q": "원기둥면 $x^2+y^2=1$ 의 내부에 놓이는 원기둥면 $x^2+z^2=1$ 부분의 넓이를 구하라.",
 "a": "$8$",
 "sec": "14.5",
 "g": [
@@ -2183,7 +2183,7 @@ window.C2 = {
 "2\\Big[\\tfrac43x^3-\\tfrac25x^5\\Big]_0^{\\sqrt2}=2\\Big(\\tfrac{8\\sqrt2}{3}-\\tfrac{8\\sqrt2}{5}\\Big)=\\frac{32\\sqrt2}{15}"
 ]
 ],
-"q": "곡면 $z=x^2,\\ z=2x^2,\\ y=x^2,\\ y=4-x^2$ 으로 둘러싸인 입체의 부피를 구하라.",
+"q": "포물주면 $z=x^2,\\ z=2x^2,\\ y=x^2,\\ y=4-x^2$ 으로 둘러싸인 입체의 부피를 구하라.",
 "a": "$\\dfrac{32\\sqrt2}{15}$",
 "sec": "14.6",
 "g": [
@@ -2272,7 +2272,7 @@ window.C2 = {
 "A=\\sqrt5\\cdot\\pi(3^2-1^2)=8\\sqrt5\\,\\pi"
 ]
 ],
-"q": "원뿔 $z=2\\sqrt{x^2+y^2}$ 중 평면 $z=2$ 와 $z=6$ 사이 부분의 넓이를 구하라.",
+"q": "추면 $z=2\\sqrt{x^2+y^2}$ 중 평면 $z=2$ 와 $z=6$ 사이 부분의 넓이를 구하라.",
 "a": "$8\\sqrt5\\,\\pi$",
 "sec": "14.5",
 "g": [
@@ -2320,7 +2320,7 @@ window.C2 = {
 "V=\\int_0^{2\\pi}\\!\\int_0^{\\pi/2}\\frac{8-\\cos^3\\phi}{3}\\sin\\phi\\,d\\phi\\,d\\theta=\\frac{2\\pi}{3}\\Big(8-\\frac14\\Big)=\\frac{31\\pi}{6}"
 ]
 ],
-"q": "구 $\\rho=\\cos\\phi$ 와 반구 $\\rho=2\\ (z\\ge0)$ 사이의 입체의 부피를 구하라.",
+"q": "구면 $\\rho=\\cos\\phi$ 와 반구 $\\rho=2\\ (z\\ge0)$ 사이의 입체의 부피를 구하라.",
 "a": "$\\dfrac{31\\pi}{6}$",
 "sec": "14.8",
 "g": [
@@ -2547,7 +2547,7 @@ window.C2 = {
 "V=\\int_0^{2\\pi}\\!\\int_0^3(36-4r^2)\\,r\\,dr\\,d\\theta=2\\pi\\big[18r^2-r^4\\big]_0^3=2\\pi(162-81)=162\\pi"
 ]
 ],
-"q": "곡면 $z=x^2+y^2$ 과 $z=36-3x^2-3y^2$ 사이 입체의 부피를 구하라.",
+"q": "포물면 $z=x^2+y^2$ 과 $z=36-3x^2-3y^2$ 사이 입체의 부피를 구하라.",
 "a": "$162\\pi$",
 "sec": "14.7",
 "g": [
@@ -2575,7 +2575,7 @@ window.C2 = {
 "A=\\sqrt6\\cdot\\tfrac13=\\tfrac{\\sqrt6}{3}"
 ]
 ],
-"q": "평면 $x-2y+z=5$ 중 곡선 $y=x^2$ 과 $x=y^2$ 으로 잘린 부분(위에 놓인 부분)의 넓이를 구하라.",
+"q": "평면 $x-2y+z=5$ 중 포물주면 $y=x^2$ 과 $x=y^2$ 에 의해 잘린 부분의 넓이를 구하라.",
 "a": "$\\dfrac{\\sqrt6}{3}$",
 "f": "f39",
 "sec": "14.5"
@@ -2649,7 +2649,7 @@ window.C2 = {
 "8\\pi\\Big[-\\frac{\\cos^5\\phi}{5}\\Big]_0^{\\pi/6}=\\frac{8\\pi}{5}\\Big(1-\\big(\\tfrac{\\sqrt3}{2}\\big)^5\\Big)=\\frac{8\\pi}{5}\\Big(1-\\frac{9\\sqrt3}{32}\\Big)"
 ]
 ],
-"q": "$T$ 가 원뿔 $z=\\sqrt3\\,r$ 위, 구 $r^2+(z-1)^2=1$ 안쪽인 입체일 때 $\\displaystyle\\iiint_T\\sqrt{x^2+y^2+z^2}\\,dV$ 를 구하라.",
+"q": "$T$ 가 추면 $z=\\sqrt3\\,r$ 위, 구면 $r^2+(z-1)^2=1$ 내부인 입체일 때 $\\displaystyle\\iiint_T\\sqrt{x^2+y^2+z^2}\\,dV$ 를 구하라.",
 "a": "$\\dfrac{8\\pi}{5}\\Big(1-\\dfrac{9\\sqrt3}{32}\\Big)$",
 "sec": "14.8",
 "g": [
@@ -2791,7 +2791,7 @@ window.C2 = {
 "V=\\int_{-1}^{1}\\!\\int_{y^2}^{1}(1-x)\\,dx\\,dy=\\int_{-1}^{1}\\frac{(1-y^2)^2}{2}dy=\\int_0^1(1-2y^2+y^4)\\,dy=\\frac{8}{15}"
 ]
 ],
-"q": "평면 $z=0,\\ x+z=1$ 과 원기둥 $x=y^2$ 으로 둘러싸인 입체의 부피를 구하라.",
+"q": "평면 $z=0,\\ x+z=1$ 과 포물주면 $x=y^2$ 으로 둘러싸인 입체의 부피를 구하라.",
 "a": "$\\dfrac{8}{15}$",
 "f": "f48",
 "sec": "14.6",
@@ -2861,7 +2861,7 @@ window.C2 = {
 "\\int_0^{2\\pi}\\!\\int_0^2 r\\,(4-r^2)\\,r\\,dr\\,d\\theta=2\\pi\\Big(\\tfrac{32}{3}-\\tfrac{32}{5}\\Big)=\\frac{128\\pi}{15}"
 ]
 ],
-"q": "$T$ 가 곡면 $y=x^2+z^2$ 과 평면 $y=4$ 로 둘러싸인 입체일 때 $\\displaystyle\\iiint_T\\sqrt{x^2+z^2}\\,dV$ 를 구하라.",
+"q": "$T$ 가 포물면 $y=x^2+z^2$ 과 평면 $y=4$ 로 둘러싸인 입체일 때 $\\displaystyle\\iiint_T\\sqrt{x^2+z^2}\\,dV$ 를 구하라.",
 "a": "$\\dfrac{128\\pi}{15}$",
 "sec": "14.7",
 "g": [
@@ -2895,7 +2895,7 @@ window.C2 = {
 "s": [
 [
 "범위",
-"r\\le|z|\\Leftrightarrow 0\\le\\phi\\le\\tfrac{\\pi}{4}\\ \\text{또는}\\ \\tfrac{3\\pi}{4}\\le\\phi\\le\\pi\\ (\\text{위·아래 원뿔})"
+"r\\le|z|\\Leftrightarrow 0\\le\\phi\\le\\tfrac{\\pi}{4}\\ \\text{또는}\\ \\tfrac{3\\pi}{4}\\le\\phi\\le\\pi\\ (\\text{위아래 원뿔 안쪽})"
 ],
 [
 "구면좌표 (대칭 2배)",
@@ -2910,7 +2910,7 @@ window.C2 = {
 "fig-p53",
 645,
 444,
-"단위구 중 위·아래 원뿔 $r\\le|z|$ 안쪽"
+"단위공 중 위·아래 원뿔 $r\\le|z|$ 안쪽"
 ]
 ]
 },
@@ -3012,7 +3012,7 @@ window.C2 = {
 "s": [
 [
 "영역",
-"y\\ge0,\\ z\\ge0\\text{ 인 단위구의 1/4: } 0\\le\\theta\\le\\pi,\\ 0\\le\\phi\\le\\tfrac{\\pi}{2},\\ 0\\le\\rho\\le1"
+"y\\ge0,\\ z\\ge0\\text{ 인 단위공의 1/4: } 0\\le\\theta\\le\\pi,\\ 0\\le\\phi\\le\\tfrac{\\pi}{2},\\ 0\\le\\rho\\le1"
 ],
 [
 "구면좌표",
@@ -3027,7 +3027,7 @@ window.C2 = {
 "fig-p58",
 509,
 454,
-"단위구 중 $y\\ge0,\\ z\\ge0$ 인 1/4"
+"단위공 중 $y\\ge0,\\ z\\ge0$ 인 1/4"
 ]
 ]
 },
@@ -3099,7 +3099,7 @@ window.C2 = {
 "f=x^2+\\sin(xy)+g(y),\\quad f_y=x\\cos(xy)+g'(y)\\Rightarrow g'=0"
 ]
 ],
-"q": "$\\mathbf F=\\langle 2x+y\\cos(xy),\\ x\\cos(xy)\\rangle$ 의 잠재함수를 구하라.",
+"q": "$\\mathbf F=\\langle 2x+y\\cos(xy),\\ x\\cos(xy)\\rangle$ 의 퍼텐셜 함수를 구하라.",
 "a": "$f=x^2+\\sin(xy)+C$",
 "sec": "15.3"
 },
@@ -3115,7 +3115,7 @@ window.C2 = {
 "\\oint_C=\\oint_{C_a}=\\int_0^{2\\pi}\\frac{a^2\\sin^2t+a^2\\cos^2t}{a^2}dt=2\\pi"
 ]
 ],
-"q": "$C$ 가 타원 $\\frac{x^2}{4}+\\frac{y^2}{9}=1$ (반시계)일 때 $\\displaystyle\\oint_C\\frac{-y}{x^2+y^2}dx+\\frac{x}{x^2+y^2}dy$ 를 구하라.",
+"q": "$C$ 가 타원 $\\frac{x^2}{4}+\\frac{y^2}{9}=1$일 때 $\\displaystyle\\oint_C\\frac{-y}{x^2+y^2}dx+\\frac{x}{x^2+y^2}dy$ 를 구하라.",
 "a": "$2\\pi$",
 "sec": "15.4",
 "g": [
@@ -3124,7 +3124,8 @@ window.C2 = {
 "g63",
 "원점에서 F 가 정의되지 않으므로 작은 원 $C'$ 를 따로 계산"
 ]
-]
+],
+"n": "원문 문제에는 $C$ 의 방향이 없다. 여기서는 반시계 방향(양의 방향)으로 보고 풀었다. 시계 방향이면 답은 $-2\\pi$."
 },
 "64": {
 "c": "c1541",
@@ -3138,10 +3139,11 @@ window.C2 = {
 "\\iint_D 1\\,dA=\\int_0^1\\sqrt x\\,dx=\\tfrac23"
 ]
 ],
-"q": "$D=\\{(x,y)\\mid 0\\le x\\le1,\\ 0\\le y\\le\\sqrt x\\}$, $C$ 가 $D$ 의 경계(양의 방향)일 때 $\\displaystyle\\oint_C y\\,dx+2x\\,dy$ 를 구하라.",
+"q": "$D=\\{(x,y)\\mid 0\\le x\\le1,\\ 0\\le y\\le\\sqrt x\\}$, $C$ 가 $D$ 의 경계일 때 $\\displaystyle\\oint_C y\\,dx+2x\\,dy$ 를 구하라.",
 "a": "$\\dfrac23$",
 "f": "f64",
-"sec": "15.4"
+"sec": "15.4",
+"n": "원문 문제에는 $C$ 의 방향이 없다. 여기서는 양의 방향(반시계)으로 보고 풀었다. 반대 방향이면 답은 $-\\dfrac23$."
 },
 "65": {
 "c": "c1562",
@@ -3244,7 +3246,7 @@ window.C2 = {
 "y\\cos z+h'(z)=y\\cos z+e^{3z}\\Rightarrow h=\\tfrac{e^{3z}}{3}"
 ]
 ],
-"q": "$\\mathbf F=\\langle y^2-x,\\ 2xy+\\sin z,\\ y\\cos z+e^{3z}\\rangle$ 의 잠재함수를 구하라.",
+"q": "$\\mathbf F=\\langle y^2-x,\\ 2xy+\\sin z,\\ y\\cos z+e^{3z}\\rangle$ 의 퍼텐셜 함수를 구하라.",
 "a": "$f=xy^2-\\dfrac{x^2}{2}+y\\sin z+\\dfrac{e^{3z}}{3}+C$",
 "sec": "15.3"
 },
@@ -3260,11 +3262,11 @@ window.C2 = {
 "\\iint_S xz\\,dS=0,\\qquad \\iint_S y^2dS=\\frac13\\iint_S 9\\,dS=3\\cdot4\\pi\\cdot9=108\\pi"
 ],
 [
-"플럭스",
+"유량",
 "\\frac{108\\pi}{3}=36\\pi\\qquad(\\text{발산정리: }\\nabla\\cdot\\mathbf F=1,\\ \\tfrac43\\pi\\cdot27=36\\pi\\ \\text{와 일치})"
 ]
 ],
-"q": "$S:\\ x^2+y^2+z^2=9$ (바깥 방향 $\\mathbf n$), $\\mathbf F=\\langle z,y,x\\rangle$ 일 때 플럭스 $\\displaystyle\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS$ 를 구하라.",
+"q": "$S:\\ x^2+y^2+z^2=9$ (바깥 방향 $\\mathbf n$), $\\mathbf F=\\langle z,y,x\\rangle$ 일 때 유량 $\\displaystyle\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS$ 를 구하라.",
 "a": "$36\\pi$",
 "sec": "15.7"
 },
@@ -3411,15 +3413,15 @@ window.C2 = {
 "2\\pi"
 ]
 ],
-"q": "$S$ 가 $x^2+y^2+(z-1)^2\\le1$ 과 $z\\ge\\sqrt{x^2+y^2}$ 의 공통부분의 경계(바깥 방향), $\\mathbf F=\\langle x,y,1\\rangle$ 일 때 플럭스를 구하라.",
+"q": "$S$ 가 $x^2+y^2+(z-1)^2\\le1$ 과 $z\\ge\\sqrt{x^2+y^2}$ 의 공통부분의 경계(바깥 방향), $\\mathbf F=\\langle x,y,1\\rangle$ 일 때 유량을 구하라.",
 "a": "$2\\pi$",
 "sec": "15.9",
 "g": [
 [
-"fig-p35",
-655,
-510,
-"구 안쪽, 원뿔 $z=2r$ 위쪽: 경계 S 는 원뿔면 + 구면 뚜껑"
+"fig-p77",
+557,
+457,
+"구 $x^2+y^2+(z-1)^2=1$ 안쪽, 원뿔 $z=\\sqrt{x^2+y^2}$ 위쪽 ($\\phi\\le\\pi/4$): 경계 S 는 원뿔면 + 위쪽 반구면"
 ]
 ]
 },
@@ -3435,7 +3437,7 @@ window.C2 = {
 "\\oint_C -y\\,dx+2x\\,dy=\\iint_{r\\le2}(2+1)\\,dA=3\\cdot4\\pi=12\\pi"
 ]
 ],
-"q": "$S$ 가 곡면 $z=x^2+y^2-4\\ (z\\le0)$ (위로 향한 $\\mathbf n$), $\\mathbf F=\\langle -y+z,\\ 2x+z^2,\\ z^3\\rangle$ 일 때 $\\displaystyle\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS$ 를 구하라.",
+"q": "$S$ 가 포물면 $z=x^2+y^2-4\\ (z\\le0)$ (위로 향한 $\\mathbf n$), $\\mathbf F=\\langle -y+z,\\ 2x+z^2,\\ z^3\\rangle$ 일 때 $\\displaystyle\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS$ 를 구하라.",
 "a": "$12\\pi$",
 "sec": "15.8",
 "g": [
@@ -3487,7 +3489,7 @@ window.C2 = {
 "\\int_C\\mathbf F\\cdot d\\mathbf r=f(1,1,1)-f(0,0,0)=\\Big(e\\cos1+1+\\tfrac12\\Big)-1=\\frac12+e\\cos1"
 ]
 ],
-"q": "$\\mathbf F=(e^x\\cos y+yz)\\,\\mathbf i+(xz-e^x\\sin y)\\,\\mathbf j+(xy+z)\\,\\mathbf k$ 는 보존적이다. 잠재함수 $f$ 를 구하고, $C(t)=\\langle t,t^2,t^3\\rangle\\ (0\\le t\\le1)$ 를 따라 $\\displaystyle\\int_C\\mathbf F\\cdot d\\mathbf r$ 를 구하라.",
+"q": "$\\mathbf F=(e^x\\cos y+yz)\\,\\mathbf i+(xz-e^x\\sin y)\\,\\mathbf j+(xy+z)\\,\\mathbf k$ 는 보존적이다. 퍼텐셜 함수 $f$ 를 구하고, $C(t)=\\langle t,t^2,t^3\\rangle\\ (0\\le t\\le1)$ 를 따라 $\\displaystyle\\int_C\\mathbf F\\cdot d\\mathbf r$ 를 구하라.",
 "a": "$f=e^x\\cos y+xyz+\\dfrac{z^2}{2}+C,\\qquad \\dfrac12+e\\cos1$",
 "sec": "15.3"
 },
@@ -3507,8 +3509,8 @@ window.C2 = {
 "\\tfrac12(3+14+30-9-5)=\\frac{33}{2}"
 ]
 ],
-"q": "(1) $C$ 가 $(x_1,y_1)$ 에서 $(x_2,y_2)$ 까지의 선분일 때 $\\int_C x\\,dy=\\frac12(x_1+x_2)(y_2-y_1)$ 임을 보여라. (2) 이를 써서 꼭짓점이 $(0,0),(3,1),(4,3),(2,8),(1,5)$ 인 오각형의 넓이를 구하라.",
-"a": "$\\dfrac{33}{2}$",
+"q": "(1) $C$ 가 $(x_1,y_1)$ 에서 $(x_2,y_2)$ 까지의 선분일 때 $\\int_C x\\,dy$ 를 $x_1,y_1,x_2,y_2$ 로 나타내라. (2) 이를 써서 꼭짓점이 $(0,0),(3,1),(4,3),(2,8),(1,5)$ 인 오각형의 넓이를 구하라.",
+"a": "(1) $\\dfrac12(x_1+x_2)(y_2-y_1)$  (2) $\\dfrac{33}{2}$",
 "sec": "15.4",
 "g": [
 [
@@ -3594,7 +3596,7 @@ window.C2 = {
 "c": "c1531",
 "s": [
 [
-"잠재함수",
+"퍼텐셜 함수",
 "\\frac{\\partial}{\\partial x}(x\\tan y)=\\tan y,\\ \\ \\frac{\\partial}{\\partial y}(x\\tan y)=x\\sec^2y\\ \\Rightarrow\\ f=x\\tan y"
 ],
 [
@@ -3667,7 +3669,7 @@ window.C2 = {
 "4\\cdot\\frac{9\\pi}{2}=18\\pi"
 ]
 ],
-"q": "$T$ 가 곡면 $z=4-x^2-y^2$ 과 평면 $z=1$ 사이 영역, $\\mathbf F=\\langle2x,y,z\\rangle$ 일 때 $\\partial T$ 를 지나는 바깥 방향 플럭스를 구하라.",
+"q": "$T$ 가 포물면 $z=4-x^2-y^2$ 과 평면 $z=1$ 사이 영역, $\\mathbf F=\\langle2x,y,z\\rangle$ 일 때 $\\partial T$ 를 지나는 바깥 방향 유량을 구하라.",
 "a": "$18\\pi$",
 "sec": "15.9",
 "g": [
@@ -3762,7 +3764,7 @@ window.C2 = {
 "-3xy+g'(z)=6z^2-3xy\\Rightarrow g=2z^3"
 ]
 ],
-"q": "$\\mathbf F=\\langle 2xy-3yz,\\ x^2-3xz,\\ 6z^2-3xy\\rangle$ 의 잠재함수를 구하라.",
+"q": "$\\mathbf F=\\langle 2xy-3yz,\\ x^2-3xz,\\ 6z^2-3xy\\rangle$ 의 퍼텐셜 함수를 구하라.",
 "a": "$f=x^2y-3xyz+2z^3+C$",
 "sec": "15.3"
 },
@@ -3782,7 +3784,7 @@ window.C2 = {
 "16\\pi+64\\pi=80\\pi"
 ]
 ],
-"q": "$T:\\ x^2+y^2\\le4,\\ 0\\le z\\le2$, $\\mathbf F=\\langle x^2,\\ 2y,\\ 4z^2\\rangle$ 일 때 $\\partial T$ 의 바깥 방향 플럭스를 구하라.",
+"q": "$T:\\ x^2+y^2\\le4,\\ 0\\le z\\le2$, $\\mathbf F=\\langle x^2,\\ 2y,\\ 4z^2\\rangle$ 일 때 $\\partial T$ 의 바깥 방향 유량을 구하라.",
 "a": "$80\\pi$",
 "sec": "15.9",
 "g": [
@@ -3831,7 +3833,7 @@ window.C2 = {
 "\\int_0^{2\\pi}\\!\\int_0^{\\sqrt2a}\\frac{\\rho}{\\sqrt2}\\cdot\\frac{\\rho}{\\sqrt2}\\,d\\rho\\,d\\theta=2\\pi\\cdot\\frac12\\cdot\\frac{(\\sqrt2a)^3}{3}=\\frac{2\\sqrt2}{3}\\pi a^3"
 ]
 ],
-"q": "곡선 $z=y\\ (z\\ge0)$ 을 $z$축으로 회전한 곡면을 $S_1$, $S=\\{x^2+y^2+(z-a)^2\\le a^2\\}\\cap S_1$ 이라 하자. (1) $S$ 를 구면좌표 꼴 $\\mathbf r(\\rho,\\theta)$ 로 매개화하라. (2) $\\displaystyle\\iint_S z\\,dS$ 를 구하라.",
+"q": "$yz$평면 위의 곡선 $z=y\\ (z\\ge0)$ 을 $z$축으로 회전한 곡면을 $S_1$, $S=\\{x^2+y^2+(z-a)^2\\le a^2\\}\\cap S_1$ 이라 하자 ($a>0$). (1) $S$ 를 구면좌표 꼴 $\\mathbf r(\\rho,\\theta)$ 로 매개화하라. (2) $\\displaystyle\\iint_S z\\,dS$ 를 구하라.",
 "a": "(1) $\\mathbf r=\\frac{1}{\\sqrt2}\\langle\\rho\\cos\\theta,\\rho\\sin\\theta,\\rho\\rangle,\\ 0\\le\\rho\\le\\sqrt2a,\\ 0\\le\\theta\\le2\\pi$  (2) $\\dfrac{2\\sqrt2}{3}\\pi a^3$",
 "sec": "15.7",
 "g": [
@@ -4363,7 +4365,7 @@ window.C2 = {
 ]
 ],
 "src": "14.8 예제 3",
-"q": "$B$ 가 단위구일 때 $\\displaystyle\\iiint_B e^{(x^2+y^2+z^2)^{3/2}}\\,dV$ 를 구하라.",
+"q": "$B$ 가 단위공 $B=\\{(x,y,z)\\mid x^2+y^2+z^2\\le1\\}$ 일 때 $\\displaystyle\\iiint_B e^{(x^2+y^2+z^2)^{3/2}}\\,dV$ 를 구하라.",
 "a": "$\\dfrac{4\\pi}{3}(e-1)$"
 },
 "e1482b": {
@@ -4379,7 +4381,7 @@ window.C2 = {
 ]
 ],
 "src": "14.8 예제 4",
-"q": "원뿔 $z=\\sqrt{x^2+y^2}$ 위, 구 $x^2+y^2+z^2=z$ 아래 입체의 부피를 구하라.",
+"q": "원뿔면 $z=\\sqrt{x^2+y^2}$ 위, 구 $x^2+y^2+z^2=z$ 아래 입체의 부피를 구하라.",
 "a": "$\\dfrac{\\pi}{8}$",
 "g": [
 [
@@ -4465,7 +4467,7 @@ window.C2 = {
 ]
 ],
 "src": "14.9 예제 4",
-"q": "구면좌표 변환의 야코비안이 $\\rho^2\\sin\\phi$ 임을 보여라 (절댓값).",
+"q": "공식 13 을 이용하여 구면좌표 삼중적분 공식을 유도하라 (핵심: 야코비안의 절댓값이 $\\rho^2\\sin\\phi$).",
 "a": "$\\Big|\\dfrac{\\partial(x,y,z)}{\\partial(\\rho,\\theta,\\phi)}\\Big|=\\rho^2\\sin\\phi$"
 },
 "e1511a": {
@@ -4532,7 +4534,7 @@ window.C2 = {
 ]
 ],
 "src": "15.2 예제 4",
-"q": "$C$ 가 나선 $x=\\cos t,\\ y=\\sin t,\\ z=t\\ (0\\le t\\le2\\pi)$ 일 때 $\\displaystyle\\int_C y\\sin z\\,ds$ 를 구하라.",
+"q": "$C$ 가 원주나선 $x=\\cos t,\\ y=\\sin t,\\ z=t\\ (0\\le t\\le2\\pi)$ 일 때 $\\displaystyle\\int_C y\\sin z\\,ds$ 를 구하라.",
 "a": "$\\sqrt2\\,\\pi$",
 "img": [
 [
@@ -4616,7 +4618,7 @@ window.C2 = {
 "c": "c1531",
 "s": [
 [
-"잠재함수 (예제 3)",
+"잠재적 함수 (예제 3)",
 "f=3x+x^2y-y^3"
 ],
 [
@@ -4644,12 +4646,12 @@ window.C2 = {
 "P_y=2x=Q_x"
 ],
 [
-"(b) 잠재함수",
+"(b) 잠재적 함수",
 "f=3x+x^2y+g(y),\\quad f_y=x^2+g'=x^2-3y^2\\Rightarrow g=-y^3+K"
 ]
 ],
 "src": "15.3 예제 2, 3",
-"q": "(a) $\\mathbf F=(x-y)\\,\\mathbf i+(x-2)\\,\\mathbf j$, (b) $\\mathbf F=(3+2xy)\\,\\mathbf i+(x^2-3y^2)\\,\\mathbf j$ 가 보존적인지 판정하고, 보존적이면 잠재함수를 구하라.",
+"q": "(a) $\\mathbf F=(x-y)\\,\\mathbf i+(x-2)\\,\\mathbf j$, (b) $\\mathbf F=(3+2xy)\\,\\mathbf i+(x^2-3y^2)\\,\\mathbf j$ 가 보존적인지 판정하고, 보존적이면 잠재적 함수를 구하라.",
 "a": "(a) 보존적 아님  (b) $f=3x+x^2y-y^3+K$"
 },
 "e1533b": {
@@ -4669,7 +4671,7 @@ window.C2 = {
 ]
 ],
 "src": "15.3 예제 5",
-"q": "$\\mathbf F=y^2\\,\\mathbf i+(2xy+e^{3z})\\,\\mathbf j+3ye^{3z}\\,\\mathbf k$ 의 잠재함수를 구하라.",
+"q": "$\\mathbf F=y^2\\,\\mathbf i+(2xy+e^{3z})\\,\\mathbf j+3ye^{3z}\\,\\mathbf k$ 의 잠재적 함수를 구하라.",
 "a": "$f=xy^2+ye^{3z}+K$"
 },
 "e1541a": {
@@ -4740,7 +4742,7 @@ window.C2 = {
 ]
 ],
 "src": "15.4 예제 4",
-"q": "$C$ 가 윗반환 $D=\\{1\\le x^2+y^2\\le4,\\ y\\ge0\\}$ 의 경계(양의 방향)일 때 $\\displaystyle\\oint_C y^2dx+3xy\\,dy$ 를 구하라.",
+"q": "$C$ 가 원 $x^2+y^2=1$ 과 $x^2+y^2=4$ 사이의 상반부 평면에 있는 반고리 모양 영역 $D$ 의 경계(양의 방향)일 때 $\\displaystyle\\oint_C y^2dx+3xy\\,dy$ 를 구하라.",
 "a": "$\\dfrac{14}{3}$",
 "g": [
 [
@@ -4797,12 +4799,12 @@ window.C2 = {
 "\\langle 6xyz^2-6xyz^2,\\ 3y^2z^2-3y^2z^2,\\ 2yz^3-2yz^3\\rangle=\\mathbf 0"
 ],
 [
-"잠재함수",
+"잠재적 함수",
 "f=xy^2z^3+g(y,z),\\quad f_y=2xyz^3\\Rightarrow g_y=0,\\quad f_z=3xy^2z^2\\Rightarrow g=K"
 ]
 ],
 "src": "15.5 예제 3",
-"q": "$\\mathbf F=y^2z^3\\,\\mathbf i+2xyz^3\\,\\mathbf j+3xy^2z^2\\,\\mathbf k$ 가 보존적임을 보이고 잠재함수를 구하라.",
+"q": "$\\mathbf F=y^2z^3\\,\\mathbf i+2xyz^3\\,\\mathbf j+3xy^2z^2\\,\\mathbf k$ 가 보존적임을 보이고 잠재적 함수를 구하라.",
 "a": "$f=xy^2z^3+K$"
 },
 "e1552a": {
@@ -4870,7 +4872,7 @@ window.C2 = {
 ]
 ],
 "src": "15.7 예제 4",
-"q": "단위구면 $x^2+y^2+z^2=1$ (바깥 방향)을 지나는 $\\mathbf F=z\\,\\mathbf i+y\\,\\mathbf j+x\\,\\mathbf k$ 의 플럭스를 구하라.",
+"q": "단위구면 $x^2+y^2+z^2=1$ (바깥 방향)을 지나는 $\\mathbf F=z\\,\\mathbf i+y\\,\\mathbf j+x\\,\\mathbf k$ 의 유량을 구하라.",
 "a": "$\\dfrac{4\\pi}{3}$"
 },
 "e1581a": {
@@ -4940,7 +4942,7 @@ window.C2 = {
 ]
 ],
 "src": "15.9 예제 2",
-"q": "$\\mathbf F=xy\\,\\mathbf i+(y^2+e^{xz^2})\\,\\mathbf j+\\sin(xy)\\,\\mathbf k$, $E$ 는 포물기둥 $z=1-x^2$ 과 평면 $z=0,\\ y=0,\\ y+z=2$ 로 둘러싸인 영역일 때 $\\partial E$ 의 플럭스를 구하라.",
+"q": "$\\mathbf F=xy\\,\\mathbf i+(y^2+e^{xz^2})\\,\\mathbf j+\\sin(xy)\\,\\mathbf k$, $E$ 는 포물기둥 $z=1-x^2$ 과 평면 $z=0,\\ y=0,\\ y+z=2$ 로 둘러싸인 영역이고 $S$ 가 $E$ 의 경계곡면(바깥 방향)일 때 $\\displaystyle\\iint_S\\mathbf F\\cdot d\\mathbf S$ 를 구하라.",
 "a": "$\\dfrac{184}{35}$",
 "img": [
 [
