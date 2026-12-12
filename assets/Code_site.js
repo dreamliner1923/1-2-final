@@ -1,5 +1,5 @@
 /* 1-2 기말 사이트 공통 기능 (모든 페이지 <head>에서 맨 먼저 불러옴)
- * 1) 다른 페이지로 가는 링크(#태그·교차 링크)는 새 탭으로 연다. 같은 페이지 안 이동과 홈 링크는 그대로.
+ * 1) #태그 링크와 다른 페이지로 가는 링크는 새 탭으로 연다. 같은 페이지 안 목차 이동과 홈 링크는 그대로.
  * 2) 홈 링크가 화면에 안 보이면 왼쪽 아래에 홈 버튼을 띄운다. 단축키 ⇧H = 홈.
  * 3) 보던 곳(주소의 #, 페이지 스크롤, 안쪽 칸 스크롤)을 저장했다가 다시 열면 이어서 보여 준다.
  * 4) 이 사이트 저장값이 바뀐 시각을 기록해 둔다(기기 간 동기화용). 다른 탭에서 바뀌면 이 탭을 다시 불러온다. */
@@ -125,10 +125,12 @@
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a || a.hasAttribute("download") || a.hasAttribute("data-same-tab")) return;
     var href = a.getAttribute("href");
-    if (!href || href.charAt(0) === "#" || /^(javascript|mailto|tel):/i.test(href)) return;
+    if (!href || /^(javascript|mailto|tel):/i.test(href)) return;
+    var tag = /^\s*#/.test(a.textContent || "");                      /* #태그 링크는 같은 페이지 안이어도 새 탭 */
+    if (href.charAt(0) === "#" && !tag) return;
     var u; try { u = new URL(a.href); } catch (err) { return; }
     if (isHome(u)) { if (a.target === "_blank") a.removeAttribute("target"); return; }
-    if (u.origin === location.origin && u.pathname === location.pathname) return;   /* 같은 페이지 */
+    if (!tag && u.origin === location.origin && u.pathname === location.pathname) return;   /* 같은 페이지 */
     a.target = "_blank";
     a.rel = "noopener";
   }, true);

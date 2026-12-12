@@ -326,7 +326,7 @@
     }
     var id = L[i], p = EM.problems[id], sid = id.split("-")[0];
     var tags = (EXTAG[id] || []).map(function (t) { return '<span class="ht">#' + esc(t) + '</span>'; }).join("") +
-      (p.tags || []).map(function (t) { return '<button type="button" class="ht pre" data-c="' + esc(t[1]) + '" title="선수개념 카드 열기">#' + esc(t[0]) + '</button>'; }).join("");
+      (p.tags || []).map(function (t) { return '<a class="ht pre" href="Code_concepts.html#' + esc(t[1]) + '" title="선수개념 카드를 새 탭에서 열기">#' + esc(t[0]) + '</a>'; }).join("");
     var imgs = (p.imgs || []).map(function (m, k) {
       return '<figure class="nimg"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" loading="' + (k ? "lazy" : "eager") + '" decoding="async" alt="강의노트 #' + m.page + ' 손필기 문제와 풀이"><figcaption>강의노트 #' + m.page + (p.imgs.length > 1 ? " (" + (k + 1) + "/" + p.imgs.length + ")" : "") + '</figcaption></figure>';
     }).join("");
@@ -425,7 +425,6 @@
   $("#exPrev").addEventListener("click", function () { exGo(-1); });
   $("#exNext").addEventListener("click", function () { exGo(1); });
   exDots.addEventListener("click", function (e) { var b = e.target.closest("button[data-k]"); if (b) { S.exI = +b.dataset.k; renderEx(); } });
-  exBody.addEventListener("click", function (e) { var b = e.target.closest(".ht.pre"); if (b) openCard(b.dataset.c); });
   mid.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     if (a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
