@@ -290,7 +290,7 @@ $$\oint_C\frac{z^3+3}{z(z-i)^2}dz=-\oint_{C_1}\frac{\frac{z^3+3}{(z-i)^2}}{z}dz+
 <p class="pu" data-c="c-ml">남은 적분 $\oint_{C_1}\frac{f(z)-f(z_0)}{z-z_0}dz$를 반지름 $\delta/2$ 원에서 ML로 $\le\frac{\varepsilon}{\delta/2}\cdot2\pi\frac{\delta}{2}=2\pi\varepsilon$. $\varepsilon$이 임의이므로 이 적분 $=0$.</p>
 <p class="pu" data-c="c-multi">경로 안에 분모 근이 여럿이면 각 점 둘레 원으로 나눠 따로 CIF 적용.</p>
 <p class="pu" data-c="c-param">#66 ex4: 아래 고리 $C_1$은 시계 방향이라 $-\oint_{C_1}$로 들어간다.</p>
-<p class="pu" data-c="c-ana">결론 "해석함수는 무한 번 미분가능"의 전제가 해석성.</p>
+<p class="pu" data-c="c-ana">결론 "analytic function은 무한 번 미분가능"의 전제가 analytic성.</p>
 <p class="pu" data-c="c-tri">대수학 기본정리 증명: $|z|\to\infty$에서 $|1/P(z)|\to0$을 보일 때 $|P(z)|$의 하계를 역삼각부등식으로 잡는다(교재 18.4).</p>
 </div></article>
 
@@ -344,7 +344,7 @@ $$e^z=\sum_{k=0}^\infty\frac{z^k}{k!},\qquad \sin z=\sum_{k=0}^\infty\frac{(-1)^
 <p>ex2: 중심을 $2i$로 옮기려면 $z-2i$가 보이게 고쳐 쓴다.</p>
 $$\frac{1}{1-z}=\frac{1}{(1-2i)-(z-2i)}=\frac{1}{1-2i}\cdot\frac{1}{1-\frac{z-2i}{1-2i}},\qquad R=|1-2i|=\sqrt5$$</div>
 <div class="pre-list">
-<p class="pu" data-c="c-ana">해석인 점에서만 테일러전개가 된다. 해석이 깨지는 점이 수렴반경을 정한다.</p>
+<p class="pu" data-c="c-ana">analytic인 점에서만 Taylor전개가 된다. analytic이 깨지는 점이 수렴반경을 정한다.</p>
 <p class="pu" data-c="c-disk">수렴영역 = 원판 $|z-z_0|&lt;R$.</p>
 <p class="pu" data-c="c-exp">$e^z$는 entire → 매클로린 반경 $\infty$.</p>
 <p class="pu" data-c="c-trig">$\sin z,\cos z$ 매클로린도 entire라 반경 $\infty$. 지수 정의에 $e^{iz}$ 급수를 넣어 얻을 수 있다.</p>
@@ -377,11 +377,11 @@ $$0&lt;|z|&lt;1:\quad\frac{1}{z(z-1)}=-\frac1z\cdot\frac{1}{1-z}=-\frac1z-1-z-z^
 <li>$e^w$ 급수에 $w=\frac3z$ 대입: $e^{3/z}=1+\frac3z+\frac{3^2}{2!z^2}+\cdots$ ($0&lt;|z|$, ex6).</li></ul></div>
 <div class="pre-list">
 <p class="pu" data-c="c-ann">수렴영역이 고리. 같은 함수도 고리마다 전개가 다르다.</p>
-<p class="pu" data-c="c-key">계수 공식에서 $k=-1$이면 $a_{-1}=\frac{1}{2\pi i}\oint_C f(s)\,ds$ — 다음 단원 유수의 정의.</p>
-<p class="pu" data-c="c-anti">항별 적분하면 $k\ne-1$ 항은 원시함수 $\frac{(z-z_0)^{k+1}}{k+1}$이 있어 $\oint=0$, $k=-1$ 항만 $2\pi i\,a_{-1}$로 남는 이유.</p>
+<p class="pu" data-c="c-key">계수 공식에서 $k=-1$이면 $a_{-1}=\frac{1}{2\pi i}\oint_C f(s)\,ds$ — 다음 단원 residue의 정의.</p>
+<p class="pu" data-c="c-anti">항별 적분하면 $k\ne-1$ 항은 antiderivative $\frac{(z-z_0)^{k+1}}{k+1}$이 있어 $\oint=0$, $k=-1$ 항만 $2\pi i\,a_{-1}$로 남는 이유.</p>
 <p class="pu" data-c="c-exp">$e^{3/z}=\sum_{k=0}^{\infty}\frac{3^k}{k!\,z^k}$ ($0&lt;|z|$): $e^w$ 급수에 $w=3/z$ 대입 → 음의 거듭제곱이 무한히 이어지는 전개.</p>
 <p class="pu" data-c="c-trig">ex1 $\frac{\sin z}{z^3}$: $\sin z$ Maclaurin series를 $z^3$로 나눈다 (#81).</p>
-<p class="pu" data-c="c-multi">유리함수는 부분분수 후 각 항을 등비급수로 전개하는 것이 기본 루트.</p>
+<p class="pu" data-c="c-multi">유리함수는 partial fraction 후 각 항을 등비급수로 전개하는 것이 기본 루트.</p>
 </div></article>
 <article class="tp" data-t="5" data-title="Zeros and Poles" data-ko="zero·singularity 분류" data-pages="#88–#93" data-ex="19.4-ex1 19.4-ex2 19.4-exz 19.4-ex3 19.4-ex4">
 <div class="it" data-n="5-1" data-sec="19.4" data-p="#88"><h3>Classification of Isolated Singular Points</h3>
@@ -405,11 +405,11 @@ $$f(z_0)=f'(z_0)=\cdots=f^{(n-1)}(z_0)=0,\quad f^{(n)}(z_0)\ne0$$
 $$F(z)=\frac{g(z)}{f(z)}\ \text{has a pole of order }n\text{ at }z_0$$
 <p>ex4: $\frac{2z+5}{(z-1)(z+5)(z-2)^4}$ → simple poles $1,-5$, pole of order 4 at $2$. $\frac{1}{z\sin z^2}$ → pole of order 3 at $0$. Note: pole에 다가가면 $|f(z)|\to\infty$.</p></div>
 <div class="pre-list">
-<p class="pu" data-c="c-ana">고립특이점 = 그 점에서는 해석이 아니지만 둘레 구멍난 원판에서는 해석인 점.</p>
-<p class="pu" data-c="c-ann">분류는 구멍난 원판 $0&lt;|z-z_0|&lt;R$에서의 로랑전개로 한다.</p>
+<p class="pu" data-c="c-ana">isolated singularity = 그 점에서는 analytic이 아니지만 둘레 punctured disk에서는 analytic인 점.</p>
+<p class="pu" data-c="c-ann">분류는 punctured disk $0&lt;|z-z_0|&lt;R$에서의 Laurent 전개로 한다.</p>
 <p class="pu" data-c="c-trig">$\frac{\sin z}{z}$, $\frac{\sin z}{z^2}$, $z\sin z^2$의 분류·차수는 $\sin z$ Maclaurin series로 본다 (#89–#92).</p>
 <p class="pu" data-c="c-exp">$e^{3/z}$: principal part가 끝없이 이어져 essential singularity (#91).</p>
-<p class="pu" data-c="c-zero">$\tan z,\sec z$의 극 = $\cos z$의 영점, $\cot z,\csc z$의 극 = $\sin z$의 영점.</p>
+<p class="pu" data-c="c-zero">$\tan z,\sec z$의 극 = $\cos z$의 zero, $\cot z,\csc z$의 극 = $\sin z$의 zero.</p>
 <p class="pu" data-c="c-hyp">분모가 $\sinh z$면 극 후보는 $z=n\pi i$, $\cosh z$면 $z=\frac{(2n+1)\pi}{2}i$ (허수축 위, 분자가 0이 아닐 때 극).</p>
 <p class="pu" data-c="c-root">$z^4-16=0\Rightarrow z=\pm2,\pm2i$ (교재 19.4 연습 4): 반지름 2 원 위 $\pi/2$ 간격.</p>
 </div></article>
@@ -442,7 +442,7 @@ $$\mathrm{Res}(f(z),z_0)=\frac{g(z_0)}{h'(z_0)}$$
 <p class="sub">이 순서표는 강의노트 예제를 보고 Claude가 정리한 것 (비공식).</p></div>
 <div class="pre-list">
 <p class="pu" data-c="c-key">Laurent 계수 공식의 $k=-1$: $a_{-1}=\frac{1}{2\pi i}\oint_C f(s)\,ds$. 그래서 $a_{-1}$에 residue라는 이름이 붙는다 (#103).</p>
-<p class="pu" data-c="c-ann">유수는 구멍난 원판에서의 로랑전개 계수(교재 19.5 도입).</p>
+<p class="pu" data-c="c-ann">residue는 punctured disk에서의 Laurent 전개 계수(교재 19.5 도입).</p>
 <p class="pu" data-c="c-lim">Thm 19.5.1·19.5.2는 극한으로 $a_{-1}$을 뽑는 공식 (#96).</p>
 <p class="pu" data-c="c-exp">$e^{3/z}$, $ze^{1/z}$: $e^w$ 급수에 대입한 전개에서 $a_{-1}$을 읽는다 (#95, #100).</p>
 <p class="pu" data-c="c-root">ex3 $\frac{1}{z^4+1}$의 극 = $-1$의 네제곱근 $e^{i\pi/4},e^{3i\pi/4},e^{5i\pi/4},e^{7i\pi/4}$ (#99).</p>
@@ -469,10 +469,10 @@ $$\oint_C f(z)\,dz=2\pi i\sum_{k=1}^{n}\mathrm{Res}(f(z),z_k)$$</div>
 <div class="it" data-n="7-4" data-sec="19.5" data-p="#109"><h3>CIF와 같은 답 (Ex2 in Ch 18.4)</h3>
 $$\oint_{|z-2i|=4}\frac{z}{z^2+9}dz:\quad \text{(M1) CIF: }2\pi i\cdot\frac{3i}{6i}=\pi i,\qquad \text{(M2) Res}(f,3i)=\frac{3i}{2\cdot3i}=\frac12\Rightarrow2\pi i\cdot\frac12=\pi i$$</div>
 <div class="pre-list">
-<p class="pu" data-c="c-multi">유수정리 증명이 Thm 18.2.2를 그대로 인용(#103): 큰 경로 = 극마다 작은 원의 합.</p>
+<p class="pu" data-c="c-multi">residue theorem 증명이 Thm 18.2.2를 그대로 인용(#103): 큰 경로 = 극마다 작은 원의 합.</p>
 <p class="pu" data-c="c-cg">#103의 Thm 18.2.2 = Cauchy–Goursat Thm for multiply connected domain.</p>
-<p class="pu" data-c="c-key">각 작은 원에서 $\oint_{C_k}f\,dz=2\pi i\,\mathrm{Res}(f,z_k)$ ($z_k$ 기준 로랑전개의 $a_{-1}$, #103 ①).</p>
-<p class="pu" data-c="c-zero">$\oint_{|z|=2}\tan z\,dz$: 내부 극은 $\pm\pi/2$뿐($3\pi/2&gt;2$), 각 유수 $\frac{\sin z}{-\sin z}=-1$ → $2\pi i(-1-1)=-4\pi i$ (교재 19.5 Ex7).</p>
+<p class="pu" data-c="c-key">각 작은 원에서 $\oint_{C_k}f\,dz=2\pi i\,\mathrm{Res}(f,z_k)$ ($z_k$ 기준 Laurent 전개의 $a_{-1}$, #103 ①).</p>
+<p class="pu" data-c="c-zero">$\oint_{|z|=2}\tan z\,dz$: 내부 극은 $\pm\pi/2$뿐($3\pi/2&gt;2$), 각 residue $\frac{\sin z}{-\sin z}=-1$ → $2\pi i(-1-1)=-4\pi i$ (교재 19.5 Ex7).</p>
 <p class="pu" data-c="c-disk">경로 $|z-z_0|=\rho$ 안에 어떤 극 $z_k$가 드는지($|z_k-z_0|&lt;\rho$)부터 판정.</p>
 <p class="pu" data-c="c-def">#109 (M1): CIF 풀이는 경로를 $3i$ 둘레 작은 원 $C_1$로 바꿔 계산한다.</p>
 </div></article>
@@ -532,7 +532,7 @@ $$\Rightarrow\ \mathrm{P.V.}\int_{-\infty}^{\infty}f(x)\,dx=2\pi i\sum_{\text{up
 $$|(z^2+1)(z^2+9)|\ge(R^2-1)(R^2-9)\ \Rightarrow\ \left|\int_{C_R}\right|\le\frac{\pi R}{(R^2-1)(R^2-9)}\to0$$
 <p>답: $2\pi i\left[\frac{1}{16i}-\frac{1}{48i}\right]=\frac{\pi}{12}$.</p></div>
 <div class="pre-list">
-<p class="pu" data-c="c-root">분모 근 중 상반평면($\mathrm{Im}\,z_k&gt;0$)에 있는 극만 유수에 넣는다.</p>
+<p class="pu" data-c="c-root">분모 근 중 upper half-plane($\mathrm{Im}\,z_k&gt;0$)에 있는 극만 residue에 넣는다.</p>
 <p class="pu" data-c="c-polar">큰 반원 $z=Re^{i\theta}$, 작은 반원 $z=c+re^{i\theta}$, $0\le\theta\le\pi$ (Thm 19.6.3).</p>
 <p class="pu" data-c="c-ml">큰 반원 적분 → 0 ($R\to\infty$). 작은 반원 정리 증명에서 나머지 항 $|I_2|\le\pi rM\to0$ ($r\to0$).</p>
 <p class="pu" data-c="c-tri">반원 위 분모의 하계를 역삼각부등식으로 잡아 $M$을 만든다.</p>
@@ -572,7 +572,7 @@ $$\lim_{r\to0}\int_{C_r}f(z)\,dz=\pi i\,\mathrm{Res}(f(z),c)$$
 $$\mathrm{P.V.}\int_{-\infty}^{\infty}f(x)e^{ix}dx-\pi i\,\mathrm{Res}(f(z)e^{iz},c)=2\pi i\sum_{\text{upper}}\mathrm{Res}(f(z)e^{iz},z_k)$$
 <p class="sub">Extra: $\mathrm{P.V.}\int_0^{\infty}\frac{\sin x}{x(x^2+1)}dx=\frac{\pi}{2}(1-e^{-1})$.</p></div>
 <div class="pre-list">
-<p class="pu" data-c="c-exp">$\cos x,\sin x$ 대신 $e^{iz}$를 쓰는 이유: 상반평면($y\ge0$)에서 $|e^{iz}|=e^{-y}\le1$인 반면 $|\cos z|^2=\cos^2x+\sinh^2y$는 $y\to\infty$에서 무한히 커진다.</p>
+<p class="pu" data-c="c-exp">$\cos x,\sin x$ 대신 $e^{iz}$를 쓰는 이유: upper half-plane($y\ge0$)에서 $|e^{iz}|=e^{-y}\le1$인 반면 $|\cos z|^2=\cos^2x+\sinh^2y$는 $y\to\infty$에서 무한히 커진다.</p>
 <p class="pu" data-c="c-polar">작은 반원 $C_r: z=c+re^{i\theta}$, $dz=ire^{i\theta}d\theta$ (#120).</p>
 <p class="pu" data-c="c-ml">Thm 19.6.3 증명: $g$가 $c$에서 analytic이라 $|g|\le M$, $|I_2|\le\pi rM\to0$ (#120).</p>
 </div></article>
@@ -601,13 +601,13 @@ $$\theta=\cos^{-1}\left(\frac{|z_1'|^2+|z_2'|^2-|z_1'-z_2'|^2}{2|z_1'||z_2'|}\ri
 <p class="pu" data-c="c-map">#123 첫 그림이 중간 #18의 z평면→w평면 그림 그대로.</p>
 <p class="pu" data-c="c-polar">$a=|a|e^{i\alpha}$를 곱하면 $\alpha$ 회전·$|a|$배 확대, $+b$는 평행이동.</p>
 <p class="pu" data-c="c-disk">원·원판·반평면 같은 영역의 상을 구하는 것이 기본 문제.</p>
-<p class="pu" data-c="c-cr">등각의 충분조건 = 해석성 + $f'(z_0)\ne0$ (역은 아님). 예: $e^z$는 어디서나, $z^2$는 $0$ 제외(교재 Ex1).</p>
+<p class="pu" data-c="c-cr">conformal의 충분조건 = analytic성 + $f'(z_0)\ne0$ (역은 아님). 예: $e^z$는 어디서나, $z^2$는 $0$ 제외(교재 Ex1).</p>
 <p class="pu" data-c="c-param">증명: $z(t_0)=z_0$인 곡선의 접선벡터가 $w'(t_0)=f'(z_0)\,z'(t_0)$로 변함(연쇄법칙) → 모든 접선이 같은 각 $\mathrm{Arg}\,f'(z_0)$만큼 회전.</p>
 <p class="pu" data-c="c-conj">두 접선 사이 각을 $|z_1'-z_2'|^2=|z_1'|^2+|z_2'|^2-2|z_1'||z_2'|\cos\theta$로 구함(#125).</p>
-<p class="pu" data-c="c-harm">Thm 20.2.2 증명이 "해석함수의 실수부는 조화함수"(교재 Thm 17.5.3)를 쓴다.</p>
-<p class="pu" data-c="c-anti">같은 증명에서 조화켤레 존재를 Thm 18.3.3(원시함수 존재)으로 보인다.</p>
-<p class="pu" data-c="c-ln">$U=\frac1\pi\mathrm{Arg}\,w$는 $\frac1\pi\mathrm{Ln}\,w$의 허수부라 조화함수(교재 Ex6).</p>
-<p class="pu" data-c="c-trig">교재 20.2 Ex6: $f(z)=\sin z$가 반무한 띠 $-\frac{\pi}{2}&lt;x&lt;\frac{\pi}{2},\ y&gt;0$를 상반평면으로 보낸다.</p>
+<p class="pu" data-c="c-harm">Thm 20.2.2 증명이 "analytic function의 실수부는 harmonic function"(교재 Thm 17.5.3)를 쓴다.</p>
+<p class="pu" data-c="c-anti">같은 증명에서 harmonicconjugate 존재를 Thm 18.3.3(antiderivative 존재)으로 보인다.</p>
+<p class="pu" data-c="c-ln">$U=\frac1\pi\mathrm{Arg}\,w$는 $\frac1\pi\mathrm{Ln}\,w$의 허수부라 harmonic function(교재 Ex6).</p>
+<p class="pu" data-c="c-trig">교재 20.2 Ex6: $f(z)=\sin z$가 반무한 띠 $-\frac{\pi}{2}&lt;x&lt;\frac{\pi}{2},\ y&gt;0$를 upper half-plane으로 보낸다.</p>
 </div></article>
 
 <article class="tp" data-t="12" data-title="Linear Fractional Transformation (LFT)" data-ko="LFT 상 구하기와 만들기" data-pages="#127–#134" data-ex="20.3-ex2 20.3-ex3 20.3-ex4 20.3-ex5">
@@ -636,22 +636,22 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <p class="pu" data-c="c-conj">반전 $w=1/z$: $\left|\frac1w-\frac1{w_1}\right|=\frac{|w-w_1|}{|w||w_1|}$ (#128). 계수가 실수면 $\overline{T(z)}=T(\bar z)$ → 상이 실축 대칭이라 중심을 실축 위에서 찾는다(교재 20.3 Ex2).</p>
 <p class="pu" data-c="c-polar">$c=0$이면 $T(z)=\frac adz+\frac bd=Az+B$ = 회전·확대·평행이동(#128 i).</p>
 <p class="pu" data-c="c-lim">$T(\infty)=\lim_{|z|\to\infty}\frac{a+b/z}{c+d/z}=\frac ac$ (#127).</p>
-<p class="pu" data-c="c-cr">$T'(z)=\frac{ad-bc}{(cz+d)^2}\ne0$ → 극 $-d/c$ 밖에서 등각(교재 20.3).</p>
-<p class="pu" data-c="c-harm">원 경계 영역을 상반평면으로 보낸 뒤 조화함수 $U(u,v)=v$로 Dirichlet 해를 얻는다(교재 20.3 Ex6).</p>
+<p class="pu" data-c="c-cr">$T'(z)=\frac{ad-bc}{(cz+d)^2}\ne0$ → 극 $-d/c$ 밖에서 conformal(교재 20.3).</p>
+<p class="pu" data-c="c-harm">원 경계 영역을 upper half-plane으로 보낸 뒤 harmonic function $U(u,v)=v$로 Dirichlet 해를 얻는다(교재 20.3 Ex6).</p>
 </div></article>
 
 </div>
 <div id="src-secs">
-<div class="sx" data-sec="18.4"><p class="pu" data-c="c-def">CIF 증명 첫 줄: 경로 $C$를 $z_0$ 둘레 작은 원 $C_1$로 바꾼다(교재 18.4 식 (2)).</p><p class="pu" data-c="c-key">$f(z)=f(z_0)+[f(z)-f(z_0)]$로 쪼개면 앞 항이 $f(z_0)\oint_{C_1}\frac{dz}{z-z_0}=2\pi i f(z_0)$ (교재 식 (3)–(4)).</p><p class="pu" data-c="c-lim">$f$가 $z_0$에서 연속 → 임의의 $\varepsilon&gt;0$에 대해 $\delta&gt;0$가 있어 $|z-z_0|&lt;\delta$이면 $|f(z)-f(z_0)|&lt;\varepsilon$.</p><p class="pu" data-c="c-ml">남은 적분 $\oint_{C_1}\frac{f(z)-f(z_0)}{z-z_0}dz$를 반지름 $\delta/2$ 원에서 ML로 $\le\frac{\varepsilon}{\delta/2}\cdot2\pi\frac{\delta}{2}=2\pi\varepsilon$. $\varepsilon$이 임의이므로 이 적분 $=0$.</p><p class="pu" data-c="c-multi">경로 안에 분모 근이 여럿이면 각 점 둘레 원으로 나눠 따로 CIF 적용.</p><p class="pu" data-c="c-ana">결론 "해석함수는 무한 번 미분가능"의 전제가 해석성.</p><p class="pu" data-c="c-tri">대수학 기본정리 증명: $|z|\to\infty$에서 $|1/P(z)|\to0$을 보일 때 $|P(z)|$의 하계를 역삼각부등식으로 잡는다(교재 18.4).</p></div>
+<div class="sx" data-sec="18.4"><p class="pu" data-c="c-def">CIF 증명 첫 줄: 경로 $C$를 $z_0$ 둘레 작은 원 $C_1$로 바꾼다(교재 18.4 식 (2)).</p><p class="pu" data-c="c-key">$f(z)=f(z_0)+[f(z)-f(z_0)]$로 쪼개면 앞 항이 $f(z_0)\oint_{C_1}\frac{dz}{z-z_0}=2\pi i f(z_0)$ (교재 식 (3)–(4)).</p><p class="pu" data-c="c-lim">$f$가 $z_0$에서 연속 → 임의의 $\varepsilon&gt;0$에 대해 $\delta&gt;0$가 있어 $|z-z_0|&lt;\delta$이면 $|f(z)-f(z_0)|&lt;\varepsilon$.</p><p class="pu" data-c="c-ml">남은 적분 $\oint_{C_1}\frac{f(z)-f(z_0)}{z-z_0}dz$를 반지름 $\delta/2$ 원에서 ML로 $\le\frac{\varepsilon}{\delta/2}\cdot2\pi\frac{\delta}{2}=2\pi\varepsilon$. $\varepsilon$이 임의이므로 이 적분 $=0$.</p><p class="pu" data-c="c-multi">경로 안에 분모 근이 여럿이면 각 점 둘레 원으로 나눠 따로 CIF 적용.</p><p class="pu" data-c="c-ana">결론 "analytic function은 무한 번 미분가능"의 전제가 analytic성.</p><p class="pu" data-c="c-tri">대수학 기본정리 증명: $|z|\to\infty$에서 $|1/P(z)|\to0$을 보일 때 $|P(z)|$의 하계를 역삼각부등식으로 잡는다(교재 18.4).</p></div>
 <div class="sx" data-sec="19.1"><p class="pu" data-c="c-lim">수열 극한의 정의가 함수 극한과 같은 꼴: $\forall\varepsilon&gt;0\ \exists N:\ n&gt;N\Rightarrow|z_n-L|&lt;\varepsilon$.</p><p class="pu" data-c="c-disk">멱급수는 원판 $|z-z_0|&lt;R$ 안에서 수렴(경계 원 위는 따로 판정).</p><p class="pu" data-c="c-tri">등비급수 수렴 조건 $|z|&lt;1$ 등, 수렴은 크기로 판정.</p></div>
-<div class="sx" data-sec="19.2"><p class="pu" data-c="c-ana">해석인 점에서만 테일러전개가 된다. 해석이 깨지는 점이 수렴반경을 정한다.</p><p class="pu" data-c="c-disk">수렴영역 = 원판 $|z-z_0|&lt;R$.</p><p class="pu" data-c="c-exp">$e^z$는 entire → 매클로린 반경 $\infty$.</p><p class="pu" data-c="c-trig">$\sin z,\cos z$ 매클로린도 entire라 반경 $\infty$. 지수 정의에 $e^{iz}$ 급수를 넣어 얻을 수 있다.</p></div>
-<div class="sx" data-sec="19.3"><p class="pu" data-c="c-ann">수렴영역이 고리. 같은 함수도 고리마다 전개가 다르다.</p><p class="pu" data-c="c-key">계수 공식에서 $k=-1$이면 $a_{-1}=\frac{1}{2\pi i}\oint_C f(s)\,ds$ — 다음 단원 유수의 정의.</p><p class="pu" data-c="c-anti">항별 적분하면 $k\ne-1$ 항은 원시함수 $\frac{(z-z_0)^{k+1}}{k+1}$이 있어 $\oint=0$, $k=-1$ 항만 $2\pi i\,a_{-1}$로 남는 이유.</p><p class="pu" data-c="c-exp">$e^{3/z}=\sum_{k=0}^{\infty}\frac{3^k}{k!\,z^k}$ ($0&lt;|z|$): $e^w$ 급수에 $w=3/z$ 대입 → 음의 거듭제곱이 무한히 이어지는 전개.</p><p class="pu" data-c="c-multi">유리함수는 부분분수 후 각 항을 등비급수로 전개하는 것이 기본 루트.</p></div>
-<div class="sx" data-sec="19.4"><p class="pu" data-c="c-ana">고립특이점 = 그 점에서는 해석이 아니지만 둘레 구멍난 원판에서는 해석인 점.</p><p class="pu" data-c="c-ann">분류는 구멍난 원판 $0&lt;|z-z_0|&lt;R$에서의 로랑전개로 한다.</p><p class="pu" data-c="c-zero">$\tan z,\sec z$의 극 = $\cos z$의 영점, $\cot z,\csc z$의 극 = $\sin z$의 영점.</p><p class="pu" data-c="c-hyp">분모가 $\sinh z$면 극 후보는 $z=n\pi i$, $\cosh z$면 $z=\frac{(2n+1)\pi}{2}i$ (허수축 위, 분자가 0이 아닐 때 극).</p><p class="pu" data-c="c-root">$z^4-16=0\Rightarrow z=\pm2,\pm2i$ (교재 19.4 연습 4): 반지름 2 원 위 $\pi/2$ 간격.</p></div>
-<div class="sx" data-sec="19.5"><p class="pu" data-c="c-multi">유수정리 증명이 Thm 18.2.2를 그대로 인용(#103): 큰 경로 = 극마다 작은 원의 합.</p><p class="pu" data-c="c-key">각 작은 원에서 $\oint_{C_k}f\,dz=2\pi i\,\mathrm{Res}(f,z_k)$ ($z_k$ 기준 로랑전개의 $a_{-1}$, #103 ①).</p><p class="pu" data-c="c-ann">유수는 구멍난 원판에서의 로랑전개 계수(교재 19.5 도입).</p><p class="pu" data-c="c-zero">$\oint_{|z|=2}\tan z\,dz$: 내부 극은 $\pm\pi/2$뿐($3\pi/2&gt;2$), 각 유수 $\frac{\sin z}{-\sin z}=-1$ → $2\pi i(-1-1)=-4\pi i$ (교재 19.5 Ex7).</p><p class="pu" data-c="c-disk">경로 $|z-z_0|=\rho$ 안에 어떤 극 $z_k$가 드는지($|z_k-z_0|&lt;\rho$)부터 판정.</p></div>
-<div class="sx" data-sec="19.6"><p class="pu" data-c="c-trig">삼각적분 치환 $\cos\theta=\frac{z+z^{-1}}{2}$, $d\theta=\frac{dz}{iz}$, 경로 $|z|=1$ (#111 ex1).</p><p class="pu" data-c="c-polar">큰 반원 $z=Re^{i\theta}$, 작은 반원 $z=c+re^{i\theta}$, $0\le\theta\le\pi$ (Thm 19.6.3).</p><p class="pu" data-c="c-ml">큰 반원 적분 → 0 ($R\to\infty$). 작은 반원 정리 증명에서 나머지 항 $|I_2|\le\pi rM\to0$ ($r\to0$).</p><p class="pu" data-c="c-tri">반원 위 분모의 하계를 역삼각부등식으로 잡아 $M$을 만든다.</p><p class="pu" data-c="c-exp">$\cos x,\sin x$ 대신 $e^{iz}$를 쓰는 이유: 상반평면($y\ge0$)에서 $|e^{iz}|=e^{-y}\le1$인 반면 $|\cos z|^2=\cos^2x+\sinh^2y$는 $y\to\infty$에서 무한히 커진다.</p><p class="pu" data-c="c-root">분모 근 중 상반평면($\mathrm{Im}\,z_k&gt;0$)에 있는 극만 유수에 넣는다.</p></div>
+<div class="sx" data-sec="19.2"><p class="pu" data-c="c-ana">analytic인 점에서만 Taylor전개가 된다. analytic이 깨지는 점이 수렴반경을 정한다.</p><p class="pu" data-c="c-disk">수렴영역 = 원판 $|z-z_0|&lt;R$.</p><p class="pu" data-c="c-exp">$e^z$는 entire → 매클로린 반경 $\infty$.</p><p class="pu" data-c="c-trig">$\sin z,\cos z$ 매클로린도 entire라 반경 $\infty$. 지수 정의에 $e^{iz}$ 급수를 넣어 얻을 수 있다.</p></div>
+<div class="sx" data-sec="19.3"><p class="pu" data-c="c-ann">수렴영역이 고리. 같은 함수도 고리마다 전개가 다르다.</p><p class="pu" data-c="c-key">계수 공식에서 $k=-1$이면 $a_{-1}=\frac{1}{2\pi i}\oint_C f(s)\,ds$ — 다음 단원 residue의 정의.</p><p class="pu" data-c="c-anti">항별 적분하면 $k\ne-1$ 항은 antiderivative $\frac{(z-z_0)^{k+1}}{k+1}$이 있어 $\oint=0$, $k=-1$ 항만 $2\pi i\,a_{-1}$로 남는 이유.</p><p class="pu" data-c="c-exp">$e^{3/z}=\sum_{k=0}^{\infty}\frac{3^k}{k!\,z^k}$ ($0&lt;|z|$): $e^w$ 급수에 $w=3/z$ 대입 → 음의 거듭제곱이 무한히 이어지는 전개.</p><p class="pu" data-c="c-multi">유리함수는 partial fraction 후 각 항을 등비급수로 전개하는 것이 기본 루트.</p></div>
+<div class="sx" data-sec="19.4"><p class="pu" data-c="c-ana">isolated singularity = 그 점에서는 analytic이 아니지만 둘레 punctured disk에서는 analytic인 점.</p><p class="pu" data-c="c-ann">분류는 punctured disk $0&lt;|z-z_0|&lt;R$에서의 Laurent 전개로 한다.</p><p class="pu" data-c="c-zero">$\tan z,\sec z$의 극 = $\cos z$의 zero, $\cot z,\csc z$의 극 = $\sin z$의 zero.</p><p class="pu" data-c="c-hyp">분모가 $\sinh z$면 극 후보는 $z=n\pi i$, $\cosh z$면 $z=\frac{(2n+1)\pi}{2}i$ (허수축 위, 분자가 0이 아닐 때 극).</p><p class="pu" data-c="c-root">$z^4-16=0\Rightarrow z=\pm2,\pm2i$ (교재 19.4 연습 4): 반지름 2 원 위 $\pi/2$ 간격.</p></div>
+<div class="sx" data-sec="19.5"><p class="pu" data-c="c-multi">residue theorem 증명이 Thm 18.2.2를 그대로 인용(#103): 큰 경로 = 극마다 작은 원의 합.</p><p class="pu" data-c="c-key">각 작은 원에서 $\oint_{C_k}f\,dz=2\pi i\,\mathrm{Res}(f,z_k)$ ($z_k$ 기준 Laurent 전개의 $a_{-1}$, #103 ①).</p><p class="pu" data-c="c-ann">residue는 punctured disk에서의 Laurent 전개 계수(교재 19.5 도입).</p><p class="pu" data-c="c-zero">$\oint_{|z|=2}\tan z\,dz$: 내부 극은 $\pm\pi/2$뿐($3\pi/2&gt;2$), 각 residue $\frac{\sin z}{-\sin z}=-1$ → $2\pi i(-1-1)=-4\pi i$ (교재 19.5 Ex7).</p><p class="pu" data-c="c-disk">경로 $|z-z_0|=\rho$ 안에 어떤 극 $z_k$가 드는지($|z_k-z_0|&lt;\rho$)부터 판정.</p></div>
+<div class="sx" data-sec="19.6"><p class="pu" data-c="c-trig">삼각적분 치환 $\cos\theta=\frac{z+z^{-1}}{2}$, $d\theta=\frac{dz}{iz}$, 경로 $|z|=1$ (#111 ex1).</p><p class="pu" data-c="c-polar">큰 반원 $z=Re^{i\theta}$, 작은 반원 $z=c+re^{i\theta}$, $0\le\theta\le\pi$ (Thm 19.6.3).</p><p class="pu" data-c="c-ml">큰 반원 적분 → 0 ($R\to\infty$). 작은 반원 정리 증명에서 나머지 항 $|I_2|\le\pi rM\to0$ ($r\to0$).</p><p class="pu" data-c="c-tri">반원 위 분모의 하계를 역삼각부등식으로 잡아 $M$을 만든다.</p><p class="pu" data-c="c-exp">$\cos x,\sin x$ 대신 $e^{iz}$를 쓰는 이유: upper half-plane($y\ge0$)에서 $|e^{iz}|=e^{-y}\le1$인 반면 $|\cos z|^2=\cos^2x+\sinh^2y$는 $y\to\infty$에서 무한히 커진다.</p><p class="pu" data-c="c-root">분모 근 중 upper half-plane($\mathrm{Im}\,z_k&gt;0$)에 있는 극만 residue에 넣는다.</p></div>
 <div class="sx" data-sec="20.1"><p class="pu" data-c="c-map">#123 첫 그림이 중간 #18의 z평면→w평면 그림 그대로.</p><p class="pu" data-c="c-polar">$a=|a|e^{i\alpha}$를 곱하면 $\alpha$ 회전·$|a|$배 확대, $+b$는 평행이동.</p><p class="pu" data-c="c-disk">원·원판·반평면 같은 영역의 상을 구하는 것이 기본 문제.</p></div>
-<div class="sx" data-sec="20.2"><p class="pu" data-c="c-cr">등각의 충분조건 = 해석성 + $f'(z_0)\ne0$ (역은 아님). 예: $e^z$는 어디서나, $z^2$는 $0$ 제외(교재 Ex1).</p><p class="pu" data-c="c-param">증명: $z(t_0)=z_0$인 곡선의 접선벡터가 $w'(t_0)=f'(z_0)\,z'(t_0)$로 변함(연쇄법칙) → 모든 접선이 같은 각 $\mathrm{Arg}\,f'(z_0)$만큼 회전.</p><p class="pu" data-c="c-conj">두 접선 사이 각을 $|z_1'-z_2'|^2=|z_1'|^2+|z_2'|^2-2|z_1'||z_2'|\cos\theta$로 구함(#125).</p><p class="pu" data-c="c-harm">Thm 20.2.2 증명이 "해석함수의 실수부는 조화함수"(교재 Thm 17.5.3)를 쓴다.</p><p class="pu" data-c="c-anti">같은 증명에서 조화켤레 존재를 Thm 18.3.3(원시함수 존재)으로 보인다.</p><p class="pu" data-c="c-ln">$U=\frac1\pi\mathrm{Arg}\,w$는 $\frac1\pi\mathrm{Ln}\,w$의 허수부라 조화함수(교재 Ex6).</p><p class="pu" data-c="c-trig">교재 20.2 Ex6: $f(z)=\sin z$가 반무한 띠 $-\frac{\pi}{2}&lt;x&lt;\frac{\pi}{2},\ y&gt;0$를 상반평면으로 보낸다.</p></div>
-<div class="sx" data-sec="20.3"><p class="pu" data-c="c-disk">원 $|z-z_1|=r$의 상이 원인지 직선인지 판정(#128). 극을 지나는 원 → 직선.</p><p class="pu" data-c="c-conj">반전 $w=1/z$: $\left|\frac1w-\frac1{w_1}\right|=\frac{|w-w_1|}{|w||w_1|}$ (#128). 계수가 실수면 $\overline{T(z)}=T(\bar z)$ → 상이 실축 대칭이라 중심을 실축 위에서 찾는다(교재 20.3 Ex2).</p><p class="pu" data-c="c-polar">$c=0$이면 $T(z)=\frac adz+\frac bd=Az+B$ = 회전·확대·평행이동(#128 i).</p><p class="pu" data-c="c-lim">$T(\infty)=\lim_{|z|\to\infty}\frac{a+b/z}{c+d/z}=\frac ac$ (#127).</p><p class="pu" data-c="c-cr">$T'(z)=\frac{ad-bc}{(cz+d)^2}\ne0$ → 극 $-d/c$ 밖에서 등각(교재 20.3).</p><p class="pu" data-c="c-harm">원 경계 영역을 상반평면으로 보낸 뒤 조화함수 $U(u,v)=v$로 Dirichlet 해를 얻는다(교재 20.3 Ex6).</p></div>
+<div class="sx" data-sec="20.2"><p class="pu" data-c="c-cr">conformal의 충분조건 = analytic성 + $f'(z_0)\ne0$ (역은 아님). 예: $e^z$는 어디서나, $z^2$는 $0$ 제외(교재 Ex1).</p><p class="pu" data-c="c-param">증명: $z(t_0)=z_0$인 곡선의 접선벡터가 $w'(t_0)=f'(z_0)\,z'(t_0)$로 변함(연쇄법칙) → 모든 접선이 같은 각 $\mathrm{Arg}\,f'(z_0)$만큼 회전.</p><p class="pu" data-c="c-conj">두 접선 사이 각을 $|z_1'-z_2'|^2=|z_1'|^2+|z_2'|^2-2|z_1'||z_2'|\cos\theta$로 구함(#125).</p><p class="pu" data-c="c-harm">Thm 20.2.2 증명이 "analytic function의 실수부는 harmonic function"(교재 Thm 17.5.3)를 쓴다.</p><p class="pu" data-c="c-anti">같은 증명에서 harmonicconjugate 존재를 Thm 18.3.3(antiderivative 존재)으로 보인다.</p><p class="pu" data-c="c-ln">$U=\frac1\pi\mathrm{Arg}\,w$는 $\frac1\pi\mathrm{Ln}\,w$의 허수부라 harmonic function(교재 Ex6).</p><p class="pu" data-c="c-trig">교재 20.2 Ex6: $f(z)=\sin z$가 반무한 띠 $-\frac{\pi}{2}&lt;x&lt;\frac{\pi}{2},\ y&gt;0$를 upper half-plane으로 보낸다.</p></div>
+<div class="sx" data-sec="20.3"><p class="pu" data-c="c-disk">원 $|z-z_1|=r$의 상이 원인지 직선인지 판정(#128). 극을 지나는 원 → 직선.</p><p class="pu" data-c="c-conj">반전 $w=1/z$: $\left|\frac1w-\frac1{w_1}\right|=\frac{|w-w_1|}{|w||w_1|}$ (#128). 계수가 실수면 $\overline{T(z)}=T(\bar z)$ → 상이 실축 대칭이라 중심을 실축 위에서 찾는다(교재 20.3 Ex2).</p><p class="pu" data-c="c-polar">$c=0$이면 $T(z)=\frac adz+\frac bd=Az+B$ = 회전·확대·평행이동(#128 i).</p><p class="pu" data-c="c-lim">$T(\infty)=\lim_{|z|\to\infty}\frac{a+b/z}{c+d/z}=\frac ac$ (#127).</p><p class="pu" data-c="c-cr">$T'(z)=\frac{ad-bc}{(cz+d)^2}\ne0$ → 극 $-d/c$ 밖에서 conformal(교재 20.3).</p><p class="pu" data-c="c-harm">원 경계 영역을 upper half-plane으로 보낸 뒤 harmonic function $U(u,v)=v$로 Dirichlet 해를 얻는다(교재 20.3 Ex6).</p></div>
 
 </div>
 <div id="src-lib">
@@ -660,7 +660,7 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-conj" data-lv="중요" data-k="17.1 conjugate modulus absolute value 켤레 절댓값 모듈러스 분모 실수화 단위원 대칭 거리">
 <header><span class="no">17.1</span><h3>Conjugate and Modulus <small class="ko">켤레와 절댓값</small></h3><span class="rf">#3–#5</span><span class="lv">중요</span></header>
 <ul>
-<li>켤레 $\bar z$ = 실수축 대칭점. $z\bar z=|z|^2$가 실수라서 분모를 실수로 만드는 데 쓴다.</li>
+<li>conjugate $\bar z$ = 실수축 대칭점. $z\bar z=|z|^2$가 실수라서 분모를 실수로 만드는 데 쓴다.</li>
 <li>$|z|$는 원점까지 거리, $|z_1-z_2|$는 두 점 사이 거리. 곱·몫의 크기는 크기의 곱·몫.</li>
 </ul>
 <figure><svg viewBox="0 0 260 190" role="img" aria-label="복소평면 위 z와 켤레">
@@ -670,11 +670,11 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <line class="dash" x1="50" y1="95" x2="180" y2="155"/><circle cx="180" cy="155" r="4.5" style="fill:var(--red)"/>
 <path class="ax" d="M85,95 A35,35 0 0 0 82,80"/>
 <text x="186" y="34" class="r">z = x+iy</text><text x="186" y="160" class="r">z̄ = x−iy</text><text x="98" y="58" class="b">|z|</text><text x="92" y="88">θ</text>
-</svg><figcaption>켤레 = 실수축 대칭</figcaption></figure>
+</svg><figcaption>conjugate = 실수축 대칭</figcaption></figure>
 <div class="fx"><h4>식 정리</h4>
-<div class="f"><span class="lb">켤레 성질</span>$$\begin{gathered}\overline{z_1\pm z_2}=\bar z_1\pm\bar z_2,\\ \overline{z_1z_2}=\bar z_1\bar z_2,\\ \overline{(z_1/z_2)}=\bar z_1/\bar z_2\ (z_2\ne0)\end{gathered}$$</div>
+<div class="f"><span class="lb">conjugate 성질</span>$$\begin{gathered}\overline{z_1\pm z_2}=\bar z_1\pm\bar z_2,\\ \overline{z_1z_2}=\bar z_1\bar z_2,\\ \overline{(z_1/z_2)}=\bar z_1/\bar z_2\ (z_2\ne0)\end{gathered}$$</div>
 <div class="f"><span class="lb">실수부·허수부</span>$$\begin{gathered}\mathrm{Re}\,z=\frac{z+\bar z}{2},\\ \mathrm{Im}\,z=\frac{z-\bar z}{2i}\end{gathered}$$</div>
-<div class="f"><span class="lb">절댓값</span>$$\begin{gathered}|z|=\sqrt{x^2+y^2}=\sqrt{z\bar z},\\ |z_1z_2|=|z_1||z_2|\end{gathered}$$</div>
+<div class="f"><span class="lb">modulus</span>$$\begin{gathered}|z|=\sqrt{x^2+y^2}=\sqrt{z\bar z},\\ |z_1z_2|=|z_1||z_2|\end{gathered}$$</div>
 <div class="f"><span class="lb">나눗셈</span>$$\frac{z_1}{z_2}=\frac{z_1\bar z_2}{|z_2|^2}\quad(z_2\ne0)$$</div>
 <div class="f"><span class="lb">원 위 (유도)</span>$$\begin{gathered}|z|=r&gt;0\\ \Rightarrow\ \bar z=\frac{r^2}{z}\end{gathered}$$</div>
 </div>
@@ -697,7 +697,7 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <header><span class="no">17.2</span><h3>Polar Form $z=re^{i\theta}$ <small class="ko">극형식 $z=re^{i\theta}$와 곱셈의 기하</small></h3><span class="rf">#6–#9, #29</span><span class="lv must">필수</span></header>
 <ul>
 <li>곱하면 크기는 곱, 편각은 합. $re^{i\alpha}$를 곱하는 것 = "$\alpha$ 회전 + $r$배 확대".</li>
-<li>원 위의 점은 $z=z_0+re^{i\theta}$ 한 줄로 매개화된다 → 기말의 모든 원·반원 경로.</li>
+<li>원 위의 점은 $z=z_0+re^{i\theta}$ 한 줄로 parametrization된다 → 기말의 모든 원·반원 경로.</li>
 <li>주편각: $-\pi&lt;\mathrm{Arg}\,z\le\pi$ ($\arg z=\mathrm{Arg}\,z+2n\pi$).</li>
 </ul>
 <figure><svg viewBox="0 0 260 200" role="img" aria-label="곱셈은 회전과 확대">
@@ -709,10 +709,10 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <text x="150" y="190" class="m">크기 ×r, 각 +α</text>
 </svg><figcaption>$re^{i\alpha}$를 곱하면 회전·확대</figcaption></figure>
 <div class="fx"><h4>식 정리</h4>
-<div class="f"><span class="lb">극형식</span>$$\begin{gathered}z=r(\cos\theta+i\sin\theta)=re^{i\theta},\\ x=r\cos\theta,\ y=r\sin\theta\end{gathered}$$</div>
+<div class="f"><span class="lb">polar form</span>$$\begin{gathered}z=r(\cos\theta+i\sin\theta)=re^{i\theta},\\ x=r\cos\theta,\ y=r\sin\theta\end{gathered}$$</div>
 <div class="f"><span class="lb">곱·몫</span>$$\begin{gathered}z_1z_2=r_1r_2e^{i(\theta_1+\theta_2)},\\ \frac{z_1}{z_2}=\frac{r_1}{r_2}e^{i(\theta_1-\theta_2)}\end{gathered}$$</div>
 <div class="f"><span class="lb">거듭제곱</span>$$z^n=r^n(\cos n\theta+i\sin n\theta)\quad(n\in\mathbb Z)$$</div>
-<div class="f"><span class="lb">원 매개화</span>$$\begin{gathered}|z-z_0|=r:\ z=z_0+re^{i\theta},\ 0\le\theta\le2\pi\\ dz=ire^{i\theta}d\theta\end{gathered}$$</div>
+<div class="f"><span class="lb">원 parametrization</span>$$\begin{gathered}|z-z_0|=r:\ z=z_0+re^{i\theta},\ 0\le\theta\le2\pi\\ dz=ire^{i\theta}d\theta\end{gathered}$$</div>
 </div>
 </article>
 
@@ -738,7 +738,7 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-disk" data-lv="필수" data-k="17.3 circle disk neighborhood open disk 원 원판 근방 수렴원판 radius of convergence 경로 안 극">
 <header><span class="no">17.3</span><h3>Circle $|z-z_0|=\rho$ and Neighborhood <small class="ko">원 $|z-z_0|=\rho$와 근방(열린 원판)</small></h3><span class="rf">#12–#13</span><span class="lv must">필수</span></header>
 <ul>
-<li>$|z-z_0|=\rho$: 중심 $z_0$, 반지름 $\rho$인 원. $|z-z_0|&lt;\rho$: 경계 뺀 열린 원판 = $z_0$의 근방.</li>
+<li>$|z-z_0|=\rho$: 중심 $z_0$, 반지름 $\rho$인 원. $|z-z_0|&lt;\rho$: 경계 뺀 열린 원판 = $z_0$의 neighborhood.</li>
 <li>기말 경로의 대부분이 이 원. 어떤 점이 경로 안인지는 $|z_k-z_0|&lt;\rho$로 판정.</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
@@ -752,17 +752,17 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <header><span class="no">17.3</span><h3>Annulus and Punctured Disk <small class="ko">고리 영역과 구멍난 원판</small></h3><span class="rf">#14 ex2 iv</span><span class="lv must">필수</span></header>
 <ul>
 <li>$1&lt;|z|&lt;2$ 같은 고리(circular ring)는 열린 집합이자 domain.</li>
-<li>안쪽 반지름을 0으로 줄인 $0&lt;|z-z_0|&lt;R$ = 구멍난 원판(deleted neighborhood) — 중심 한 점만 뺀 원판.</li>
+<li>안쪽 반지름을 0으로 줄인 $0&lt;|z-z_0|&lt;R$ = punctured disk(deleted neighborhood) — 중심 한 점만 뺀 원판.</li>
 </ul>
 <figure><svg viewBox="0 0 480 160" role="img" aria-label="원판, 고리, 구멍난 원판">
 <circle class="fill" cx="80" cy="72" r="55" stroke-dasharray="5 4"/><circle cx="80" cy="72" r="3" style="fill:var(--ac)"/>
 <path class="fill" fill-rule="evenodd" stroke-dasharray="5 4" d="M300 72a60 60 0 1 0-120 0a60 60 0 1 0 120 0zM265 72a25 25 0 1 1-50 0a25 25 0 1 1 50 0z"/>
 <circle class="fill" cx="400" cy="72" r="55" stroke-dasharray="5 4"/><circle cx="400" cy="72" r="4" style="fill:var(--card);stroke:var(--red);stroke-width:2"/>
 <text x="30" y="150">|z−z₀| &lt; ρ</text><text x="184" y="150">r &lt; |z−z₀| &lt; R</text><text x="342" y="150">0 &lt; |z−z₀| &lt; R</text>
-</svg><figcaption>근방(테일러) · 고리(로랑) · 구멍난 원판(유수)</figcaption></figure>
+</svg><figcaption>neighborhood(Taylor) · 고리(Laurent) · punctured disk(residue)</figcaption></figure>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">고리</span>$$\{z: r&lt;|z-z_0|&lt;R\}$$</div>
-<div class="f"><span class="lb">구멍난 원판</span>$$\{z: 0&lt;|z-z_0|&lt;R\}$$</div>
+<div class="f"><span class="lb">punctured disk</span>$$\{z: 0&lt;|z-z_0|&lt;R\}$$</div>
 </div>
 </article>
 
@@ -773,8 +773,8 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <li>기말 정리 가정("analytic in a domain $D$")을 읽기 위한 용어.</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
-<div class="f"><span class="lb">내점</span><span>$z_0$의 근방 하나가 통째로 $S$ 안</span></div>
-<div class="f"><span class="lb">경계점</span><span>모든 근방이 $S$ 안 점과 밖 점을 둘 다 포함</span></div>
+<div class="f"><span class="lb">내점</span><span>$z_0$의 neighborhood 하나가 통째로 $S$ 안</span></div>
+<div class="f"><span class="lb">경계점</span><span>모든 neighborhood가 $S$ 안 점과 밖 점을 둘 다 포함</span></div>
 <div class="f"><span class="lb">예</span><span>$\mathrm{Re}\,z&gt;1$ 열린 O, $\mathrm{Re}\,z\ge1$ X, $\mathrm{Re}\,z\ne4$ 연결 X</span></div>
 </div>
 </article>
@@ -810,12 +810,12 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-ana" data-lv="필수" data-k="17.4 derivative analytic entire 미분 해석 전해석 정함수 singular point 특이점">
 <header><span class="no">17.4</span><h3>Differentiable · Analytic · Entire <small class="ko">미분가능 · 해석 · 전해석함수</small></h3><span class="rf">#21–#22</span><span class="lv must">필수</span></header>
 <ul>
-<li>해석(analytic) at $z_0$ = $z_0$와 그 <b>근방 전체</b>에서 미분가능. 모든 점에서 해석 = entire.</li>
-<li>해석이 깨지는 점 = 특이점. 기말 계산은 "해석인 부분은 버리고 특이점만 본다".</li>
+<li>analytic(analytic) at $z_0$ = $z_0$와 그 <b>neighborhood 전체</b>에서 미분가능. 모든 점에서 analytic = entire.</li>
+<li>analytic이 깨지는 점 = singularity. 기말 계산은 "analytic인 부분은 버리고 singularity만 본다".</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">도함수</span>$$f'(z_0)=\lim_{\Delta z\to0}\frac{f(z_0+\Delta z)-f(z_0)}{\Delta z}$$</div>
-<div class="f"><span class="lb">포함 관계</span><span>해석 ⇒ 미분가능 ⇒ 연속 (역은 X)</span></div>
+<div class="f"><span class="lb">포함 관계</span><span>analytic ⇒ 미분가능 ⇒ 연속 (역은 X)</span></div>
 <div class="f"><span class="lb">#22 ex4</span><span>$f=x+4iy$: 방향에 따라 극한 1, 4 → 어디서도 미분 불가</span></div>
 </div>
 </article>
@@ -823,13 +823,13 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-cr" data-lv="필수" data-k="17.5 Cauchy-Riemann CR CRE 코시리만 analyticity criterion 해석 판정 f'(z) conformal 등각">
 <header><span class="no">17.5</span><h3>Cauchy–Riemann Equations <small class="ko">코시–리만 방정식</small></h3><span class="rf">#23–#26</span><span class="lv must">필수</span></header>
 <ul>
-<li>해석이면 CR 성립(필요조건). $u,v$와 1계 편도함수가 domain $D$에서 연속이고 $D$ 전체에서 CR이 성립하면 $f$는 $D$에서 해석(Thm 17.5.2).</li>
-<li>CR이 성립하면 $f'$를 편미분으로 바로 계산 → 등각 조건 $f'\ne0$ 확인에 사용.</li>
+<li>analytic이면 CR 성립(필요조건). $u,v$와 1계 편도함수가 domain $D$에서 연속이고 $D$ 전체에서 CR이 성립하면 $f$는 $D$에서 analytic(Thm 17.5.2).</li>
+<li>CR이 성립하면 $f'$를 편미분으로 바로 계산 → conformal 조건 $f'\ne0$ 확인에 사용.</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">CR</span>$$\begin{gathered}\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},\\ \frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}\end{gathered}$$</div>
 <div class="f"><span class="lb">도함수</span>$$f'(z)=u_x+iv_x=v_y-iu_y$$</div>
-<div class="f"><span class="lb">#26 ex3</span><span>$f=\frac{x}{x^2+y^2}-i\frac{y}{x^2+y^2}\ (=1/z)$ → $z=0$ 제외하고 해석</span></div>
+<div class="f"><span class="lb">#26 ex3</span><span>$f=\frac{x}{x^2+y^2}-i\frac{y}{x^2+y^2}\ (=1/z)$ → $z=0$ 제외하고 analytic</span></div>
 </div>
 </article>
 
@@ -837,7 +837,7 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <header><span class="no">17.5</span><h3>Harmonic Functions <small class="ko">조화함수</small></h3><span class="rf">#26 "Read"만 · 내용은 교재 17.5</span><span class="lv">중요</span></header>
 <ul>
 <li>2계 편도함수가 연속이고 라플라스 방정식 $\nabla^2u=0$을 만족하는 실함수.</li>
-<li>$f=u+iv$가 해석이면 $u,v$ 모두 조화함수, $v$는 $u$의 조화켤레(교재 Thm 17.5.3).</li>
+<li>$f=u+iv$가 analytic이면 $u,v$ 모두 harmonic function, $v$는 $u$의 harmonicconjugate(교재 Thm 17.5.3).</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">라플라스</span>$$\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=0$$</div>
@@ -862,9 +862,9 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-ln" data-lv="중요" data-k="17.6 logarithm Ln 로그 principal value 주값 branch cut 가지절단 complex power 복소거듭제곱 Arg">
 <header><span class="no">17.6</span><h3>Logarithm $\ln z$, Principal Value $\mathrm{Ln}\,z$ <small class="ko">로그 $\ln z$, 주값 $\mathrm{Ln}\,z$, 가지절단</small></h3><span class="rf">#30–#33</span><span class="lv">중요</span></header>
 <ul>
-<li>$\ln z$는 다가함수(편각이 $2n\pi$씩 다름). 주값 Ln은 $0$ 이하의 실수축(가지절단: $0$에서 정의 안 됨, 음의 실수축에서 Arg 불연속)에서 해석 아님.</li>
-<li>원점을 감는 경로에서는 $1/z$의 원시함수가 깨진다 → $\oint_{|z|=1}\frac{dz}{z}=2\pi i\ne0$.</li>
-<li>$\mathrm{Arg}\,w$ = $\mathrm{Ln}\,w$의 허수부 → 상반평면에서 조화함수.</li>
+<li>$\ln z$는 다가함수(편각이 $2n\pi$씩 다름). principal value Ln은 $0$ 이하의 실수축(branch cut: $0$에서 정의 안 됨, 음의 실수축에서 Arg 불연속)에서 analytic 아님.</li>
+<li>원점을 감는 경로에서는 $1/z$의 antiderivative가 깨진다 → $\oint_{|z|=1}\frac{dz}{z}=2\pi i\ne0$.</li>
+<li>$\mathrm{Arg}\,w$ = $\mathrm{Ln}\,w$의 허수부 → upper half-plane에서 harmonic function.</li>
 </ul>
 <figure><svg viewBox="0 0 280 160" role="img" aria-label="Ln의 가지절단">
 <line class="ax" x1="10" y1="80" x2="270" y2="80"/><line class="ax" x1="170" y1="150" x2="170" y2="10"/>
@@ -875,7 +875,7 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 </svg><figcaption>#32: 음의 실수축에서 Arg 불연속</figcaption></figure>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">다가 로그</span>$$\begin{gathered}\ln z=\log_e|z|+i(\theta+2n\pi)\\ (z\ne0,\ \theta=\arg z,\ n\in\mathbb Z)\end{gathered}$$</div>
-<div class="f"><span class="lb">주값</span>$$\begin{gathered}\mathrm{Ln}\,z=\log_e|z|+i\,\mathrm{Arg}\,z,\\ -\pi&lt;\mathrm{Arg}\,z\le\pi\end{gathered}$$</div>
+<div class="f"><span class="lb">principal value</span>$$\begin{gathered}\mathrm{Ln}\,z=\log_e|z|+i\,\mathrm{Arg}\,z,\\ -\pi&lt;\mathrm{Arg}\,z\le\pi\end{gathered}$$</div>
 <div class="f"><span class="lb">복소 거듭제곱</span>$$z^\alpha=e^{\alpha\ln z}\quad(z\ne0)$$</div>
 </div>
 </article>
@@ -896,33 +896,33 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-zero" data-lv="필수" data-k="17.7 zeros 영점 sin z cos z tan z cot z sec z poles 극점 |sin z| unbounded">
 <header><span class="no">17.7</span><h3>Zeros of $\sin z,\cos z$ <small class="ko">$\sin z,\cos z$의 영점은 실수뿐</small></h3><span class="rf">#36–#37</span><span class="lv must">필수</span></header>
 <ul>
-<li>$|\sin z|^2=\sin^2x+\sinh^2y$ → 영점은 $y=0$에서만. 실수 때와 같은 위치.</li>
-<li>$\tan z,\sec z$의 극 = $\cos z$의 영점, $\cot z,\csc z$의 극 = $\sin z$의 영점.</li>
+<li>$|\sin z|^2=\sin^2x+\sinh^2y$ → zero는 $y=0$에서만. 실수 때와 같은 위치.</li>
+<li>$\tan z,\sec z$의 극 = $\cos z$의 zero, $\cot z,\csc z$의 극 = $\sin z$의 zero.</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">실·허수부</span>$$\begin{gathered}\sin z=\sin x\cosh y+i\cos x\sinh y,\\ \cos z=\cos x\cosh y-i\sin x\sinh y\end{gathered}$$</div>
 <div class="f"><span class="lb">크기</span>$$\begin{gathered}|\sin z|^2=\sin^2x+\sinh^2y,\\ |\cos z|^2=\cos^2x+\sinh^2y\end{gathered}$$</div>
-<div class="f"><span class="lb">영점</span>$$\begin{gathered}\sin z=0\iff z=n\pi,\\ \cos z=0\iff z=\frac{(2n+1)\pi}{2}\quad(n\in\mathbb Z)\end{gathered}$$</div>
+<div class="f"><span class="lb">zero</span>$$\begin{gathered}\sin z=0\iff z=n\pi,\\ \cos z=0\iff z=\frac{(2n+1)\pi}{2}\quad(n\in\mathbb Z)\end{gathered}$$</div>
 </div>
 </article>
 
 <article class="card" id="c-hyp" data-lv="참고" data-k="17.7 hyperbolic sinh cosh 쌍곡함수 zeros 영점 n pi i periodic 주기 poles">
 <header><span class="no">17.7</span><h3>Hyperbolic Functions $\sinh z,\cosh z$ <small class="ko">쌍곡함수 $\sinh z,\cosh z$</small></h3><span class="rf">#38–#39</span><span class="lv ref">참고</span></header>
 <ul>
-<li>$\cosh z=\cos(iz)$, $\sinh z=-i\sin(iz)$ → 영점은 $\sin,\cos$ 영점을 $i$배 한 허수축 위의 점, 주기 $2\pi i$.</li>
+<li>$\cosh z=\cos(iz)$, $\sinh z=-i\sin(iz)$ → zero는 $\sin,\cos$ zero를 $i$배 한 허수축 위의 점, 주기 $2\pi i$.</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">정의</span>$$\begin{gathered}\sinh z=\frac{e^z-e^{-z}}{2},\\ \cosh z=\frac{e^z+e^{-z}}{2}\end{gathered}$$</div>
 <div class="f"><span class="lb">관계</span>$$\begin{gathered}\sin z=-i\sinh(iz),\\ \cos z=\cosh(iz)\end{gathered}$$</div>
-<div class="f"><span class="lb">영점</span>$$\begin{gathered}\sinh z=0\iff z=n\pi i,\\ \cosh z=0\iff z=\frac{(2n+1)\pi}{2}i\quad(n\in\mathbb Z)\end{gathered}$$</div>
+<div class="f"><span class="lb">zero</span>$$\begin{gathered}\sinh z=0\iff z=n\pi i,\\ \cosh z=0\iff z=\frac{(2n+1)\pi}{2}i\quad(n\in\mathbb Z)\end{gathered}$$</div>
 </div>
 </article>
 
 <article class="card" id="c-param" data-lv="필수" data-k="18.1 contour integral 선적분 경로적분 parametrization 매개화 Thm 18.1.1 orientation 방향 -C tangent 접선 chain rule">
 <header><span class="no">18.1</span><h3>Evaluation by Parametrization (Thm 18.1.1) <small class="ko">매개화로 계산하기 (Thm 18.1.1)</small></h3><span class="rf">#40–#45</span><span class="lv must">필수</span></header>
 <ul>
-<li>경로를 $z(t)$로 매개화하면 복소적분이 $t$에 대한 보통 적분.</li>
-<li>$z'(t)$ = 곡선의 접선벡터. 방향을 뒤집으면 부호 반대. 닫힌 경로 양의 방향 = 반시계.</li>
+<li>경로를 $z(t)$로 parametrization하면 복소적분이 $t$에 대한 보통 적분.</li>
+<li>$z'(t)$ = 곡선의 접선벡터. 방향을 뒤집으면 부호 반대. 닫힌 경로 양의 방향 = counterclockwise.</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">Thm 18.1.1</span>$$\begin{gathered}\int_C f(z)\,dz=\int_a^b f(z(t))\,z'(t)\,dt\\ (C: z=z(t),\ a\le t\le b)\end{gathered}$$</div>
@@ -946,8 +946,8 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-cg" data-lv="필수" data-k="18.2 Cauchy-Goursat 코시구르사 simply connected multiply connected 단순연결 다중연결 hole 구멍 Green 그린 정리 증명 Thm 18.2.1">
 <header><span class="no">18.2</span><h3>Simply Connected Domain · Cauchy–Goursat Theorem <small class="ko">단순연결 영역과 코시–구르사 정리</small></h3><span class="rf">#47–#49</span><span class="lv must">필수</span></header>
 <ul>
-<li>단순연결 domain $D$에서 해석이면 $D$ 안의 모든 단순닫힌경로 $C$에 대해 $\oint_C f\,dz=0$.</li>
-<li>닫힌 적분값을 만드는 것은 경로 안의 "해석이 아닌 점"뿐 — 기말 전체의 출발점.</li>
+<li>simply connected domain $D$에서 analytic이면 $D$ 안의 모든 단순닫힌경로 $C$에 대해 $\oint_C f\,dz=0$.</li>
+<li>닫힌 적분값을 만드는 것은 경로 안의 "analytic이 아닌 점"뿐 — 기말 전체의 출발점.</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">Thm 18.2.1</span>$$\begin{gathered}\oint_C f(z)\,dz=0\\ (f\text{ analytic within and on }C)\end{gathered}$$</div>
@@ -958,8 +958,8 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-def" data-lv="필수" data-k="18.2 deformation of contours 경로 변형 cut 절단선 doubly connected 이중연결">
 <header><span class="no">18.2</span><h3>Deformation of Contours <small class="ko">경로 변형 원리 (Deformation of Contours)</small></h3><span class="rf">#50</span><span class="lv must">필수</span></header>
 <ul>
-<li>$f$가 바깥 경로 $C$와 특이점을 감싼 작은 원 $C_1$ 위, 그리고 그 사이 영역에서 해석이면 두 적분이 같다(둘 다 반시계).</li>
-<li>절단선을 넣어 단순연결로 만든 뒤 코시–구르사, 절단선 왕복은 상쇄.</li>
+<li>$f$가 바깥 경로 $C$와 singularity를 감싼 작은 원 $C_1$ 위, 그리고 그 사이 영역에서 analytic이면 두 적분이 같다(둘 다 counterclockwise).</li>
+<li>절단선을 넣어 simply connected로 만든 뒤 Cauchy–Goursat, 절단선 왕복은 상쇄.</li>
 </ul>
 <figure><svg viewBox="0 0 320 200" role="img" aria-label="경로 변형과 절단선">
 <path class="c1" d="M160 18 C250 15 300 60 295 105 C290 160 220 188 150 182 C70 176 22 140 28 95 C34 45 90 20 160 18Z"/>
@@ -977,8 +977,8 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-key" data-lv="필수" data-k="18.2 key result 핵심 결과 1/(z-z0)^n 2πi HW a_{-1} residue 유수 정의 항별적분">
 <header><span class="no">18.2</span><h3>Key Result $\oint_C\frac{dz}{(z-z_0)^n}$ <small class="ko">핵심 결과 $\oint\frac{dz}{(z-z_0)^n}$</small></h3><span class="rf">#51 (HW #2)</span><span class="lv must">필수</span></header>
 <ul>
-<li>$z_0$를 내부에 품는 단순닫힌경로 $C$(반시계)에서 $n=1$일 때만 $2\pi i$, 다른 정수 $n$은 0.</li>
-<li>로랑급수를 항별 적분하면 $a_{-1}$ 항만 남는다 → 유수의 정의 이유. 기말에서 가장 많이 쓰는 한 줄.</li>
+<li>$z_0$를 내부에 품는 단순닫힌경로 $C$(counterclockwise)에서 $n=1$일 때만 $2\pi i$, 다른 정수 $n$은 0.</li>
+<li>Laurent series를 항별 적분하면 $a_{-1}$ 항만 남는다 → residue의 정의 이유. 기말에서 가장 많이 쓰는 한 줄.</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">General result</span>$$\oint_C\frac{dz}{(z-z_0)^n}=\begin{cases}2\pi i,&amp;n=1\\0,&amp;n\in\mathbb Z,\ n\ne1\end{cases}$$</div>
@@ -990,8 +990,8 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-multi" data-lv="필수" data-k="18.2 multiply connected Thm 18.2.2 다중연결 partial fraction 부분분수 residue theorem 유수정리 증명 ex5 ex6">
 <header><span class="no">18.2</span><h3>Multiply Connected Domain (Thm 18.2.2) <small class="ko">다중연결 영역 정리 (Thm 18.2.2)와 부분분수</small></h3><span class="rf">#52–#54</span><span class="lv must">필수</span></header>
 <ul>
-<li>$C_1,\dots,C_n$이 $C$ 안에서 서로 겹치지 않고 모두 반시계이며, $f$가 각 경로 위와 "$C$ 내부이면서 모든 $C_k$ 외부"에서 해석이면: 큰 경로 적분 = 작은 경로 적분의 합.</li>
-<li>ex5의 부분분수 계수 3은 사실 $\mathrm{Res}(f,1)=\left.\frac{5z+7}{z+3}\right|_{z=1}=3$ — 부분분수 계수 = 단순극의 유수.</li>
+<li>$C_1,\dots,C_n$이 $C$ 안에서 서로 겹치지 않고 모두 counterclockwise이며, $f$가 각 경로 위와 "$C$ 내부이면서 모든 $C_k$ 외부"에서 analytic이면: 큰 경로 적분 = 작은 경로 적분의 합.</li>
+<li>ex5의 partial fraction 계수 3은 사실 $\mathrm{Res}(f,1)=\left.\frac{5z+7}{z+3}\right|_{z=1}=3$ — partial fraction 계수 = simple pole의 residue.</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">Thm 18.2.2</span>$$\oint_C f\,dz=\sum_{k=1}^n\oint_{C_k}f\,dz$$</div>
@@ -1003,7 +1003,7 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-path" data-lv="참고" data-k="18.3 independence of path 경로독립 Thm 18.3.1 analytic simply connected">
 <header><span class="no">18.3</span><h3>Independence of the Path (Thm 18.3.1) <small class="ko">경로 독립성 (Thm 18.3.1)</small></h3><span class="rf">#55–#56</span><span class="lv ref">참고</span></header>
 <ul>
-<li>단순연결 domain에서 해석이면 적분값은 시작·끝점에만 의존. 기말 직접 인용은 확인 못함 — 배경 개념.</li>
+<li>simply connected domain에서 analytic이면 적분값은 시작·끝점에만 의존. 기말 직접 인용은 확인 못함 — 배경 개념.</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">#56</span>$$\int_C 2z\,dz=\int_0^1 2(-1+iy)\,i\,dy=-1-2i$$</div>
@@ -1013,9 +1013,9 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <article class="card" id="c-anti" data-lv="중요" data-k="18.3 antiderivative 원시함수 Thm 18.3.2 18.3.3 fundamental theorem Ln 1/z (z-z0)^n 항별적분 harmonic conjugate">
 <header><span class="no">18.3</span><h3>Antiderivative (Thm 18.3.2–18.3.3) <small class="ko">원시함수와 적분 (Thm 18.3.2–18.3.3)</small></h3><span class="rf">#56–#60</span><span class="lv">중요</span></header>
 <ul>
-<li>$C$를 포함하는 domain에서 $f$의 원시함수 $F$($F'=f$)가 있으면 적분 = $F(z_1)-F(z_0)$, 닫힌 경로면 0.</li>
-<li>단순연결 domain에서 해석이면 원시함수 존재(Thm 18.3.3).</li>
-<li>$(z-z_0)^n$은 $n\ne-1$이면 $z\ne z_0$에서 원시함수가 있고, $n=-1$만 $z_0$를 한 바퀴 도는 경로에서 원시함수가 없다(유도).</li>
+<li>$C$를 포함하는 domain에서 $f$의 antiderivative $F$($F'=f$)가 있으면 적분 = $F(z_1)-F(z_0)$, 닫힌 경로면 0.</li>
+<li>simply connected domain에서 analytic이면 antiderivative 존재(Thm 18.3.3).</li>
+<li>$(z-z_0)^n$은 $n\ne-1$이면 $z\ne z_0$에서 antiderivative가 있고, $n=-1$만 $z_0$를 한 바퀴 도는 경로에서 antiderivative가 없다(유도).</li>
 </ul>
 <div class="fx"><h4>식 정리</h4>
 <div class="f"><span class="lb">Thm 18.3.2</span>$$\int_C f\,dz=F(z_1)-F(z_0)$$</div>
@@ -1039,7 +1039,7 @@ $$\frac{w-w_1}{w-w_3}\cdot\frac{w_2-w_3}{w_2-w_1}=\frac{z-z_1}{z-z_3}\cdot\frac{
 <div class="mr"><b>18.3</b><div><button class="mc" data-c="c-path">independence of path</button><button class="mc" data-c="c-anti">antiderivative</button></div></div>
 <div class="skip"><b>기말 이해에는 거의 안 쓰이는 것 (생략 가능)</b>
 <ul>
-<li>17.1 사칙연산 세부 · 17.2 극형식 계산 연습(#7, #9 ex)</li>
+<li>17.1 사칙연산 세부 · 17.2 polar form 계산 연습(#7, #9 ex)</li>
 <li>17.3 경계점·region의 open/closed 세부 분류</li>
 <li>17.4 Complex functions as flows, 유선(#19)</li>
 <li>17.6 복소 거듭제곱 $i^{2i}$ 계산 · Ln의 곱/몫 성질</li>
